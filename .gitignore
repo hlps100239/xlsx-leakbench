@@ -27,6 +27,3 @@ private/
 .claude/
 .privacy-guard.json
 *.log
-
-# Local copy awaiting GitHub workflow permission (template is tracked in docs/ci/)
-.github/workflows/ci.yml

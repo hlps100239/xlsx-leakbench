@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [繁體中文](README.zh-TW.md)
 
-**Status:** v0.4.1 alpha; local development and verification are reproducible. The [CI workflow template](docs/ci/ci.yml) is ready, but hosted workflow activation awaits the repository credential's workflow-file permission.
+**Status:** v0.4.1 alpha. [Hosted CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) runs the reproducible synthetic test suite; the [release workflow](.github/workflows/release.yml) builds and publishes tagged prereleases with checksums. See [Releases](https://github.com/hlps100239/xlsx-leakbench/releases) for installation packages.
 
 A local-first Excel privacy tool and synthetic benchmark for **residual data in .xlsx files**. v0.4 adds automatic candidate discovery and conservative, independently verified copy sanitization while preserving the original known-value verifier and evaluation workflow. See [privacy commands and coverage](docs/PRIVACY_V04.md).
 
@@ -40,6 +40,8 @@ Hidden worksheet: LEAK -> SANITIZED -> CLEAN (strict known-value scope)
 Excel-authored pivot cache: LEAK -> SANITIZED -> CLEAN (strict known-value scope)
 PASS | original fixture bytes unchanged; temporary copies removed.
 ```
+
+For a packaged installation, download the wheel from [Releases](https://github.com/hlps100239/xlsx-leakbench/releases), compare its SHA-256 with the published checksum file, then run `python -m pip install --no-index --no-deps xlsx_leakbench-0.4.1-py3-none-any.whl` (Python 3.11+).
 
 On macOS/Linux, use `python3` if needed. See [what a clean verdict actually means](#verifier-exit-codes-and-verdicts) before treating any result as safe to share.
 
