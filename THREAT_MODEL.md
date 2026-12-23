@@ -1,6 +1,6 @@
 # Threat model
 
-XLSX-LeakBench answers one question: does a known value survive in this workbook, and where? This page says what it protects, what it trusts, and what it does not cover.
+The original XLSX-LeakBench verifier answers one question: does a known value survive in this workbook, and where? v0.4 additionally offers deterministic/contextual discovery and conservative independently verified sanitization; see [privacy scope and threat controls](docs/PRIVACY_V04.md). This page says what it protects, what it trusts, and what it does not cover.
 
 ## Assets
 
@@ -39,10 +39,10 @@ XLSX-LeakBench answers one question: does a known value survive in this workbook
 ## Out of scope
 
 **Not detected:**
-- Unknown personal data. The verifier only finds the values you list.
+- Unknown personal data beyond the documented discover rules. The known-value verifier only finds values you list; contextual/rule-based discovery is not universal NER.
 - Text inside images (no OCR).
 - Values inside VBA, OLE embeddings, the data model or nested packages, beyond a raw UTF-8/UTF-16 byte scan. These parts make the verdict INCOMPLETE.
-- Values transformed beyond the forms in SPEC §4: split across cells, rebuilt by formulas, hashed, truncated, or dates written in non-ISO field orders.
+- Values transformed beyond the forms in SPEC §4: split across cells, arbitrarily rebuilt by formulas (simple literal concatenation is checked and unsupported dynamic string formulas are flagged), hashed, truncated, or dates written in non-ISO field orders.
 
 **Not covered:**
 - Encrypted workbooks, XLSB, legacy XLS and ODS. These are reported UNSUPPORTED, or are not handled.
@@ -54,4 +54,8 @@ XLSX-LeakBench answers one question: does a known value survive in this workbook
 
 ## Reporting a security issue
 
-Before publishing, the owner will add a private contact (see RELEASE_CHECKLIST.md). Until then, do not file public issues that contain real data or real values.
+See [SECURITY.md](SECURITY.md) for responsible private reporting. Never include real workbooks, sensitive values or exploit details in public issues.
+
+## Combined preflight and opaque inspection
+
+The optional [guard and opaque inspector](OPAQUE_INSPECTION.md) expose structural risks and incomplete coverage separately from matches. External content is never fetched. Embedded archive traversal is bounded; an unknown structure is a review/block condition, not evidence that it is clean. Optional OCR uses a supported local Linux sandbox with a restricted process and no network sockets; unsupported platforms or sandbox failures stay incomplete. A text/OCR match is only a candidate. Desktop UI summaries are count/status-only, with no source values or exception text.

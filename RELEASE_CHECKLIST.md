@@ -49,3 +49,15 @@ These steps are for the owner to run by hand:
 - [ ] Create the repository, push, and confirm that CI is green.
 - [ ] Create a tag and a GitHub release, with the notes copied from CHANGELOG.md.
 - [ ] Optionally, build with `python -m build` in a clean virtual environment, check the wheel contents (only `leakbench/`), and upload with trusted publishing.
+
+## v0.4 integrated alpha source release
+
+- [x] Public v0.3 source baseline and Windows LF checkout regression fix verified against GitHub.
+- [x] Add discovery, conservative sanitizer, strict known verification, combined guard, optional opaque inspection and GUI.
+- [x] MIT license, public source provenance, reconstructed logs and curated synthetic competitor evidence.
+- [x] Full integrated unit suite and offline package smoke checks (see docs/V04_VALIDATION.md).
+- [ ] Hosted CI execution: GitHub OAuth lacks workflow-file access, so docs/ci/ci.yml is a template only. No scope bypass or claim of hosted green CI.
+- [ ] More native Excel output checks and unsupported semantic/binary transformation support.
+- [ ] Independent external user review and authenticated release attestations.
+
+Remember: refusal counts are not successful sanitization, and scoped no-match is not universal safety.

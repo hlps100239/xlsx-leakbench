@@ -1,11 +1,13 @@
 # Roadmap
 
-The current v0.3 project is a known-value verifier and benchmark, not a comprehensive sanitization tool. Priorities for future releases:
+The v0.4 alpha expands the original independent benchmark into a local discovery, conservative safe-copy redaction, strict verification, and structural/opaque preflight suite. Current coverage and limits are specified in [PRIVACY_V04.md](PRIVACY_V04.md) and [OPAQUE_INSPECTION.md](../OPAQUE_INSPECTION.md).
 
-1. Expand independent, version-pinned competitor adapters and publish precision, recall, wall time, peak memory, input size and coverage on the same fixtures.
-2. Add opt-in local discovery of previously unknown PII and credentials. Measure false positives and missed values separately, with region-specific synthetic ground truth.
-3. Evaluate safe output generation and independent rescanning without altering the original workbook. Measure semantic and formatting preservation; report unsupported surfaces explicitly.
-4. Extend coverage to embedded documents, images/OCR and binary formats with strict resource bounds. Unknown coverage should not silently count as clean.
-5. After the owner chooses an open-source license and publishes, run hosted CI and produce verifiable release hashes/build provenance.
+Priorities after the measured v0.4 work:
 
-These are proposed milestones, not implemented features; security and accuracy claims must follow evidence.
+1. Extend type-specific, statistically powered independent accuracy datasets and competitor adapters; keep runtime, memory, refusal and false-positive metrics separate.
+2. Improve optional local name/address/organization recognition across languages without cloud-model dependence; compare against strong offline recognizable baselines.
+3. Expand safe formula/reference-aware transformations, typed pivot records and complex chart/data-model preservation. Continue to refuse unsafe output instead of silently changing workbook logic.
+4. Extend platform-appropriate local OCR and opaque-format decoders under explicit resource/security bounds; never present OCR or raw byte scanning as complete semantic coverage.
+5. Activate GitHub Actions when appropriate workflow-file permission is available, then publish verifiable CI-built release hashes/attestations and broaden real Excel/LibreOffice validation.
+
+These are proposed milestones, not claims of already implemented features.

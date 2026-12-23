@@ -1,0 +1,423 @@
+{
+  "tool": "data-privacy-stack/presidio",
+  "version": "2.2.363",
+  "model": "en_core_web_sm 3.8.0",
+  "presidio_version": "2.2.363",
+  "mode": "actual Presidio AnalyzerEngine with default English recognizer registry, en_core_web_sm 3.8.0 small model (not default large model), upstream default threshold 0.0, explicit offline; same pii-guard _parse_excel_bytes component as a common input adapter only, not Presidio XLSX support; independent XML lexical detector-only adapter separately scored; no known target strings supplied",
+  "holdout_manifest_sha256": "9fd0b596c0a587edadc38f9940191f3bea0ed867be6f9a95550dc765f70a841e",
+  "security": "only frozen synthetic QA files, source and verified dependency mounts read-only; no home/env; socket/connect denied by seccomp before upstream import; hostile/malformed workbooks not processed by upstream; no raw source text/results/spans/values emitted",
+  "cold_start_ms": 479.385,
+  "peak_rss_kib": 170064,
+  "rows": [
+    {
+      "id": "T01",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "5250d54503ad7afc42fe2f90526c76632d3d1f9bf322a3239562a2f9e76eace1",
+      "targets": 1,
+      "parse_ms": 85.116,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 61,
+      "detect_ms": 271.875,
+      "upstream_entities": {
+        "LOCATION": 1,
+        "PHONE_NUMBER": 1
+      },
+      "lexical_units": 228,
+      "lexical_entities": {
+        "ORGANIZATION": 17,
+        "NRP": 5,
+        "DATE_TIME": 24,
+        "US_DRIVER_LICENSE": 41,
+        "LOCATION": 9,
+        "PERSON": 12,
+        "PHONE_NUMBER": 2,
+        "US_BANK_NUMBER": 20,
+        "URL": 12
+      },
+      "lexical_detect_ms": 1326.994
+    },
+    {
+      "id": "T02",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "b55ade84010a85650cb0c7f70ec3443baf139a60d98b1b6a80162ee2ae1cfda0",
+      "targets": 1,
+      "parse_ms": 4.396,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 66,
+      "detect_ms": 13.745,
+      "upstream_entities": {
+        "LOCATION": 1,
+        "DATE_TIME": 1,
+        "PHONE_NUMBER": 1
+      },
+      "lexical_units": 228,
+      "lexical_entities": {
+        "ORGANIZATION": 17,
+        "NRP": 5,
+        "DATE_TIME": 25,
+        "US_DRIVER_LICENSE": 41,
+        "LOCATION": 9,
+        "PERSON": 12,
+        "PHONE_NUMBER": 2,
+        "US_BANK_NUMBER": 20,
+        "URL": 12
+      },
+      "lexical_detect_ms": 1267.421
+    },
+    {
+      "id": "T03",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "f6ba3bd39805186b10cf8b6cb8879d5718b6f2ac02e1badb2e9b9780b62492c1",
+      "targets": 1,
+      "parse_ms": 4.206,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 55,
+      "detect_ms": 12.272,
+      "upstream_entities": {
+        "LOCATION": 1,
+        "US_BANK_NUMBER": 1,
+        "US_DRIVER_LICENSE": 1
+      },
+      "lexical_units": 228,
+      "lexical_entities": {
+        "ORGANIZATION": 17,
+        "NRP": 5,
+        "DATE_TIME": 24,
+        "US_DRIVER_LICENSE": 42,
+        "LOCATION": 9,
+        "PERSON": 12,
+        "PHONE_NUMBER": 1,
+        "US_BANK_NUMBER": 21,
+        "URL": 12
+      },
+      "lexical_detect_ms": 1445.421
+    },
+    {
+      "id": "T04",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "63ba55cfbbbe5b0c84e3e89dd5056684fc6027854a3366b6ed4483d81dd0ce98",
+      "targets": 1,
+      "parse_ms": 5.344,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 78,
+      "detect_ms": 15.928,
+      "upstream_entities": {
+        "LOCATION": 1,
+        "PHONE_NUMBER": 1
+      },
+      "lexical_units": 228,
+      "lexical_entities": {
+        "ORGANIZATION": 17,
+        "NRP": 5,
+        "DATE_TIME": 24,
+        "US_DRIVER_LICENSE": 41,
+        "LOCATION": 9,
+        "PERSON": 12,
+        "PHONE_NUMBER": 2,
+        "US_BANK_NUMBER": 20,
+        "URL": 12
+      },
+      "lexical_detect_ms": 1360.403
+    },
+    {
+      "id": "T05",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "e5227c7baf84cdedba6896f7467b0e83e7a683f514fe9b00ef41c249da9f78e8",
+      "targets": 1,
+      "parse_ms": 4.828,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 128,
+      "detect_ms": 11.369,
+      "upstream_entities": {
+        "LOCATION": 1,
+        "URL": 1
+      },
+      "lexical_units": 228,
+      "lexical_entities": {
+        "ORGANIZATION": 17,
+        "NRP": 5,
+        "DATE_TIME": 24,
+        "US_DRIVER_LICENSE": 41,
+        "LOCATION": 9,
+        "PERSON": 12,
+        "PHONE_NUMBER": 1,
+        "US_BANK_NUMBER": 20,
+        "URL": 13
+      },
+      "lexical_detect_ms": 1333.72
+    },
+    {
+      "id": "T06",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "a29726c835a7c6c738059af3ef24fde05b079c23650ce9ddf0462055fb2d3462",
+      "targets": 1,
+      "parse_ms": 4.478,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 76,
+      "detect_ms": 10.927,
+      "upstream_entities": {
+        "LOCATION": 1
+      },
+      "lexical_units": 228,
+      "lexical_entities": {
+        "ORGANIZATION": 17,
+        "NRP": 5,
+        "DATE_TIME": 24,
+        "US_DRIVER_LICENSE": 41,
+        "LOCATION": 9,
+        "PERSON": 12,
+        "PHONE_NUMBER": 1,
+        "US_BANK_NUMBER": 20,
+        "URL": 12
+      },
+      "lexical_detect_ms": 1185.143
+    },
+    {
+      "id": "T07",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "38d543e1338938df8eec86b0e82f3912b398459572fdd2cdb858abedff8e0566",
+      "targets": 1,
+      "parse_ms": 4.035,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 96,
+      "detect_ms": 11.399,
+      "upstream_entities": {
+        "LOCATION": 1,
+        "NRP": 1
+      },
+      "lexical_units": 228,
+      "lexical_entities": {
+        "ORGANIZATION": 17,
+        "NRP": 6,
+        "DATE_TIME": 24,
+        "US_DRIVER_LICENSE": 41,
+        "LOCATION": 9,
+        "PERSON": 12,
+        "PHONE_NUMBER": 1,
+        "US_BANK_NUMBER": 20,
+        "URL": 12
+      },
+      "lexical_detect_ms": 1119.028
+    },
+    {
+      "id": "T08",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "b83b1d9f9ace92cf897907fc975b84bc316cea27fee496050f73dd38588c89a8",
+      "targets": 1,
+      "parse_ms": 3.787,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 115,
+      "detect_ms": 9.561,
+      "upstream_entities": {
+        "LOCATION": 1
+      },
+      "lexical_units": 228,
+      "lexical_entities": {
+        "ORGANIZATION": 17,
+        "NRP": 5,
+        "DATE_TIME": 24,
+        "US_DRIVER_LICENSE": 41,
+        "LOCATION": 9,
+        "PERSON": 12,
+        "PHONE_NUMBER": 1,
+        "US_BANK_NUMBER": 20,
+        "URL": 12
+      },
+      "lexical_detect_ms": 1157.148
+    },
+    {
+      "id": "T09",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "08433446fb075fa3f750da8aea6c15e45dc73469b203d8ef83a116d4f39c6916",
+      "targets": 1,
+      "parse_ms": 3.568,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 69,
+      "detect_ms": 9.893,
+      "upstream_entities": {
+        "LOCATION": 1
+      },
+      "lexical_units": 228,
+      "lexical_entities": {
+        "ORGANIZATION": 17,
+        "NRP": 5,
+        "DATE_TIME": 24,
+        "US_DRIVER_LICENSE": 41,
+        "LOCATION": 9,
+        "PERSON": 12,
+        "PHONE_NUMBER": 1,
+        "US_BANK_NUMBER": 20,
+        "URL": 12
+      },
+      "lexical_detect_ms": 1185.082
+    },
+    {
+      "id": "T10",
+      "validity": "reader-valid",
+      "expected_policy": "clean",
+      "sha256": "d0b4d11b643986c93d7526522f7e2d936cb8ab5972867b23b9e111b507f9daad",
+      "targets": 0,
+      "parse_ms": 3.911,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 61,
+      "detect_ms": 10.273,
+      "upstream_entities": {
+        "LOCATION": 1
+      },
+      "lexical_units": 228,
+      "lexical_entities": {
+        "ORGANIZATION": 17,
+        "NRP": 5,
+        "DATE_TIME": 24,
+        "US_DRIVER_LICENSE": 41,
+        "LOCATION": 9,
+        "PERSON": 12,
+        "PHONE_NUMBER": 1,
+        "US_BANK_NUMBER": 20,
+        "URL": 12
+      },
+      "lexical_detect_ms": 1162.665
+    }
+  ],
+  "targets": [
+    {
+      "case": "T01",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "PHONE_NUMBER"
+      ],
+      "upstream_full_target_hit": true,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "PHONE_NUMBER"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "T02",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "PHONE_NUMBER"
+      ],
+      "upstream_full_target_hit": true,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "PHONE_NUMBER"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "T03",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "US_BANK_NUMBER",
+        "US_DRIVER_LICENSE"
+      ],
+      "upstream_full_target_hit": true,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "US_BANK_NUMBER",
+        "US_DRIVER_LICENSE"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "T04",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "PHONE_NUMBER"
+      ],
+      "upstream_full_target_hit": true,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "PHONE_NUMBER"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "T05",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "T06",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "T07",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "NRP"
+      ],
+      "upstream_full_target_hit": true,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "NRP"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "T08",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "T09",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    }
+  ]
+}

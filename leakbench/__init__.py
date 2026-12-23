@@ -1,3 +1,3 @@
 """XLSX LeakBench: synthetic XLSX leak fixtures and a known-value residue verifier."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"

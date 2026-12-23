@@ -1,0 +1,443 @@
+{
+  "scope": "Independent raw ZIP part marker membership and XML checks for fabricated marker values; no LeakBench dependency. Exact ASCII only, numeric representation spot checked as stored and formula type separately checked.",
+  "rows": [
+    {
+      "mode": "input",
+      "case": "I01_visible_email",
+      "surface": "inline-string",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "input",
+      "case": "I02_late_row_email",
+      "surface": "inline-string",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "input",
+      "case": "I04_comment",
+      "surface": "comment",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/comments/comment1.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "input",
+      "case": "I05_metadata",
+      "surface": "metadata",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "docProps/core.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "input",
+      "case": "I06_hyperlink_url",
+      "surface": "external-relationship",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/_rels/sheet1.xml.rels"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "input",
+      "case": "I07_defined_name",
+      "surface": "defined-name",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/workbook.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "input",
+      "case": "I08_sheet_title",
+      "surface": "sheet-name",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/workbook.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "input",
+      "case": "I09_header",
+      "surface": "header",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "input",
+      "case": "I10_formula_literal",
+      "surface": "formula-literal",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": true
+    },
+    {
+      "mode": "input",
+      "case": "I11_formula_cache",
+      "surface": "formula-cache",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": true
+    },
+    {
+      "mode": "input",
+      "case": "I03_numeric_phone",
+      "surface": "numeric-cell",
+      "numeric_representation_present": true
+    },
+    {
+      "mode": "input",
+      "case": "E01_pivot_cache_marker",
+      "surface": "native-pivot-record",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/pivotCache/pivotCacheRecords1.xml"
+      ]
+    },
+    {
+      "mode": "noirdoc-exact",
+      "case": "I01_visible_email",
+      "surface": "inline-string",
+      "marker_exact_utf8_present": false,
+      "parts": [],
+      "target_is_formula": null
+    },
+    {
+      "mode": "noirdoc-exact",
+      "case": "I02_late_row_email",
+      "surface": "inline-string",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "noirdoc-exact",
+      "case": "I04_comment",
+      "surface": "comment",
+      "marker_exact_utf8_present": false,
+      "parts": [],
+      "target_is_formula": null
+    },
+    {
+      "mode": "noirdoc-exact",
+      "case": "I05_metadata",
+      "surface": "metadata",
+      "marker_exact_utf8_present": false,
+      "parts": [],
+      "target_is_formula": null
+    },
+    {
+      "mode": "noirdoc-exact",
+      "case": "I06_hyperlink_url",
+      "surface": "external-relationship",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/_rels/sheet1.xml.rels"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "noirdoc-exact",
+      "case": "I07_defined_name",
+      "surface": "defined-name",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/workbook.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "noirdoc-exact",
+      "case": "I08_sheet_title",
+      "surface": "sheet-name",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/workbook.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "noirdoc-exact",
+      "case": "I09_header",
+      "surface": "header",
+      "marker_exact_utf8_present": false,
+      "parts": [],
+      "target_is_formula": null
+    },
+    {
+      "mode": "noirdoc-exact",
+      "case": "I10_formula_literal",
+      "surface": "formula-literal",
+      "marker_exact_utf8_present": false,
+      "parts": [],
+      "target_is_formula": false
+    },
+    {
+      "mode": "noirdoc-exact",
+      "case": "I11_formula_cache",
+      "surface": "formula-cache",
+      "marker_exact_utf8_present": false,
+      "parts": [],
+      "target_is_formula": true
+    },
+    {
+      "mode": "noirdoc-exact",
+      "case": "I03_numeric_phone",
+      "surface": "numeric-cell",
+      "numeric_representation_present": true
+    },
+    {
+      "mode": "noirdoc-exact",
+      "case": "E01_pivot_cache_marker",
+      "surface": "native-pivot-record",
+      "marker_exact_utf8_present": false,
+      "parts": []
+    },
+    {
+      "mode": "xlsx-tools-default",
+      "case": "I01_visible_email",
+      "surface": "inline-string",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-default",
+      "case": "I02_late_row_email",
+      "surface": "inline-string",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-default",
+      "case": "I04_comment",
+      "surface": "comment",
+      "marker_exact_utf8_present": false,
+      "parts": [],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-default",
+      "case": "I05_metadata",
+      "surface": "metadata",
+      "marker_exact_utf8_present": false,
+      "parts": [],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-default",
+      "case": "I06_hyperlink_url",
+      "surface": "external-relationship",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/_rels/sheet1.xml.rels"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-default",
+      "case": "I07_defined_name",
+      "surface": "defined-name",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/workbook.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-default",
+      "case": "I08_sheet_title",
+      "surface": "sheet-name",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/workbook.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-default",
+      "case": "I09_header",
+      "surface": "header",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-default",
+      "case": "I10_formula_literal",
+      "surface": "formula-literal",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": true
+    },
+    {
+      "mode": "xlsx-tools-default",
+      "case": "I11_formula_cache",
+      "surface": "formula-cache",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": true
+    },
+    {
+      "mode": "xlsx-tools-default",
+      "case": "I03_numeric_phone",
+      "surface": "numeric-cell",
+      "numeric_representation_present": true
+    },
+    {
+      "mode": "xlsx-tools-default",
+      "case": "E01_pivot_cache_marker",
+      "surface": "native-pivot-record",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/pivotCache/pivotCacheRecords1.xml"
+      ]
+    },
+    {
+      "mode": "xlsx-tools-max",
+      "case": "I01_visible_email",
+      "surface": "inline-string",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-max",
+      "case": "I02_late_row_email",
+      "surface": "inline-string",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-max",
+      "case": "I04_comment",
+      "surface": "comment",
+      "marker_exact_utf8_present": false,
+      "parts": [],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-max",
+      "case": "I05_metadata",
+      "surface": "metadata",
+      "marker_exact_utf8_present": false,
+      "parts": [],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-max",
+      "case": "I06_hyperlink_url",
+      "surface": "external-relationship",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/_rels/sheet1.xml.rels"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-max",
+      "case": "I07_defined_name",
+      "surface": "defined-name",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/workbook.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-max",
+      "case": "I08_sheet_title",
+      "surface": "sheet-name",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/workbook.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-max",
+      "case": "I09_header",
+      "surface": "header",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": null
+    },
+    {
+      "mode": "xlsx-tools-max",
+      "case": "I10_formula_literal",
+      "surface": "formula-literal",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": true
+    },
+    {
+      "mode": "xlsx-tools-max",
+      "case": "I11_formula_cache",
+      "surface": "formula-cache",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/worksheets/sheet1.xml"
+      ],
+      "target_is_formula": true
+    },
+    {
+      "mode": "xlsx-tools-max",
+      "case": "I03_numeric_phone",
+      "surface": "numeric-cell",
+      "numeric_representation_present": true
+    },
+    {
+      "mode": "xlsx-tools-max",
+      "case": "E01_pivot_cache_marker",
+      "surface": "native-pivot-record",
+      "marker_exact_utf8_present": true,
+      "parts": [
+        "xl/pivotCache/pivotCacheRecords1.xml"
+      ]
+    }
+  ]
+}

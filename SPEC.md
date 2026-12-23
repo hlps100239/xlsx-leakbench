@@ -1,6 +1,6 @@
-# XLSX-LeakBench specification (v0.3.0)
+# XLSX-LeakBench specification (v0.4.0)
 
-This document defines what the verifier promises, what the fixtures contain, and how they are scored. If the code and this document disagree, that is a bug.
+This document defines what the known-value verifier promises, what the fixtures contain, and how they are scored. New automatic discovery and conservative copy sanitization are specified in [PRIVACY_V04.md](docs/PRIVACY_V04.md). If the code and this document disagree, that is a bug.
 
 ## 1. Question answered
 
@@ -21,8 +21,8 @@ Decided in this order:
    - a scan limit stopped the scan (`coverage.limits_hit`, section 6);
    - strict mode is on and there is a coverage gap.
 4. **`CLEAN`** (exit 0): no finding, and every part was parsed as XML or recognised as an image.
-   - **Images** (section 5) are the only parts allowed to be partly checked without downgrading the verdict.
-   - **How each gap is reported:** it appears in `coverage.coverage_gaps`, `coverage.ocr_performed` is `false`, and `notes` carries a human-readable line saying that text inside images was not checked.
+   - **Images** (section 5) and ambiguous untyped numeric values coinciding with a supplied known date serial are explicitly flagged coverage gaps; nonstrict verification retains the historical convention of not calling a bare number a date.
+   - **How each gap is reported:** it appears in coverage.coverage_gaps and notes. For images, OCR is not performed; for date serial ambiguity, the note explains that a bare number may be a date or an ordinary code.
    - **Every other binary part** makes the verdict `INCOMPLETE`.
    - **Strict mode** (`verify(..., strict=True)`, CLI `--strict`, `evaluate --strict`) also makes coverage gaps a reason for `INCOMPLETE`.
 
@@ -135,6 +135,8 @@ The values file is `{"values": [{"id": ..., "value": ...}]}`, also checked when 
 
 The redaction guard (section 7) writes a literal token, so an ID cannot inject regular-expression replacement syntax.
 
+**Formatted digit values (v0.4).** For eligible known digit values, the verifier checks exact normalized spelling (using digit-run boundaries at numeric ends) as well as normalized digits separated by bounded runs of up to eight permitted separators per gap. Parenthesis-space combinations no longer hide an otherwise exact known phone/account value. The longer adjacent digit-run decoy remains distinct. Literal exact spelling can contain more than eight separators; arbitrary differently formatted longer separator runs are not promised.
+
 ## 5. Coverage
 
 - Every `.xml`, `.rels`, `.vml` and `.svg` member is parsed by the safe parser (section 6) and walked.
@@ -142,7 +144,7 @@ The redaction guard (section 7) writes a literal token, so an ID cannot inject r
   - Every other parsed member has every text node, tail and attribute value checked (kind `xml`).
   - **Attributes that only hold indexes, counts or ids are skipped**, so a digit value cannot match a structural number: `fmtid`, `pid`, `sheetId`, `localSheetId`, `numFmtId`, `xfId`, `fontId`, `fillId`, `borderId`, `dxfId`, `count`, `uniqueCount`, `cacheId`, `fld`, `sqlType`, `hierarchy`, `level`, `mappingCount`, `uid`, `documentId`, `rupBuild`, `lastEdited`, `lowestEdited`, `authorId`, and `v` on a pivot `<x>` index.
   - **XML comments and processing instructions** are collected in the first parsing pass (section 6) and checked as kinds `xml-comment` and `xml-processing-instruction`. The XML declaration is not a processing instruction.
-  - Inside `sheetData` only cell content is checked (formula text, `<v>`, inline strings and their phonetic runs and run properties); cell and row attributes are structural.
+  - Inside sheetData, cell contents are specially walked and other nonstructural cell/row attributes and extension elements are scanned. Structural cell/row references, styles, flags and indices are skipped. A pure literal string-concatenation formula is additionally checked as formula-derived-literal; unsupported dynamic string-producing formulas prevent a complete clean verdict.
   - An SVG is also recorded as a coverage gap, because raster images embedded in it are not OCR'd.
 - Every other member is byte-scanned. Then:
   - **Images:** a part whose bytes start with the signature of its extension is recorded as a **coverage gap**. The signatures are png, jpg/jpeg, gif, bmp, tif/tiff, wmf, and emf (`EMR_HEADER` plus " EMF" at offset 40). Its pixels are not OCR'd and its compressed metadata (for example PNG `zTXt`/`iTXt`) is not decoded.
@@ -156,7 +158,7 @@ The redaction guard (section 7) writes a literal token, so an ID cannot inject r
 
 ## 6. Safety and resource limits
 
-The verifier never executes content, never follows external relationships, never resolves DTDs, entities or URLs, and never writes files.
+The verifier never executes content, never follows external relationships, never resolves DTDs, entities or URLs, and never writes files. Before opening the ZIP, its central directory is counted with a bounded fixed-header walk; overlapping/unreferenced local entries and inconsistent local names/CRC/sizes/descriptors are refused. ZIP64 central-directory and multi-disk packages are refused. ZIP comments/extra fields receive raw byte coverage only and make coverage incomplete if present. Noncanonical/internal-missing relationship targets and unsupported dynamic string formulas cannot report a complete CLEAN verdict. The separate sanitizer is opt-in via its own command and creates a verified copy only.
 
 | Limit | Default | Effect when exceeded |
 |---|---|---|

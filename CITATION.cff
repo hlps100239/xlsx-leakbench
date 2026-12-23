@@ -4,10 +4,10 @@ title: "XLSX-LeakBench"
 type: software
 authors:
   - name: "XLSX-LeakBench contributors"
-version: 0.3.0
+version: 0.4.0
 license: MIT
 repository-code: "https://github.com/hlps100239/xlsx-leakbench"
-abstract: "A synthetic benchmark and known-value residual-data verifier for XLSX workbooks."
+abstract: "Local XLSX privacy candidate discovery, safe-copy sanitation, residual verification, and reproducible benchmarks."
 keywords:
   - privacy
   - spreadsheets

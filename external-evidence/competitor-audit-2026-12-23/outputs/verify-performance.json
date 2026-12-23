@@ -1,0 +1,17 @@
+{
+  "measurements": {
+    "leakbench_v03": {
+      "n": 300,
+      "median_ms": 3.674791,
+      "p95_ms": 5.098745,
+      "sum_ms": 939.954
+    },
+    "anonymizer_literal": {
+      "n": 300,
+      "median_ms": 3.795203,
+      "p95_ms": 5.887447,
+      "sum_ms": 1156.857
+    }
+  },
+  "scope": "same 60 small synthetic workbooks x5, warmed both once, alternating order across iterations; both supplied explicit known values. LeakBench performs package bounds, parser and location reporting; Anonymizer _literal_residual performs independent literal backstop with header parsing. No large-workbook or desktop timing claim. Same process includes both modules, so no tool-specific RSS comparison."
+}

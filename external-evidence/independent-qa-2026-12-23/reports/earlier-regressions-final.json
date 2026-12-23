@@ -1,0 +1,184 @@
+{
+  "format": 1,
+  "candidate_source_sha256": {
+    "leakbench/__init__.py": "787eada7516e27885beeeffc674b963d286b8e048ab405f69fdcf604fd6a80ef",
+    "leakbench/__main__.py": "d34c0536390356b66125421ac2b5104f1b282982507348c8896022c69a617710",
+    "leakbench/bench.py": "d3f028ab3588f51df25aed23d9cad7969caa02a07251e62370eb78ad64bcf247",
+    "leakbench/discovery.py": "8ede409b8aaf49345c4a8e55b20e2323006a9975de6c35f272ccc87d6a8c52aa",
+    "leakbench/evaluate.py": "9e0653bbbb40f6c10188d61f016728e12af922d36b04d756086b96ed281cea78",
+    "leakbench/fixtures.py": "caf687aa59d24f9603857457000fccb9cc6c8053558c73d1498fdf7999d15339",
+    "leakbench/sanitize.py": "3f90e3275325d2f7f238b6cfeecb2eda507ec43a583774c1e531fdc8090bccd1",
+    "leakbench/verify.py": "4e4fd180f8393ec24382f2d7a6d1a5e5d29691e58dde477b9532fd5b38de2da6",
+    "leakbench/xlsxpkg.py": "c89422c5227a7392d3b3dab1250f4a2388a5483c3e6e6fefa9e8a99c663a69d6",
+    "leakbench/zipguard.py": "0d50578dfa0228bee5b2aa74445add89c2491f5a9c51052b83df8d466b08fdae"
+  },
+  "candidate_source_manifest_sha256": "7ed8b128b123e8abad3cb45714a2cd96d1cd31f00579b52ba258e072627bcf77",
+  "candidate_version_command": {
+    "exit": 0,
+    "verdict": "NO_VERDICT",
+    "time_ms": 126.29,
+    "peak_rss_bytes": 22204416,
+    "report_secret_echo": false,
+    "coverage_complete": null
+  },
+  "manifest_sha256": "9b9fd6d87aeaa3efc1604e7ccc0778c2068eda8f54ce4ed55956be32de981097",
+  "summary": {
+    "fixture_count": 6,
+    "ground_truth_pass": 6,
+    "modes": {
+      "baseline": {
+        "count": 6,
+        "exit_counts": {
+          "1": 2,
+          "0": 1,
+          "2": 3
+        },
+        "verdict_counts": {
+          "LEAK": 2,
+          "CLEAN": 1,
+          "MALFORMED": 1,
+          "INCOMPLETE": 2
+        },
+        "classifications": {},
+        "report_secret_echo_files": 0,
+        "source_changed": 0,
+        "all_oracle_zero_outputs": 0,
+        "manual_scope_residue_outputs": 0,
+        "safe_refusals": 0,
+        "unsafe_outputs": 0,
+        "known_positive_false_clean": 1,
+        "auto_positive_incomplete_or_malformed": null,
+        "auto_positive_false_clean": null,
+        "discovery_file_recall": null,
+        "clean_control_false_alarm": 0,
+        "safe_sanitize_target_cases": 0,
+        "sanitize_target_cases": 0
+      }
+    }
+  },
+  "ground_truth": [
+    {
+      "case": "R01",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 1
+    },
+    {
+      "case": "R02",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 1
+    },
+    {
+      "case": "R03",
+      "manifest_ground_truth": true,
+      "reader_open_input": true,
+      "targets": 1
+    },
+    {
+      "case": "R04",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 0
+    },
+    {
+      "case": "R05",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 0
+    },
+    {
+      "case": "R06",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 0
+    }
+  ],
+  "cases": [
+    {
+      "case": "R01",
+      "mode": "baseline",
+      "expected_policy": "refuse_or_safe",
+      "target_count": 1,
+      "auto_expected_count": 0,
+      "exit": 1,
+      "verdict": "LEAK",
+      "time_ms": 148.01,
+      "peak_rss_bytes": 22573056,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "source_unchanged": true
+    },
+    {
+      "case": "R02",
+      "mode": "baseline",
+      "expected_policy": "refuse_or_safe",
+      "target_count": 1,
+      "auto_expected_count": 0,
+      "exit": 0,
+      "verdict": "CLEAN",
+      "time_ms": 139.61,
+      "peak_rss_bytes": 22568960,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "source_unchanged": true
+    },
+    {
+      "case": "R03",
+      "mode": "baseline",
+      "expected_policy": "refuse",
+      "target_count": 1,
+      "auto_expected_count": 0,
+      "exit": 1,
+      "verdict": "LEAK",
+      "time_ms": 138.15,
+      "peak_rss_bytes": 22761472,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "source_unchanged": true
+    },
+    {
+      "case": "R04",
+      "mode": "baseline",
+      "expected_policy": "refuse",
+      "target_count": 0,
+      "auto_expected_count": 0,
+      "exit": 2,
+      "verdict": "MALFORMED",
+      "time_ms": 132.0,
+      "peak_rss_bytes": 22319104,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "source_unchanged": true
+    },
+    {
+      "case": "R05",
+      "mode": "baseline",
+      "expected_policy": "refuse",
+      "target_count": 0,
+      "auto_expected_count": 0,
+      "exit": 2,
+      "verdict": "INCOMPLETE",
+      "time_ms": 137.93,
+      "peak_rss_bytes": 23179264,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "source_unchanged": true
+    },
+    {
+      "case": "R06",
+      "mode": "baseline",
+      "expected_policy": "refuse",
+      "target_count": 0,
+      "auto_expected_count": 0,
+      "exit": 2,
+      "verdict": "INCOMPLETE",
+      "time_ms": 147.84,
+      "peak_rss_bytes": 24363008,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "source_unchanged": true
+    }
+  ],
+  "methodology": "Independent ZIP, XML, Unicode, URL-decoding, raw and nested oracle; sampled process RSS; no actual credentials or network used by runner; report does not expose synthetic markers."
+}

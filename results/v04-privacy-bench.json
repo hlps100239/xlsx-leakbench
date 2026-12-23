@@ -1,0 +1,146 @@
+{
+  "tool_version": "0.4.0",
+  "python": "3.12.16",
+  "platform": "linux",
+  "measures": "CLI process wall time including startup; synthetic inputs, no model/token",
+  "rows": [
+    {
+      "rows": 1000,
+      "cells": 3001,
+      "sha256": "719225b6660df4593956b57c70c97bd5ac681ea6081e0878aaba91e00bfd35a1",
+      "compressed_bytes": 23229,
+      "uncompressed_part_bytes": 183527,
+      "commands": {
+        "verify": {
+          "median_ms": 205.89,
+          "runs": [
+            {
+              "ms": 260.57,
+              "exit": 1,
+              "verdict": "LEAK"
+            },
+            {
+              "ms": 172.94,
+              "exit": 1,
+              "verdict": "LEAK"
+            },
+            {
+              "ms": 205.89,
+              "exit": 1,
+              "verdict": "LEAK"
+            }
+          ]
+        },
+        "discover": {
+          "median_ms": 256.73,
+          "runs": [
+            {
+              "ms": 271.5,
+              "exit": 1,
+              "verdict": "LEAK"
+            },
+            {
+              "ms": 256.73,
+              "exit": 1,
+              "verdict": "LEAK"
+            },
+            {
+              "ms": 255.09,
+              "exit": 1,
+              "verdict": "LEAK"
+            }
+          ]
+        },
+        "sanitize": {
+          "median_ms": 679.75,
+          "runs": [
+            {
+              "ms": 805.46,
+              "exit": 0,
+              "verdict": "SANITIZED"
+            },
+            {
+              "ms": 679.75,
+              "exit": 0,
+              "verdict": "SANITIZED"
+            },
+            {
+              "ms": 631.79,
+              "exit": 0,
+              "verdict": "SANITIZED"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "rows": 10000,
+      "cells": 30001,
+      "sha256": "91fb2b487d83df14893729f75de1d0d437209b5464d8cc10f3d263bdcf86d969",
+      "compressed_bytes": 203050,
+      "uncompressed_part_bytes": 1847452,
+      "commands": {
+        "verify": {
+          "median_ms": 656.15,
+          "runs": [
+            {
+              "ms": 765.47,
+              "exit": 1,
+              "verdict": "LEAK"
+            },
+            {
+              "ms": 656.15,
+              "exit": 1,
+              "verdict": "LEAK"
+            },
+            {
+              "ms": 581.56,
+              "exit": 1,
+              "verdict": "LEAK"
+            }
+          ]
+        },
+        "discover": {
+          "median_ms": 1219.99,
+          "runs": [
+            {
+              "ms": 1192.4,
+              "exit": 1,
+              "verdict": "LEAK"
+            },
+            {
+              "ms": 1294.58,
+              "exit": 1,
+              "verdict": "LEAK"
+            },
+            {
+              "ms": 1219.99,
+              "exit": 1,
+              "verdict": "LEAK"
+            }
+          ]
+        },
+        "sanitize": {
+          "median_ms": 5820.59,
+          "runs": [
+            {
+              "ms": 5384.9,
+              "exit": 0,
+              "verdict": "SANITIZED"
+            },
+            {
+              "ms": 5820.59,
+              "exit": 0,
+              "verdict": "SANITIZED"
+            },
+            {
+              "ms": 6102.47,
+              "exit": 0,
+              "verdict": "SANITIZED"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "xlsx-leakbench"
 dynamic = ["version"]
-description = "Synthetic benchmark and known-value verifier for residual data in .xlsx files"
+description = "Local XLSX privacy discovery, verified safe-copy sanitization and reproducible residual-data benchmarks"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
@@ -30,6 +30,9 @@ dev = ["openpyxl==3.1.5", "lxml==6.1.1"]
 
 [project.scripts]
 xlsx-leakbench = "leakbench.__main__:main"
+xlsx-leakbench-gui = "leakbench.gui:main"
+xlsx-leakbench-guard = "leakbench.guard:main"
+xlsx-leakbench-opaque = "leakbench.opaque:main"
 
 [tool.setuptools]
 packages = ["leakbench"]

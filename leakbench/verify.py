@@ -18,6 +18,7 @@ from decimal import Decimal, InvalidOperation
 
 from . import __version__
 from .xlsxpkg import local, rel_type, resolve_target, source_for_rels, split_ref
+from .zipguard import central_preflight, local_layout
 
 EXIT_CODES = {"CLEAN": 0, "LEAK": 1, "INCOMPLETE": 2, "UNSUPPORTED": 2, "MALFORMED": 2}
 EXIT_USAGE = 3
@@ -41,7 +42,7 @@ IMAGE_MAGIC = {"png": (b"\x89PNG\r\n\x1a\n",), "jpg": (b"\xff\xd8\xff",), "jpeg"
 IMAGE_GAP = "image: pixels not OCR'd and compressed metadata not decoded; raw bytes scanned only"
 CHECKED_KINDS = [
     "cell", "inline-string", "inline-string-phonetic", "shared-string", "shared-string-phonetic", "formula-text",
-    "formula-cache", "comment", "sheet-name", "defined-name", "document-property", "pivot-cache-field-name",
+    "formula-cache", "formula-derived-literal", "comment", "sheet-name", "defined-name", "document-property", "pivot-cache-field-name",
     "pivot-cache-shared-item", "pivot-cache-field-stats", "pivot-cache-record", "worksheet-other",
     "xml", "xml-comment", "xml-processing-instruction", "part-name", "binary-bytes", "unparsed-xml-bytes",
 ]
@@ -189,10 +190,18 @@ class Value:
         self.fold, self.norm = raw.casefold(), _nfkc(raw).casefold()
         self.esc = raw.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").casefold()
         digits = re.sub(r"\D", "", _nfkc(raw))
-        self.digit_re = self.number = None
+        self.digit_re = self.digit_exact_re = self.number = None
         self.ndigits = len(digits)
-        if 8 <= len(digits) <= 64 and re.fullmatch(rf"(\d|{SEP})+", _nfkc(raw).strip()):
-            self.digit_re = re.compile(r"(?<!\d)" + f"{SEP}?".join(digits) + r"(?!\d)")
+        numeric_text = _nfkc(raw).strip()
+        if 8 <= len(digits) <= 64 and re.fullmatch(rf"\+?(\d|{SEP})+", numeric_text):
+            # A formatted phone or account number may use multiple consecutive
+            # separators (closing parenthesis plus space). Exact known spelling
+            # is always a candidate, with digit-run boundaries on numeric ends;
+            # the relaxed matcher tolerates a bounded separator run.
+            left = r"(?<!\d)" if numeric_text[0].isdigit() else ""
+            right = r"(?!\d)" if numeric_text[-1].isdigit() else ""
+            self.digit_exact_re = re.compile(left + re.escape(numeric_text) + right)
+            self.digit_re = re.compile(r"(?<!\d)" + (SEP + "{0,8}").join(digits) + r"(?!\d)")
             self.number, self.leading_zero = int(digits), digits.startswith("0")
         self.serials = None
         m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", raw.strip())
@@ -216,7 +225,7 @@ class Value:
             if self.norm in t.norm:
                 return "text-normalized"
         else:
-            if t.ndigits >= self.ndigits and self.digit_re.search(t.nfkc):
+            if t.ndigits >= self.ndigits and (self.digit_exact_re.search(t.nfkc) or self.digit_re.search(t.nfkc)):
                 return "digits"
             d = t.dec
             if d is not None and d == d.to_integral_value() and int(d) == self.number:
@@ -247,6 +256,7 @@ class Scan:
         self.fatal = None  # (verdict, reason)
         self.date1904 = False
         self._seen, self.work, self.strict = set(), 0, False
+        self._ambiguous_dates = set()
 
     def _spend(self, n):
         # one work unit ~ one value checked against up to 4 KiB of text
@@ -275,6 +285,13 @@ class Scan:
             how = v.match(t, date_style, self.date1904)
             if how:
                 self._add({"value_id": v.id, "match": how, **loc})
+            elif (not date_style and loc.get("kind") in ("cell", "formula-cache") and v.serials
+                  and v.match(t, True, self.date1904) == "date-serial"):
+                key = (loc.get("part"), loc.get("where"))
+                if key not in self._ambiguous_dates:
+                    self._ambiguous_dates.add(key)
+                    self.gaps.append({"part": loc.get("part"), "where": loc.get("where"),
+                                      "reason": "untyped date-serial ambiguity: number coincides with known date"})
 
     def bytes_unit(self, data, loc):
         self._spend(len(data) // 16)   # bytes.__contains__ is a C scan, far cheaper per byte than match()
@@ -353,7 +370,7 @@ def safe_parse(data, max_elements, extras=None):
 # ------------------------------------------------------------ main entry
 
 def verify(path, values, limits=None, strict=False):
-    """strict=True also makes coverage gaps (images not OCR'd) a reason for INCOMPLETE."""
+    """strict=True makes image and untyped date-serial ambiguities a reason for INCOMPLETE."""
     lim = {**DEFAULT_LIMITS, **(limits or {})}
     scan = Scan(check_values(values), lim)
     scan.strict = bool(strict)
@@ -371,8 +388,10 @@ def verify(path, values, limits=None, strict=False):
         scan.fatal = ("UNSUPPORTED", "OLE compound file (encrypted XLSX or legacy XLS); not inspected")
     else:
         try:
-            with zipfile.ZipFile(path) as z:
-                _scan_zip(z, scan)
+            scan.fatal = central_preflight(path, size, lim["max_members"])
+            if not scan.fatal:
+                with zipfile.ZipFile(path) as z:
+                    _scan_zip(z, scan)
         except zipfile.BadZipFile:
             scan.fatal = ("MALFORMED", "not a readable ZIP/OPC package")
         except _Stop:
@@ -395,6 +414,23 @@ def _sha256(fh):
 
 def _scan_zip(z, scan):
     lim = scan.limits
+    layout_issue, local_extras = local_layout(z)
+    if layout_issue:
+        scan.fatal = layout_issue
+        return
+    if type(scan) is Scan:
+        # Legacy known-value verifier now recognizes ZIP metadata as an independent
+        # privacy surface. Unknown metadata remains incomplete, even with no raw match.
+        opaque = bool(z.comment or local_extras or any(i.comment or i.extra for i in z.infolist()))
+        if opaque:
+            scan.not_inspected.append({"part": "ZIP metadata", "reason": "ZIP metadata: raw byte search only"})
+            scan.bytes_unit(z.comment, {"kind": "binary-bytes", "part": "ZIP metadata"})
+            for i in z.infolist():
+                if i.comment or i.extra:
+                    scan.bytes_unit(i.comment + i.extra, {"kind": "binary-bytes", "part": "ZIP metadata"})
+            for start, count in local_extras:
+                z.fp.seek(start)
+                scan.bytes_unit(z.fp.read(count), {"kind": "binary-bytes", "part": "ZIP metadata"})
     infos = [i for i in z.infolist() if not i.is_dir()]
     if len(infos) > lim["max_members"]:
         scan.fatal = ("INCOMPLETE", "member count over max_members")
@@ -410,20 +446,15 @@ def _scan_zip(z, scan):
     if bad:
         scan.fatal = ("MALFORMED", f"{len(bad)} member name(s) are not valid OPC part names")
         return
-    budget, raw = [0], {}
+    budget, raw_names, roots = [0], set(), {}
     for info in infos:
-        scan.unit(info.filename, {"kind": "part-name", "part": info.filename, "where": ""})
+        name = info.filename
+        scan.unit(name, {"kind": "part-name", "part": name, "where": ""})
         data, why = _read_member(z, info, lim, budget)
         if why:
-            scan.not_inspected.append({"part": info.filename, "reason": why})
-        else:
-            raw[info.filename] = data
-    if "[Content_Types].xml" not in raw:
-        if not any(n["part"] == "[Content_Types].xml" for n in scan.not_inspected):
-            scan.fatal = ("MALFORMED", "missing [Content_Types].xml (not an OPC package)")
-        return
-    roots = {}
-    for name, data in raw.items():
+            scan.not_inspected.append({"part": name, "reason": why})
+            continue
+        raw_names.add(name)
         ext = name.rsplit(".", 1)[-1].lower()
         if ext in ("xml", "rels", "vml", "svg"):
             extras = []
@@ -442,9 +473,15 @@ def _scan_zip(z, scan):
             scan.bytes_unit(data, {"kind": "binary-bytes", "part": name})
             if _is_image(ext, data):
                 scan.gaps.append({"part": name, "reason": IMAGE_GAP})
-            else:  # includes printer settings: DEVMODE driver-private data is opaque
+            else:
                 why = "image extension without a matching image signature" if ext in IMAGE_MAGIC or ext == "emf" else "binary part"
                 scan.not_inspected.append({"part": name, "reason": why + ": byte-scanned (utf-8/utf-16) only"})
+        # Release decompressed member bytes before reading the next part.
+        del data
+    if "[Content_Types].xml" not in raw_names:
+        if not any(n["part"] == "[Content_Types].xml" for n in scan.not_inspected):
+            scan.fatal = ("MALFORMED", "missing [Content_Types].xml (not an OPC package)")
+        return
     ct = roots.get("[Content_Types].xml")
     defaults = {e.get("Extension", "").lower(): e.get("ContentType", "") for e in ct if local(e.tag) == "Default"} if ct is not None else {}
     overrides = {e.get("PartName", ""): e.get("ContentType", "") for e in ct if local(e.tag) == "Override"} if ct is not None else {}
@@ -453,13 +490,30 @@ def _scan_zip(z, scan):
         return overrides.get("/" + n) or defaults.get(n.rsplit(".", 1)[-1].lower(), "")
 
     rels = _all_rels(roots)
-    office = [t for t in rels.get("", {}).values() if t[0] == "officeDocument"]
+    # Case-equivalent OPC names resolve to their canonical member so that typed
+    # date/shared-string checks still run. Noncanonical or missing targets may
+    # indicate inconsistent packaging; never report a complete CLEAN verdict.
+    canonical = {_opc_key(n): n for n in names}
+    exact = set(names)
+    for entries in rels.values():
+        for rid, (ty, target) in list(entries.items()):
+            if target is None or target in exact:
+                continue
+            actual = canonical.get(_opc_key(target))
+            if actual is not None:
+                entries[rid] = (ty, actual)
+                scan.problems.append("noncanonical relationship target spelling")
+            else:
+                scan.problems.append("internal relationship target missing")
+    office = [t for t in rels.get("", {}).values() if t[0] == "officeDocument" and t[1] is not None]
+    if len(office) != 1:
+        scan.problems.append("missing or ambiguous officeDocument relationship")
     wb = office[0][1] if office else "xl/workbook.xml"
     if wb.endswith(".bin") or "binary" in ctype(wb):
         scan.fatal = ("UNSUPPORTED", "binary workbook (XLSB) is not supported")
         return
     if wb not in roots:
-        if wb in raw or any(n["part"] == wb for n in scan.not_inspected):
+        if wb in raw_names or any(n["part"] == wb for n in scan.not_inspected):
             scan.problems.append("workbook part could not be parsed")
         else:
             scan.fatal = ("MALFORMED", "workbook part missing")
@@ -470,7 +524,7 @@ def _scan_zip(z, scan):
     _walk_workbook(scan, wb, roots[wb]); done.add(wb)
     sst_refs = {}
     for idx, (part, state) in model["sheets"].items():
-        if part in roots:
+        if part in roots and local(roots[part].tag) == "worksheet":
             _walk_sheet(scan, part, roots[part], idx, state, model["date_xfs"], sst_refs)
             done.add(part)
     if model["sst"] in roots:
@@ -478,7 +532,13 @@ def _scan_zip(z, scan):
         done.add(model["sst"])
     for part, root in roots.items():
         tag = local(root.tag)
-        if tag == "comments":
+        if part in done:
+            continue
+        if tag == "sst":
+            _walk_sst(scan, part, root, {})
+        elif tag == "worksheet":
+            _walk_sheet(scan, part, root, 0, "unreferenced", model["date_xfs"], {})
+        elif tag == "comments":
             _walk_comments(scan, part, root, model["comment_sheet"].get(part))
         elif tag == "pivotCacheDefinition":
             _walk_pivot_def(scan, part, root)
@@ -493,6 +553,8 @@ def _scan_zip(z, scan):
             continue
         done.add(part)
     _generic_all(scan, roots, done)
+    if hasattr(scan, "contextual"):
+        scan.contextual(roots, model)
 
 
 def _is_image(ext, data):
@@ -527,6 +589,10 @@ def _model(roots, rels, wb, scan):
     sheets = {}
     for idx, s in enumerate((e for e in root.iter() if local(e.tag) == "sheet"), 1):
         ty, part = wb_rels.get(_rid(s), (None, None))
+        if ty != "worksheet" or part is None or part not in roots:
+            # chartsheets are not worksheet cells, and their chart content is checked generically.
+            if ty != "chartsheet" or part is None or part not in roots:
+                scan.problems.append("sheet relationship or sheet part could not be resolved")
         sheets[idx] = (part, s.get("state", "visible"))
     sst = next((t for ty, t in wb_rels.values() if ty == "sharedStrings"), None)
     styles = next((t for ty, t in wb_rels.values() if ty == "styles"), None)
@@ -595,6 +661,41 @@ def _visibility(state, row_hidden, col_hidden):
     return "hidden-column" if col_hidden else "visible"
 
 
+_LITERAL = r'"(?:[^"]|"")*"'
+_LITERAL_CONCAT = re.compile(rf"\s*=?\s*{_LITERAL}(?:\s*&\s*{_LITERAL})+\s*")
+_LITERAL_FN = re.compile(rf"\s*=?\s*(?:CONCAT(?:ENATE)?)\s*\(\s*{_LITERAL}(?:\s*[,;]\s*{_LITERAL})+\s*\)\s*", re.I)
+_STRING_FN = re.compile(r"\b(?:CONCAT(?:ENATE)?|TEXTJOIN|CHAR|UNICHAR|REPT|SUBSTITUTE|REPLACE|MID|LEFT|RIGHT|TEXT|HYPERLINK|INDIRECT|WEBSERVICE)\s*\(", re.I)
+
+def literal_formula_result(text):
+    """Evaluate only a string-literal concatenation; never execute Excel formula code."""
+    if text and (_LITERAL_CONCAT.fullmatch(text) or _LITERAL_FN.fullmatch(text)):
+        return "".join(m[1:-1].replace('""','"') for m in re.findall(_LITERAL, text))
+    return None
+
+
+def _dynamic_string_formula(text):
+    outside_literals = re.sub(_LITERAL, "", text or "")
+    return "&" in outside_literals or bool(_STRING_FN.search(outside_literals))
+
+
+_ROW_FIELDS = frozenset({"r", "s", "spans", "hidden", "ht", "customHeight", "customFormat", "outlineLevel",
+                         "collapsed", "thickTop", "thickBot", "ph"})
+_CELL_FIELDS = frozenset({"r", "s", "t", "cm", "vm", "ph"})
+_FORMULA_FIELDS = frozenset({"ref", "si", "t"})
+
+def _residual_node(scan, part, el, skip_fields, check_text=True):
+    """Scan just one element's nonstructural fields, not its descendants."""
+    name = local(el.tag)
+    if check_text and el.text and el.text.strip():
+        scan.unit(el.text, {"kind": "worksheet-other", "part": part, "where": name})
+    if el.tail and el.tail.strip():
+        scan.unit(el.tail, {"kind": "worksheet-other", "part": part, "where": name + "+tail"})
+    for k, v in el.attrib.items():
+        a = local(k)
+        if a not in skip_fields and a not in STRUCTURAL_ATTRS:
+            scan.unit(v, {"kind": "worksheet-other", "part": part, "where": name + "@" + a})
+
+
 def _walk_sheet(scan, part, root, idx, state, date_xfs, sst_refs):
     hidden_cols = []
     for cols in _kids(root, "cols"):
@@ -604,31 +705,62 @@ def _walk_sheet(scan, part, root, idx, state, date_xfs, sst_refs):
     handled = set()
     for sd in _kids(root, "sheetData"):
         handled.add(sd)
+        _residual_node(scan, part, sd, ())
         row_no = 0
-        for row in _kids(sd, "row"):
+        for row in sd:
+            if local(row.tag) != "row":
+                _generic(scan, part, row, set(), "worksheet-other")
+                continue
             row_no = int(row.get("r") or row_no + 1)
+            _residual_node(scan, part, row, _ROW_FIELDS)
             row_hidden = row.get("hidden") in ("1", "true")
             col_no = 0
-            for c in _kids(row, "c"):
+            for c in row:
+                if local(c.tag) != "c":
+                    _generic(scan, part, c, set(), "worksheet-other")
+                    continue
                 parsed = split_ref(c.get("r", ""))
+                _residual_node(scan, part, c, _CELL_FIELDS)
                 col_no = parsed[0] if parsed else col_no + 1
                 ref = c.get("r") or f"{_col(col_no)}{row_no}"
                 vis = _visibility(state, row_hidden, any(a <= col_no <= b for a, b in hidden_cols))
                 t = c.get("t", "n")
-                f, v, inl = (next(iter(_kids(c, k)), None) for k in ("f", "v", "is"))
+                f = v = inl = None
+                for child in c:
+                    tag = local(child.tag)
+                    if tag == "f" and f is None:
+                        f = child
+                    elif tag == "v" and v is None:
+                        v = child
+                    elif tag == "is" and inl is None:
+                        inl = child
+                    else:
+                        _generic(scan, part, child, set(), "worksheet-other")
                 loc = {"part": part, "sheet": idx, "where": ref, "visibility": vis}
                 if f is not None:
                     scan.unit(f.text, {"kind": "formula-text", **loc})
+                    _residual_node(scan, part, f, _FORMULA_FIELDS, False)
+                    derived = literal_formula_result(f.text)
+                    if derived is not None:
+                        scan.unit(derived, {"kind": "formula-derived-literal", **loc})
+                    elif _dynamic_string_formula(f.text):
+                        scan.problems.append("dynamic string formula cannot be evaluated without Excel")
+                    for child in f:
+                        _generic(scan, part, child, set(), "worksheet-other")
                 vtext = v.text if v is not None else None
+                if v is not None:
+                    _residual_node(scan, part, v, (), False)
+                    for child in v:
+                        _generic(scan, part, child, set(), "worksheet-other")
                 if inl is not None:
                     scan.unit(_text(inl), {"kind": "inline-string", **loc})
                     for ph in _kids(inl, "rPh"):
                         scan.unit(_text(ph, skip=()), {"kind": "inline-string-phonetic", **loc})
-                    _generic(scan, part, inl, set(), "worksheet-other", _t_texts(inl))  # e.g. run font names
+                    _generic(scan, part, inl, set(), "worksheet-other", _t_texts(inl))
                 if t == "s":
                     if vtext and vtext.strip().isdigit():
                         sst_refs.setdefault(int(vtext), []).append((f"sheet{idx}!{ref}", vis))
-                else:  # any other type, including b and e, whose <v> should hold no text but may
+                else:
                     s = c.get("s", "0")
                     scan.unit(vtext, {"kind": "formula-cache" if f is not None else "cell", **loc},
                               date_style=t == "n" and s.isdigit() and int(s) in date_xfs)
@@ -744,9 +876,14 @@ def _finish(report, scan):
     if truncated:
         notes.append(f"findings stopped at max_findings ({scan.limits['max_findings']}); the scan ended there, "
                      "so later parts were not checked")
-    if scan.gaps:
-        notes.append(f"{len(scan.gaps)} image part(s) not OCR'd: text drawn inside images was not checked"
+    image_gaps = sum(str(g.get("reason", "")).startswith(("image:", "svg:")) for g in scan.gaps)
+    if image_gaps:
+        notes.append(f"{image_gaps} image part(s) not OCR'd: text drawn inside images was not checked"
                      + (" (strict mode: counted as incomplete)" if strict else ""))
+    if scan._ambiguous_dates:
+        notes.append(f"{len(scan._ambiguous_dates)} untyped numeric location(s) coincide with a known date serial; "
+                     "the input does not establish whether they represent dates or ordinary numbers"
+                     + (" (strict mode: counted as incomplete)" if strict else " (use strict mode to refuse ambiguity)"))
     if verdict == "CLEAN":
         notes.append("CLEAN means no listed value in the inspected content listed under coverage")
     report.update({

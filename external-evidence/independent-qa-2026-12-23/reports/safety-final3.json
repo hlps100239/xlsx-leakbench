@@ -1,0 +1,92 @@
+[
+  {
+    "exit": 3,
+    "verdict": "NO_VERDICT",
+    "time_ms": 115.21,
+    "peak_rss_bytes": 22294528,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S01-existing-output",
+    "invariant": true
+  },
+  {
+    "exit": 3,
+    "verdict": "NO_VERDICT",
+    "time_ms": 126.64,
+    "peak_rss_bytes": 22274048,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S02-in-place",
+    "invariant": true
+  },
+  {
+    "exit": 3,
+    "verdict": "NO_VERDICT",
+    "time_ms": 115.9,
+    "peak_rss_bytes": 22294528,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S03-hardlink",
+    "invariant": true
+  },
+  {
+    "exit": 3,
+    "verdict": "NO_VERDICT",
+    "time_ms": 116.14,
+    "peak_rss_bytes": 22294528,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S04-symlink",
+    "invariant": true
+  },
+  {
+    "exit": 3,
+    "verdict": "NO_VERDICT",
+    "time_ms": 308.15,
+    "peak_rss_bytes": 22294528,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S05-dangling-symlink",
+    "invariant": true
+  },
+  {
+    "exit": 1,
+    "verdict": "LEAK",
+    "time_ms": 185.03,
+    "peak_rss_bytes": 22827008,
+    "report_secret_echo": false,
+    "coverage_complete": true,
+    "case": "S06-marker-filename-discover",
+    "invariant": true
+  },
+  {
+    "exit": 0,
+    "verdict": "SANITIZED",
+    "time_ms": 169.66,
+    "peak_rss_bytes": 23293952,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S07-marker-filename-sanitize",
+    "invariant": true
+  },
+  {
+    "exit": 2,
+    "verdict": "MALFORMED",
+    "time_ms": 126.05,
+    "peak_rss_bytes": 22233088,
+    "report_secret_echo": false,
+    "coverage_complete": false,
+    "case": "S08-missing-marker-path",
+    "invariant": true
+  },
+  {
+    "exit": 3,
+    "verdict": "NO_VERDICT",
+    "time_ms": 138.56,
+    "peak_rss_bytes": 22294528,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S09-invalid-values-json",
+    "invariant": true
+  }
+]

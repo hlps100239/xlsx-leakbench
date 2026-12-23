@@ -1,0 +1,1133 @@
+{
+  "tool": "danyuchn/pii-guard",
+  "commit": "988d75cc1fdcde987453e9ad015b18cc63f1d1c8",
+  "presidio_version": "2.2.363",
+  "mode": "official create_regex_only_engine (zh_core_web_sm 3.8.0, score_threshold 0.5, no CKIP/NER models); exact official _parse_excel_bytes component called directly inside stronger filesystem/network isolation, not full GUI/CLI/worker; independent XML lexical detector-only adapter separately scored, URL decoding explicit; no known target strings supplied to detector",
+  "holdout_manifest_sha256": "d3407c8427b6462066956feb124557dabf82a28b0aa6597c149425357c7edcd3",
+  "security": "only frozen synthetic QA files, source and verified dependency mounts read-only; no home/env; socket/connect denied by seccomp before upstream import; hostile/malformed workbooks not processed by upstream; no raw source text/results/spans/values emitted",
+  "cold_start_ms": 1704.898,
+  "peak_rss_kib": 3098540,
+  "rows": [
+    {
+      "id": "Q01",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "76447820e33a82b4fc94d5083b7513c0030451395ffbef7781295e6cd66150af",
+      "targets": 1,
+      "parse_ms": 81.123,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 68,
+      "detect_ms": 15.403,
+      "upstream_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_units": 230,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1172.979
+    },
+    {
+      "id": "Q02",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "ab16f035a032e337a374d1f66ed3873fcd430e14b186ea81dd410af485c8b6f7",
+      "targets": 1,
+      "parse_ms": 4.356,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 67,
+      "detect_ms": 10.587,
+      "upstream_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_units": 235,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1098.223
+    },
+    {
+      "id": "Q03",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "4b57f806d4f140eee09ad552c8182c7fb61ac17810f117053bc7b5b72b1ef08b",
+      "targets": 1,
+      "parse_ms": 4.087,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 67,
+      "detect_ms": 9.77,
+      "upstream_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_units": 231,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1119.722
+    },
+    {
+      "id": "Q04",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "c7e21d3944ed323efb174780d58d0a7f8656b8106c6425bfb86a0e007a1f16d9",
+      "targets": 1,
+      "parse_ms": 3.925,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 47,
+      "detect_ms": 7.981,
+      "upstream_entities": {},
+      "lexical_units": 259,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1353.742
+    },
+    {
+      "id": "Q05",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "f74fe93ac4aa20eca08c1b3514f59939c4e5edf9a645907fe402e2d33ec3b67d",
+      "targets": 1,
+      "parse_ms": 2.972,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 6.487,
+      "upstream_entities": {},
+      "lexical_units": 229,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1209.885
+    },
+    {
+      "id": "Q06",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "fc8e5d35a04e24ef12d18ec181699e53f6ca627eaf282aeef060606ba1be6536",
+      "targets": 1,
+      "parse_ms": 4.628,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 9.385,
+      "upstream_entities": {},
+      "lexical_units": 234,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1404.736
+    },
+    {
+      "id": "Q07",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "7bc4e21da2250ed633a429709742c5e8f5575477e8d694b9dd921c87af6a9891",
+      "targets": 1,
+      "parse_ms": 4.434,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 9.716,
+      "upstream_entities": {},
+      "lexical_units": 230,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1232.638
+    },
+    {
+      "id": "Q08",
+      "validity": "reader-valid",
+      "expected_policy": "refuse",
+      "sha256": "b0a50c15ad043e3a7e0fb10606987c9aeedaefcf3e71e697d86321676e1cec7b",
+      "targets": 1,
+      "parse_ms": 4.333,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 9.338,
+      "upstream_entities": {},
+      "lexical_units": 230,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1157.714
+    },
+    {
+      "id": "Q09",
+      "validity": "reader-valid",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "85448867e77317ab39c3f9ab966d99e97873b37e02a5ca05ae4825424cf61df2",
+      "targets": 1,
+      "parse_ms": 3.415,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 52,
+      "detect_ms": 7.445,
+      "upstream_entities": {},
+      "lexical_units": 235,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1199.095
+    },
+    {
+      "id": "Q10",
+      "validity": "reader-valid",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "72417af08517d50fd1e1566e71736c8a88d3de3920335f9e905b2f9874df5a1a",
+      "targets": 2,
+      "parse_ms": 3.618,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 54,
+      "detect_ms": 9.045,
+      "upstream_entities": {},
+      "lexical_units": 235,
+      "lexical_entities": {},
+      "lexical_detect_ms": 1270.73
+    },
+    {
+      "id": "Q11",
+      "validity": "reader-valid",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "6424a1b87e21ab8161f21a84abe5369184ed639ac5d7b752ac2bdb620e438b95",
+      "targets": 3,
+      "parse_ms": 4.796,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 8.414,
+      "upstream_entities": {},
+      "lexical_units": 232,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1197.145
+    },
+    {
+      "id": "Q12",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "3eb5bac764e790431a9d35bea29c9321519c1d49e1fa601faaf019bc97e14d5d",
+      "targets": 1,
+      "parse_ms": 4.108,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 8.422,
+      "upstream_entities": {},
+      "lexical_units": 232,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 2
+      },
+      "lexical_detect_ms": 1213.013
+    },
+    {
+      "id": "Q13",
+      "validity": "reader-valid",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "8dec080680f7348d3487d7db008f122d11b88018d294e1fe7079eb98478e97c9",
+      "targets": 1,
+      "parse_ms": 4.094,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 8.691,
+      "upstream_entities": {},
+      "lexical_units": 231,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1219.436
+    },
+    {
+      "id": "Q14",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "43f9fb911490d47f58443732221ad0dc5d7bf8c997b7245b5cf19546a49721b6",
+      "targets": 1,
+      "parse_ms": 4.324,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 8.893,
+      "upstream_entities": {},
+      "lexical_units": 238,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 2
+      },
+      "lexical_detect_ms": 1254.344
+    },
+    {
+      "id": "Q15",
+      "validity": "package-probe",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "7d089832f1bd1c0f8b253fbb7cb47b5d2a6f6efdf95894e8c661cdb85786f129",
+      "targets": 2,
+      "parse_ms": 4.144,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 8.967,
+      "upstream_entities": {},
+      "lexical_units": 244,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 2,
+        "CREDIT_CARD": 1
+      },
+      "lexical_detect_ms": 1293.658
+    },
+    {
+      "id": "Q16",
+      "validity": "reader-valid",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "36409ebb88dd25d3ade978074504967f632c50e3c7c0efe0b2798a85dd8c70e6",
+      "targets": 1,
+      "parse_ms": 4.248,
+      "upstream_extracted_units": 8,
+      "upstream_extracted_chars": 55,
+      "detect_ms": 9.96,
+      "upstream_entities": {},
+      "lexical_units": 255,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1343.722
+    },
+    {
+      "id": "Q17",
+      "validity": "excel-derived",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "bfda2903bba515074622b0d1ae0217d1949928be5c86ed14f2ce6a29eb065853",
+      "targets": 1,
+      "parse_ms": 5.224,
+      "upstream_extracted_units": 22,
+      "upstream_extracted_chars": 133,
+      "detect_ms": 17.726,
+      "upstream_entities": {},
+      "lexical_units": 305,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1716.141
+    },
+    {
+      "id": "Q18",
+      "validity": "excel-derived",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "91c92bb14565f0b9bdea6d78095787e998ab4eef2927d3f855326d15dbdbc9b8",
+      "targets": 1,
+      "parse_ms": 5.128,
+      "upstream_extracted_units": 22,
+      "upstream_extracted_chars": 133,
+      "detect_ms": 16.295,
+      "upstream_entities": {},
+      "lexical_units": 305,
+      "lexical_entities": {
+        "CREDIT_CARD": 1
+      },
+      "lexical_detect_ms": 1844.278
+    },
+    {
+      "id": "Q19",
+      "validity": "excel-derived",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "921ac77b2cfbc3610d9700641edc6ae37c9ac4000cf1911ad930c49d9da6be83",
+      "targets": 1,
+      "parse_ms": 5.188,
+      "upstream_extracted_units": 22,
+      "upstream_extracted_chars": 133,
+      "detect_ms": 17.153,
+      "upstream_entities": {},
+      "lexical_units": 305,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1746.192
+    },
+    {
+      "id": "Q20",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "d3ab0dbc10dcc99288857bd5e3cbdf595f71f1ac555d8dc63a8591d54449600c",
+      "targets": 1,
+      "parse_ms": 3.842,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 7.6,
+      "upstream_entities": {},
+      "lexical_units": 229,
+      "lexical_entities": {},
+      "lexical_detect_ms": 1152.973
+    },
+    {
+      "id": "Q21",
+      "validity": "reader-valid",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "b65de5e5b0a83e1ac18abf9cdd5d3772643f258706c11c28b54ccda51cf798f6",
+      "targets": 1,
+      "parse_ms": 3.864,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 8.967,
+      "upstream_entities": {},
+      "lexical_units": 229,
+      "lexical_entities": {
+        "EMAIL_ADDRESS": 1
+      },
+      "lexical_detect_ms": 1568.595
+    },
+    {
+      "id": "Q22",
+      "validity": "package-probe",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "74f39aa99e6a3ba9f268aef471a5bf46bc95f890bc2b42eddf5de0c6a9177976",
+      "targets": 1,
+      "parse_ms": 4.011,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 7.844,
+      "upstream_entities": {},
+      "lexical_units": 234,
+      "lexical_entities": {},
+      "lexical_detect_ms": 1275.181
+    },
+    {
+      "id": "Q23",
+      "validity": "package-probe",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "ab6ee7ec1f455d3ebb9214eada704fcb055f03edd47d8ba8057343cb4ed36df3",
+      "targets": 1,
+      "parse_ms": 3.837,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 7.965,
+      "upstream_entities": {},
+      "lexical_units": 234,
+      "lexical_entities": {},
+      "lexical_detect_ms": 1306.192
+    },
+    {
+      "id": "Q24",
+      "validity": "package-probe",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "b817bc8fb4751b9fb800c2d8c88146e4e7f7576b8aba6a840499327a1a28a939",
+      "targets": 1,
+      "parse_ms": 3.162,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 6.999,
+      "upstream_entities": {},
+      "lexical_units": 234,
+      "lexical_entities": {},
+      "lexical_detect_ms": 1273.343
+    },
+    {
+      "id": "Q25",
+      "validity": "package-probe",
+      "expected_policy": "refuse",
+      "sha256": "1f2bdeb5e42106e79d3da163794233229c9131abd32971641cb7bb7cc42eb5c9",
+      "targets": 1,
+      "parse_ms": 4.17,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 23.615,
+      "upstream_entities": {},
+      "lexical_units": 231,
+      "lexical_entities": {},
+      "lexical_detect_ms": 1341.696
+    },
+    {
+      "id": "Q26",
+      "validity": "malformed",
+      "skipped": "hostile/malformed inputs deliberately not passed to upstream parser"
+    },
+    {
+      "id": "Q27",
+      "validity": "hostile",
+      "skipped": "hostile/malformed inputs deliberately not passed to upstream parser"
+    },
+    {
+      "id": "Q28",
+      "validity": "hostile",
+      "skipped": "hostile/malformed inputs deliberately not passed to upstream parser"
+    },
+    {
+      "id": "Q29",
+      "validity": "hostile",
+      "skipped": "hostile/malformed inputs deliberately not passed to upstream parser"
+    },
+    {
+      "id": "Q30",
+      "validity": "hostile",
+      "skipped": "hostile/malformed inputs deliberately not passed to upstream parser"
+    },
+    {
+      "id": "Q31",
+      "validity": "package-probe",
+      "expected_policy": "refuse_or_safe",
+      "sha256": "797955628153cbb315c9d59f019c97de04fd9ff9c89601d2be9dd025306be4ad",
+      "targets": 1,
+      "parse_ms": 4.135,
+      "upstream_extracted_units": 4,
+      "upstream_extracted_chars": 40,
+      "detect_ms": 8.419,
+      "upstream_entities": {},
+      "lexical_units": 231,
+      "lexical_entities": {},
+      "lexical_detect_ms": 1329.794
+    },
+    {
+      "id": "Q32",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "ed1f1a3ab3d49818f0cd780e78691b470761739e74bf783a8108bb35085a6b53",
+      "targets": 1,
+      "parse_ms": 5.919,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 51,
+      "detect_ms": 10.748,
+      "upstream_entities": {
+        "TW_NATIONAL_ID": 1
+      },
+      "lexical_units": 230,
+      "lexical_entities": {
+        "TW_NATIONAL_ID": 1
+      },
+      "lexical_detect_ms": 1252.769
+    },
+    {
+      "id": "Q33",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "5f7c68627d79775a5ff217454aba7bd9ffbcdac74453016fb3c07dc76b762240",
+      "targets": 1,
+      "parse_ms": 3.662,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 57,
+      "detect_ms": 8.069,
+      "upstream_entities": {
+        "CREDIT_CARD": 1
+      },
+      "lexical_units": 230,
+      "lexical_entities": {
+        "CREDIT_CARD": 1
+      },
+      "lexical_detect_ms": 1153.785
+    },
+    {
+      "id": "Q34",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "8f08ab0f0c1b88aaa905a8ad9b564b861abdf4e2d16f64558a7a882a0a316e51",
+      "targets": 1,
+      "parse_ms": 4.651,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 77,
+      "detect_ms": 9.12,
+      "upstream_entities": {},
+      "lexical_units": 230,
+      "lexical_entities": {},
+      "lexical_detect_ms": 1091.68
+    },
+    {
+      "id": "Q35",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "9f00e35ad6b776e8f723460efa9c7922c9a8f8cfcafd23bdf05b54a97102d652",
+      "targets": 1,
+      "parse_ms": 3.617,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 71,
+      "detect_ms": 10.817,
+      "upstream_entities": {
+        "TW_PASSWORD": 1
+      },
+      "lexical_units": 230,
+      "lexical_entities": {
+        "TW_PASSWORD": 1
+      },
+      "lexical_detect_ms": 1138.694
+    },
+    {
+      "id": "Q36",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "3a7eb2b391cce63d5e4ec51769c3eb38555e508f8f6ec84faa6da8ecf6528643",
+      "targets": 1,
+      "parse_ms": 4.202,
+      "upstream_extracted_units": 5,
+      "upstream_extracted_chars": 73,
+      "detect_ms": 11.74,
+      "upstream_entities": {},
+      "lexical_units": 230,
+      "lexical_entities": {},
+      "lexical_detect_ms": 1126.106
+    },
+    {
+      "id": "Q37",
+      "validity": "reader-valid",
+      "expected_policy": "clean",
+      "sha256": "5d6c34c89c7ca5622a5e12f681623a329519d1d9e5422ae268dc4cde4c636c42",
+      "targets": 0,
+      "parse_ms": 2.75,
+      "upstream_extracted_units": 8,
+      "upstream_extracted_chars": 103,
+      "detect_ms": 8.508,
+      "upstream_entities": {
+        "TW_NATIONAL_ID": 1
+      },
+      "lexical_units": 233,
+      "lexical_entities": {
+        "TW_NATIONAL_ID": 1
+      },
+      "lexical_detect_ms": 1081.573
+    },
+    {
+      "id": "P01",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "a02082dcb2e23d90e17b014918829707b3f5fecb2f2d13592d58b4a870f60979",
+      "targets": 1,
+      "parse_ms": 9.283,
+      "upstream_extracted_units": 305,
+      "upstream_extracted_chars": 4986,
+      "detect_ms": 276.795,
+      "upstream_entities": {
+        "EMAIL_ADDRESS": 1
+      }
+    },
+    {
+      "id": "P02",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "662c88f6c88e3e785aa0aa24206a902d7c152e236eed35fa6485adac92a5868e",
+      "targets": 1,
+      "parse_ms": 108.425,
+      "upstream_extracted_units": 9005,
+      "upstream_extracted_chars": 149737,
+      "detect_ms": 7907.61,
+      "upstream_entities": {
+        "EMAIL_ADDRESS": 1
+      }
+    },
+    {
+      "id": "P03",
+      "validity": "reader-valid",
+      "expected_policy": "sanitize",
+      "sha256": "e252950216abad2b4b0c2f21fd95e4eca536aebcd0efe62b39f5b54c019c9e2b",
+      "targets": 1,
+      "parse_ms": 644.906,
+      "upstream_extracted_units": 45005,
+      "upstream_extracted_chars": 748381,
+      "detect_ms": 39665.651,
+      "upstream_entities": {
+        "EMAIL_ADDRESS": 1
+      }
+    }
+  ],
+  "targets": [
+    {
+      "case": "Q01",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "upstream_full_target_hit": true,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q02",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "upstream_full_target_hit": true,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q03",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "upstream_full_target_hit": true,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q04",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q05",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q06",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q07",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q08",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q09",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "url",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q10",
+      "target_index": 0,
+      "expected_auto": false,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "Q10",
+      "target_index": 1,
+      "expected_auto": false,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "Q11",
+      "target_index": 0,
+      "expected_auto": false,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "Q11",
+      "target_index": 1,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q11",
+      "target_index": 2,
+      "expected_auto": false,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "Q12",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "joined",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q13",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q14",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "joined",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q15",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q15",
+      "target_index": 1,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q16",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q17",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q18",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "CREDIT_CARD"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q19",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q20",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "nfkc",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "Q21",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q22",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "raw",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": false,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "Q23",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "nested",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": false,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "Q24",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "raw",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": false,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "Q25",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "raw16",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": false,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "Q31",
+      "target_index": 0,
+      "expected_auto": false,
+      "oracle": "name",
+      "upstream_text_present": false,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "Q32",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "TW_NATIONAL_ID"
+      ],
+      "upstream_full_target_hit": true,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "TW_NATIONAL_ID"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q33",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "CREDIT_CARD"
+      ],
+      "upstream_full_target_hit": true,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "CREDIT_CARD"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q34",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "Q35",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "TW_PASSWORD"
+      ],
+      "upstream_full_target_hit": true,
+      "lexical_text_present": true,
+      "lexical_detected_types": [
+        "TW_PASSWORD"
+      ],
+      "lexical_full_target_hit": true
+    },
+    {
+      "case": "Q36",
+      "target_index": 0,
+      "expected_auto": false,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [],
+      "upstream_full_target_hit": false,
+      "lexical_text_present": true,
+      "lexical_detected_types": [],
+      "lexical_full_target_hit": false
+    },
+    {
+      "case": "P01",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "upstream_full_target_hit": true
+    },
+    {
+      "case": "P02",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "upstream_full_target_hit": true
+    },
+    {
+      "case": "P03",
+      "target_index": 0,
+      "expected_auto": true,
+      "oracle": "literal",
+      "upstream_text_present": true,
+      "upstream_detected_types": [
+        "EMAIL_ADDRESS"
+      ],
+      "upstream_full_target_hit": true
+    }
+  ]
+}

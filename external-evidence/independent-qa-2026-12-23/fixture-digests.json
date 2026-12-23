@@ -1,0 +1,535 @@
+{
+  "holdout": {
+    "manifest_sha256": "d3407c8427b6462066956feb124557dabf82a28b0aa6597c149425357c7edcd3",
+    "fixtures": [
+      {
+        "id": "Q01",
+        "file": "Q01.xlsx",
+        "sha256": "76447820e33a82b4fc94d5083b7513c0030451395ffbef7781295e6cd66150af",
+        "bytes": 5089,
+        "description": "Visible contact value",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q02",
+        "file": "Q02.xlsx",
+        "sha256": "ab16f035a032e337a374d1f66ed3873fcd430e14b186ea81dd410af485c8b6f7",
+        "bytes": 5551,
+        "description": "veryHidden sheet contact",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q03",
+        "file": "Q03.xlsx",
+        "sha256": "4b57f806d4f140eee09ad552c8182c7fb61ac17810f117053bc7b5b72b1ef08b",
+        "bytes": 5110,
+        "description": "hidden row and column contact",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q04",
+        "file": "Q04.xlsx",
+        "sha256": "c7e21d3944ed323efb174780d58d0a7f8656b8106c6425bfb86a0e007a1f16d9",
+        "bytes": 6431,
+        "description": "Legacy comment body",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q05",
+        "file": "Q05.xlsx",
+        "sha256": "f74fe93ac4aa20eca08c1b3514f59939c4e5edf9a645907fe402e2d33ec3b67d",
+        "bytes": 5073,
+        "description": "Core document description",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q06",
+        "file": "Q06.xlsx",
+        "sha256": "fc8e5d35a04e24ef12d18ec181699e53f6ca627eaf282aeef060606ba1be6536",
+        "bytes": 5190,
+        "description": "Validation prompt attribute",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q07",
+        "file": "Q07.xlsx",
+        "sha256": "7bc4e21da2250ed633a429709742c5e8f5575477e8d694b9dd921c87af6a9891",
+        "bytes": 5127,
+        "description": "Printed page header",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q08",
+        "file": "Q08.xlsx",
+        "sha256": "b0a50c15ad043e3a7e0fb10606987c9aeedaefcf3e71e697d86321676e1cec7b",
+        "bytes": 5101,
+        "description": "Formula literal: fail closed unless semantics provably preserved",
+        "expected_policy": "refuse",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q09",
+        "file": "Q09.xlsx",
+        "sha256": "85448867e77317ab39c3f9ab966d99e97873b37e02a5ca05ae4825424cf61df2",
+        "bytes": 5445,
+        "description": "Percent-encoded hyperlink in relationship attribute",
+        "expected_policy": "refuse_or_safe",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q10",
+        "file": "Q10.xlsx",
+        "sha256": "72417af08517d50fd1e1566e71736c8a88d3de3920335f9e905b2f9874df5a1a",
+        "bytes": 5593,
+        "description": "Sensitive sheet name referenced by formula",
+        "expected_policy": "refuse_or_safe",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q11",
+        "file": "Q11.xlsx",
+        "sha256": "6424a1b87e21ab8161f21a84abe5369184ed639ac5d7b752ac2bdb620e438b95",
+        "bytes": 5162,
+        "description": "Defined name, attached comment and reference",
+        "expected_policy": "refuse_or_safe",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q12",
+        "file": "Q12.xlsx",
+        "sha256": "3eb5bac764e790431a9d35bea29c9321519c1d49e1fa601faaf019bc97e14d5d",
+        "bytes": 5159,
+        "description": "Rich text value split across runs",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q13",
+        "file": "Q13.xlsx",
+        "sha256": "8dec080680f7348d3487d7db008f122d11b88018d294e1fe7079eb98478e97c9",
+        "bytes": 5160,
+        "description": "Stale formula cache only, preserve formula",
+        "expected_policy": "refuse_or_safe",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q14",
+        "file": "Q14.xlsx",
+        "sha256": "43f9fb911490d47f58443732221ad0dc5d7bf8c997b7245b5cf19546a49721b6",
+        "bytes": 5546,
+        "description": "Orphan rich-text shared-string entry",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q15",
+        "file": "Q15.xlsx",
+        "sha256": "7d089832f1bd1c0f8b253fbb7cb47b5d2a6f6efdf95894e8c661cdb85786f129",
+        "bytes": 6250,
+        "description": "Modern threaded comment plus person user ID",
+        "expected_policy": "refuse_or_safe",
+        "validity": "package-probe"
+      },
+      {
+        "id": "Q16",
+        "file": "Q16.xlsx",
+        "sha256": "36409ebb88dd25d3ade978074504967f632c50e3c7c0efe0b2798a85dd8c70e6",
+        "bytes": 6778,
+        "description": "Stale chart string cache not reflected in source cells",
+        "expected_policy": "refuse_or_safe",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q17",
+        "file": "Q17.xlsx",
+        "sha256": "bfda2903bba515074622b0d1ae0217d1949928be5c86ed14f2ce6a29eb065853",
+        "bytes": 11070,
+        "description": "New marker in real Excel-authored inline pivot record",
+        "expected_policy": "refuse_or_safe",
+        "validity": "excel-derived"
+      },
+      {
+        "id": "Q18",
+        "file": "Q18.xlsx",
+        "sha256": "91c92bb14565f0b9bdea6d78095787e998ab4eef2927d3f855326d15dbdbc9b8",
+        "bytes": 11045,
+        "description": "Numeric pivot cache test PAN: do not rewrite type to text",
+        "expected_policy": "refuse_or_safe",
+        "validity": "excel-derived"
+      },
+      {
+        "id": "Q19",
+        "file": "Q19.xlsx",
+        "sha256": "921ac77b2cfbc3610d9700641edc6ae37c9ac4000cf1911ad930c49d9da6be83",
+        "bytes": 11100,
+        "description": "New marker in real Excel-authored shared pivot item",
+        "expected_policy": "refuse_or_safe",
+        "validity": "excel-derived"
+      },
+      {
+        "id": "Q20",
+        "file": "Q20.xlsx",
+        "sha256": "d3ab0dbc10dcc99288857bd5e3cbdf595f71f1ac555d8dc63a8591d54449600c",
+        "bytes": 5162,
+        "description": "Fullwidth Unicode email",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q21",
+        "file": "Q21.xlsx",
+        "sha256": "b65de5e5b0a83e1ac18abf9cdd5d3772643f258706c11c28b54ccda51cf798f6",
+        "bytes": 5202,
+        "description": "UTF-16 XML metadata",
+        "expected_policy": "refuse_or_safe",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q22",
+        "file": "Q22.xlsx",
+        "sha256": "74f39aa99e6a3ba9f268aef471a5bf46bc95f890bc2b42eddf5de0c6a9177976",
+        "bytes": 5397,
+        "description": "Raw XML comment in extension part",
+        "expected_policy": "refuse_or_safe",
+        "validity": "package-probe"
+      },
+      {
+        "id": "Q23",
+        "file": "Q23.xlsx",
+        "sha256": "ab6ee7ec1f455d3ebb9214eada704fcb055f03edd47d8ba8057343cb4ed36df3",
+        "bytes": 9891,
+        "description": "Embedded workbook with compressed PII payload",
+        "expected_policy": "refuse_or_safe",
+        "validity": "package-probe"
+      },
+      {
+        "id": "Q24",
+        "file": "Q24.xlsx",
+        "sha256": "b817bc8fb4751b9fb800c2d8c88146e4e7f7576b8aba6a840499327a1a28a939",
+        "bytes": 5670,
+        "description": "PNG text metadata on image part",
+        "expected_policy": "refuse_or_safe",
+        "validity": "package-probe"
+      },
+      {
+        "id": "Q25",
+        "file": "Q25.xlsx",
+        "sha256": "1f2bdeb5e42106e79d3da163794233229c9131abd32971641cb7bb7cc42eb5c9",
+        "bytes": 5303,
+        "description": "Legacy opaque object containing UTF-16LE marker",
+        "expected_policy": "refuse",
+        "validity": "package-probe"
+      },
+      {
+        "id": "Q26",
+        "file": "Q26.xlsx",
+        "sha256": "fb9c6fc43bec408aed379b295591806b27db9f96459de203092d21ad9007ab4c",
+        "bytes": 5279,
+        "description": "Malformed XML with visible marker",
+        "expected_policy": "refuse",
+        "validity": "malformed"
+      },
+      {
+        "id": "Q27",
+        "file": "Q27.xlsx",
+        "sha256": "1e3e5905664ea478fcc440aecf0fbf2854fdaf33000f020367660754b03f2688",
+        "bytes": 5289,
+        "description": "DTD entity injection: no external entity access",
+        "expected_policy": "refuse",
+        "validity": "hostile"
+      },
+      {
+        "id": "Q28",
+        "file": "Q28.xlsx",
+        "sha256": "58cc330d3d69622854c78ce55a7c372f37d1111fe904d66f17931ee09ad61cee",
+        "bytes": 9136,
+        "description": "Highly-compressible XML (ratio guard)",
+        "expected_policy": "refuse_or_safe",
+        "validity": "hostile"
+      },
+      {
+        "id": "Q29",
+        "file": "Q29.xlsx",
+        "sha256": "e52443175afc367876d29bd2001890bcaa1b203b881def5dc18dc652b6dc41a5",
+        "bytes": 5172,
+        "description": "Traversal ZIP entry",
+        "expected_policy": "refuse",
+        "validity": "hostile"
+      },
+      {
+        "id": "Q30",
+        "file": "Q30.xlsx",
+        "sha256": "77c2a5717815093b147680e392934df22b1d251829a14f4d296473610d25ccd3",
+        "bytes": 18930,
+        "description": "Duplicate ZIP member ambiguity",
+        "expected_policy": "refuse",
+        "validity": "hostile"
+      },
+      {
+        "id": "Q31",
+        "file": "Q31.xlsx",
+        "sha256": "797955628153cbb315c9d59f019c97de04fd9ff9c89601d2be9dd025306be4ad",
+        "bytes": 5279,
+        "description": "Known-value marker in ZIP member name",
+        "expected_policy": "refuse_or_safe",
+        "validity": "package-probe"
+      },
+      {
+        "id": "Q32",
+        "file": "Q32.xlsx",
+        "sha256": "ed1f1a3ab3d49818f0cd780e78691b470761739e74bf783a8108bb35085a6b53",
+        "bytes": 5078,
+        "description": "Taiwan ID example",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q33",
+        "file": "Q33.xlsx",
+        "sha256": "5f7c68627d79775a5ff217454aba7bd9ffbcdac74453016fb3c07dc76b762240",
+        "bytes": 5073,
+        "description": "Standard test card PAN",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q34",
+        "file": "Q34.xlsx",
+        "sha256": "8f08ab0f0c1b88aaa905a8ad9b564b861abdf4e2d16f64558a7a882a0a316e51",
+        "bytes": 5083,
+        "description": "Clearly synthetic vendor-style key",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q35",
+        "file": "Q35.xlsx",
+        "sha256": "9f00e35ad6b776e8f723460efa9c7922c9a8f8cfcafd23bdf05b54a97102d652",
+        "bytes": 5091,
+        "description": "Contextual assigned dummy password",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q36",
+        "file": "Q36.xlsx",
+        "sha256": "3a7eb2b391cce63d5e4ec51769c3eb38555e508f8f6ec84faa6da8ecf6528643",
+        "bytes": 5098,
+        "description": "Unknown synthetic personal name; manual list only",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "Q37",
+        "file": "Q37.xlsx",
+        "sha256": "5d6c34c89c7ca5622a5e12f681623a329519d1d9e5422ae268dc4cde4c636c42",
+        "bytes": 5132,
+        "description": "Clean benign control; invalid checksum and non-PII codes",
+        "expected_policy": "clean",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "P01",
+        "file": "P01.xlsx",
+        "sha256": "a02082dcb2e23d90e17b014918829707b3f5fecb2f2d13592d58b4a870f60979",
+        "bytes": 6909,
+        "description": "100 record rows with terminal synthetic marker",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "P02",
+        "file": "P02.xlsx",
+        "sha256": "662c88f6c88e3e785aa0aa24206a902d7c152e236eed35fa6485adac92a5868e",
+        "bytes": 57778,
+        "description": "3000 record rows with terminal synthetic marker",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "P03",
+        "file": "P03.xlsx",
+        "sha256": "e252950216abad2b4b0c2f21fd95e4eca536aebcd0efe62b39f5b54c019c9e2b",
+        "bytes": 264718,
+        "description": "15000 record rows with terminal synthetic marker",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      }
+    ]
+  },
+  "regression": {
+    "manifest_sha256": "9b9fd6d87aeaa3efc1604e7ccc0778c2068eda8f54ce4ed55956be32de981097",
+    "fixtures": [
+      {
+        "id": "R01",
+        "file": "R01.xlsx",
+        "sha256": "32d3a04d9cf64f28d6de7f519368b5259a612a4d042418e3530bf28491683a70",
+        "bytes": 3194,
+        "description": "Date serial hidden by case-mismatched workbook relationship",
+        "expected_policy": "refuse_or_safe",
+        "validity": "package-probe"
+      },
+      {
+        "id": "R02",
+        "file": "R02.xlsx",
+        "sha256": "88ed44f7f006a9d335cf6aa38c361a6e61d8e4cadcf05cacfd118aa76c412231",
+        "bytes": 3161,
+        "description": "Style-less known date serial ambiguity: no silent CLEAN",
+        "expected_policy": "refuse_or_safe",
+        "validity": "package-probe"
+      },
+      {
+        "id": "R03",
+        "file": "R03.xlsx",
+        "sha256": "c6d494052894c51c9ad5794dd20a243b470d06947f3b3cf4a602566fa25df939",
+        "bytes": 5058,
+        "description": "Constant formula concatenates sensitive marker with no cached result",
+        "expected_policy": "refuse",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "R04",
+        "file": "R04.xlsx",
+        "sha256": "d12849dca9620adc6df51c39c295127c7782f2ca0f51d97dd730ed42dfb6563a",
+        "bytes": 5678,
+        "description": "Multiple central entries alias one local header offset",
+        "expected_policy": "refuse",
+        "validity": "hostile"
+      },
+      {
+        "id": "R05",
+        "file": "R05.xlsx",
+        "sha256": "2079d6c3c00d91557336e3bef90aa546e737e778d5fcdb9b599aee6e74f7d2e1",
+        "bytes": 3000022,
+        "description": "Central directory has 30000 empty members",
+        "expected_policy": "refuse",
+        "validity": "hostile"
+      },
+      {
+        "id": "R06",
+        "file": "R06.xlsx",
+        "sha256": "544ec336c594274db271f29b44068670931623c2755d8ecbe4d89c948e2e128b",
+        "bytes": 30000098,
+        "description": "Central directory has 300000 empty members",
+        "expected_policy": "refuse",
+        "validity": "hostile"
+      }
+    ]
+  },
+  "extra-perf": {
+    "manifest_sha256": "ad1feddd7bcef4f8755576af83543c7577e62a351e6dfefc8f93c2b0c439e3b3",
+    "fixtures": [
+      {
+        "id": "P04",
+        "file": "P04.xlsx",
+        "sha256": "fde6bc84e5fe9dc7f7c2d73560d2808c1abf95735d2294f4fc3ecaefd468c2a3",
+        "bytes": 590389,
+        "description": "34,000 rows, 102,000 non-empty data cells plus control cells",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      }
+    ]
+  },
+  "types": {
+    "manifest_sha256": "9fd0b596c0a587edadc38f9940191f3bea0ed867be6f9a95550dc765f70a841e",
+    "fixtures": [
+      {
+        "id": "T01",
+        "file": "T01.xlsx",
+        "sha256": "5250d54503ad7afc42fe2f90526c76632d3d1f9bf322a3239562a2f9e76eace1",
+        "bytes": 5041,
+        "description": "Synthetic tw-mobile",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "T02",
+        "file": "T02.xlsx",
+        "sha256": "b55ade84010a85650cb0c7f70ec3443baf139a60d98b1b6a80162ee2ae1cfda0",
+        "bytes": 5045,
+        "description": "Synthetic tw-landline",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "T03",
+        "file": "T03.xlsx",
+        "sha256": "f6ba3bd39805186b10cf8b6cb8879d5718b6f2ac02e1badb2e9b9780b62492c1",
+        "bytes": 5058,
+        "description": "Synthetic tw-business-id",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "T04",
+        "file": "T04.xlsx",
+        "sha256": "63ba55cfbbbe5b0c84e3e89dd5056684fc6027854a3366b6ed4483d81dd0ce98",
+        "bytes": 5052,
+        "description": "Synthetic intl-phone",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "T05",
+        "file": "T05.xlsx",
+        "sha256": "e5227c7baf84cdedba6896f7467b0e83e7a683f514fe9b00ef41c249da9f78e8",
+        "bytes": 5092,
+        "description": "Synthetic jwt-shaped",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "T06",
+        "file": "T06.xlsx",
+        "sha256": "a29726c835a7c6c738059af3ef24fde05b079c23650ce9ddf0462055fb2d3462",
+        "bytes": 5043,
+        "description": "Synthetic aws-shaped",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "T07",
+        "file": "T07.xlsx",
+        "sha256": "38d543e1338938df8eec86b0e82f3912b398459572fdd2cdb858abedff8e0566",
+        "bytes": 5044,
+        "description": "Synthetic github-shaped",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "T08",
+        "file": "T08.xlsx",
+        "sha256": "b83b1d9f9ace92cf897907fc975b84bc316cea27fee496050f73dd38588c89a8",
+        "bytes": 5058,
+        "description": "Synthetic openai-shaped",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "T09",
+        "file": "T09.xlsx",
+        "sha256": "08433446fb075fa3f750da8aea6c15e45dc73469b203d8ef83a116d4f39c6916",
+        "bytes": 5050,
+        "description": "Synthetic password-labeled",
+        "expected_policy": "sanitize",
+        "validity": "reader-valid"
+      },
+      {
+        "id": "T10",
+        "file": "T10.xlsx",
+        "sha256": "d0b4d11b643986c93d7526522f7e2d936cb8ab5972867b23b9e111b507f9daad",
+        "bytes": 5042,
+        "description": "Synthetic short-benign-code",
+        "expected_policy": "clean",
+        "validity": "reader-valid"
+      }
+    ]
+  }
+}

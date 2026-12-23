@@ -1,5 +1,5 @@
 {
-  "tool_version": "0.3.0",
+  "tool_version": "0.4.0",
   "fixture_set": "excel",
   "python": "3.12.16",
   "platform": "Linux-6.18.64-x86_64-with-glibc2.41",

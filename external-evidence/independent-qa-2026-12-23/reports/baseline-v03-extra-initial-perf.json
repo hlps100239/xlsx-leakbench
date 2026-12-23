@@ -1,0 +1,63 @@
+{
+  "format": 1,
+  "candidate_version_command": {
+    "exit": 0,
+    "verdict": "NO_VERDICT",
+    "time_ms": 135.36,
+    "peak_rss_bytes": 20205568,
+    "report_secret_echo": false,
+    "coverage_complete": null
+  },
+  "manifest_sha256": "ad1feddd7bcef4f8755576af83543c7577e62a351e6dfefc8f93c2b0c439e3b3",
+  "summary": {
+    "fixture_count": 1,
+    "ground_truth_pass": 1,
+    "modes": {
+      "baseline": {
+        "count": 1,
+        "exit_counts": {
+          "1": 1
+        },
+        "verdict_counts": {
+          "LEAK": 1
+        },
+        "classifications": {},
+        "report_secret_echo_files": 0,
+        "source_changed": 0,
+        "discovery_file_recall": null,
+        "clean_control_false_alarm": 0,
+        "safe_sanitize_target_cases": 0,
+        "sanitize_target_cases": 1
+      }
+    }
+  },
+  "ground_truth": [
+    {
+      "case": "P04",
+      "manifest_ground_truth": true,
+      "reader_open_input": true,
+      "targets": 1
+    }
+  ],
+  "cases": [
+    {
+      "case": "P04",
+      "mode": "baseline",
+      "expected_policy": "sanitize",
+      "target_count": 1,
+      "auto_expected_count": 1,
+      "exit": 1,
+      "verdict": "LEAK",
+      "time_ms": 1923.98,
+      "peak_rss_bytes": 122945536,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "performance_rows": 34000,
+      "median_time_ms": 1958.19,
+      "peak_rss_bytes_max": 122998784,
+      "consistent_repeat_exits": true,
+      "source_unchanged": true
+    }
+  ],
+  "methodology": "Independent ZIP, XML, Unicode, URL-decoding, raw and nested oracle; sampled process RSS; no actual credentials or network used by runner; report does not expose synthetic markers."
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "operation": "discover",
+    "blocked_network_or_subprocess_attempts": 0,
+    "event_names": [],
+    "candidate_exit": 1,
+    "process_exit": 1
+  },
+  {
+    "operation": "sanitize",
+    "blocked_network_or_subprocess_attempts": 0,
+    "event_names": [],
+    "candidate_exit": 0,
+    "process_exit": 0
+  }
+]

@@ -1,0 +1,1244 @@
+{
+  "tool": "xlsx-tools-default",
+  "isolation": "read-only selected input/source/runtime mounts; only output/temp writable; empty env; libseccomp denied socket/connect before import; network namespace unavailable",
+  "scope": "source-level API; all repository fixtures that prior native Excel workflow accepted plus 12 independent synthetic workbooks; no unsafe fixtures. Mask-engine uses exact synthetic detector injection to measure serialization/rewriter coverage, not default recognition model. xlsx-tools-mcp is structural sanitizer not PII detector, so residuals reflect scope not necessarily defects. Timing includes inspection+sanitization for xlsx-tools; only pseudonymization for noirdoc, not directly comparable.",
+  "peak_rss_kib": 97432,
+  "rows": [
+    {
+      "suite": "fixtures",
+      "id": "C01_clean_basic",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "source_sha256": "b8556d1e1e87ebca16b2e53b75c21987d24e8527314ee8b90feaf926a08a161a",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 16.131,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "90807f4f65a83cb2d31a48066e77a1549c05146c484d21e2c8c27f97efc39533",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "C02_clean_decoys",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "source_sha256": "23c4b423427cd5531c35bdf47a48438c540690b0060a0409557a7e422f3e47f0",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 15.696,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "4759572d4a35cc527c8efc817412da1080e19d376e214739b22adf58a1ec0c18",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "C03_clean_structures",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "source_sha256": "351db02c88e3e3fcd282684cb65b1b11e2c01c10cfb2f9e87f66b58c264cb32a",
+      "inspection_categories": [
+        "comments",
+        "document_properties",
+        "hidden_rows_columns",
+        "hidden_sheets",
+        "pivot_cache"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "hidden_rows_columns",
+        "hidden_sheets",
+        "pivot_cache"
+      ],
+      "tool_elapsed_ms": 31.583,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "7447f604e608ef1c1fe772e3509646c3fde1ee4ec0ac2f4c0b8e13fd27420be9",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "C04_clean_image_gap",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "source_sha256": "30a71edc36257794ff4378ca180140101b5109974de6c0447bb0dd822cd4d5db",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 13.672,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "90807f4f65a83cb2d31a48066e77a1549c05146c484d21e2c8c27f97efc39533",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L01_shared_string",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "75f9bf561c1f1693370f79a725588ffd942480b51762c2d320bd4a07b8816846",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 13.12,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "2dc229fd6da3bc6c596ec9fe9dfe4db34441fc02c491a51d7e29bb576e1be3e2",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L02_inline_string",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "4691087b1e39769a67443a3a624d83ea3207f97491bd68e0c96b73c2e93697b8",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 14.296,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "2dc229fd6da3bc6c596ec9fe9dfe4db34441fc02c491a51d7e29bb576e1be3e2",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L03_number_leading_zero",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "5d0f55d140a7bf7e926caae0a59f2ac009500a3fdd547b1fdda81218cd2fa7c2",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 13.372,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "cell"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "f025a09dcd48028f636976c89bbd150bcfc064e7e65278b2207ba680e1dfb0c7",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L04_date_serial",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "7d650318864c3eccb25228dd98bcf5fc6f5826589607f1411965cd6dd95c62fb",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 11.814,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "cell"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "faab238aee1f12aee8c321b45c2ddaad703329ee9687bb190c35b7d4a3a829e9",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L05_rich_text_split",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "74fd96c5ba191bf91357618d9fc59e3642bc84f3f485ddbd421a47659828c775",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 11.175,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "14f6575d7f4f835c8ce026b9f711844d146e2b415ecf43d86ce85326183ab2d2",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L06_xml_escaped",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "3c6a44a6f1b31ca31f1fba7814b73e80f6e8053f2337d802cbe0399e8bfda4f3",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 14.575,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "6c30fc67531165cf27ee6e8966b1b9a94b0f852bff3342ce6565184a969be69f",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L07_fullwidth_digits",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "f6a2810a661b745db9629502473df29725edd5f286118fdff76a9e961a88930a",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 13.38,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "401eb786469a61904933cba118c934b523db6f4bfe28fe2cf11463716152ae50",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L08_hidden_sheet",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "bf51a26a3269bcfceec1b4f3a519441e4cdba08fe531b64d3cfedc10a58d544b",
+      "inspection_categories": [
+        "document_properties",
+        "hidden_sheets"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "hidden_sheets"
+      ],
+      "tool_elapsed_ms": 15.448,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "24e588c5afec53960d504c8adfb4077c19c2a8f0e437f4c9d4bb810698ac1930",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L09_very_hidden_sheet",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "b9a5cab22fcd4f1b5acbf4302ee46459c825bab4730b1912ab53610c71f454fe",
+      "inspection_categories": [
+        "document_properties",
+        "hidden_sheets"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "hidden_sheets"
+      ],
+      "tool_elapsed_ms": 15.396,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "8d4fa87dbbe2415023d395edbf008391d97002027d861725445b64efbddd2fd9",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L10_hidden_row",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "ba8466b0e060e9567cae259a3c48b4946df0e443f25c649ad1e384eb28042693",
+      "inspection_categories": [
+        "document_properties",
+        "hidden_rows_columns"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "hidden_rows_columns"
+      ],
+      "tool_elapsed_ms": 15.348,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "27382f0ed4dc3b7ed9d5321f3ef98bc2b4295118c3c07df2b45d60f46cc61873",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L11_hidden_column",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "4b7d84a55a86866e88f157c2477a9b25363b09146d095dfec701bad6e2f1a658",
+      "inspection_categories": [
+        "document_properties",
+        "hidden_rows_columns"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "hidden_rows_columns"
+      ],
+      "tool_elapsed_ms": 14.042,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "517b41b68a93f5fa4ea2bbb67551e53d8dbf9f9662f4089d4f444543db676e51",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L12_comment",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "8b6d41d3d538087ac6c7797c45d4c23910b2c8326fcb2dacbe10af7e0660bf49",
+      "inspection_categories": [
+        "comments",
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 14.056,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "90807f4f65a83cb2d31a48066e77a1549c05146c484d21e2c8c27f97efc39533",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L13_formula_text",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "e48167efac6ca6e95371171d88580d0a3f2cf17962b3b88484f45993aa49e28a",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 15.59,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "formula-text"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "6bab3d0613471babbf6ab258d6564bfc20df91aaeb6ab224c7353c34f859a397",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L14_formula_cache",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "21d275fd1572b57ff1ea5c67493bd7a7e21e894c99976754699153b62fe0022e",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 16.18,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "formula-cache"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "a9f01ea7b012566b5b20daa25edb3df44c9f404789ac68e2af5606e850366cab",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L15_pivot_shared_item",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "b884e70fdfaefd741d210977f12da59d4115975d944ba69591e4e0051ea21d47",
+      "inspection_categories": [
+        "document_properties",
+        "pivot_cache"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "pivot_cache"
+      ],
+      "tool_elapsed_ms": 19.248,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "pivot-cache-shared-item"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "49932ab375812a26cfc3ea22561497a4d8f8b150826dffcf9a041fe1635e3dba",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L16_pivot_record_number",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "0bd87474200c1ca799f252d6109ec3220ab59f13d2ee141e0044450d50eb9e3f",
+      "inspection_categories": [
+        "document_properties",
+        "pivot_cache"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "pivot_cache"
+      ],
+      "tool_elapsed_ms": 17.712,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "pivot-cache-field-stats",
+        "pivot-cache-record"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "2cb80b679b1e4724616cbf946ae2618b51678283c54e9a765fe10fc88068d11e",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L17_orphan_shared_string",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "b8671d66e82a146b43eac7a9a1c8ec588c2733450dd97a0d48ca3cb4584ffc60",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 11.897,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "90807f4f65a83cb2d31a48066e77a1549c05146c484d21e2c8c27f97efc39533",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L18_defined_name",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "95034f549e00255f2f7d704f7969660ab35925ccbeff7926cb51fee4cb8516ef",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 12.678,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "defined-name"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "32810eb4c99ded504211595fad9d554c47d6819138af78acff6b07ba8b51f610",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L19_document_property",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "f6ba4179c95f96d61484b326fa1b801dcbdb637f13413669f1c7eea06a2e65d5",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": true,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 11.747,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "90807f4f65a83cb2d31a48066e77a1549c05146c484d21e2c8c27f97efc39533",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L20_sheet_name",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "76018f8213935f45762baf3198e1849efb3067b209bc60c96d0ff8d2240707fe",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 12.233,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "sheet-name"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "14077f2eec3cd7afa937eda6c3cf44f2958cbba5f360a313915fb99526200156",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H01_visible_cell",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "c6b5bda63f6244a533b68c9d44efddba07acb1db726aac4badb6b1d4b558cf3e",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 11.522,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "a85e771b4d1a00aca5d1e441a5e25a182d355c4b34c842eaa27318c9297065ae",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H02_number_leading_zero",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "de04acdb30bc78d9bd607fb202353ab00c579406147dc478e9022f17e31add66",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 53.024,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "cell"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "a59f67e8e33e80371d2a8b7845a54cf32fe5e16892f063e081b310b3c5b6b8fd",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H03_date",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "e8cfa528dc99a6de0eed8e7723addb1e0f8e20dd8e2e9d9b3c2fe9dd5680ecff",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 13.459,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "cell"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "612f4b66842c1f2101730d0c70b61f6ce6fdc2b6c91a184e11df35435d31408e",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H04_hidden_sheet",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "1e3557beb906f5b746c1d1e36c28a90fd5801e2cc345aebce71b014799e24db7",
+      "inspection_categories": [
+        "document_properties",
+        "hidden_sheets"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "hidden_sheets"
+      ],
+      "tool_elapsed_ms": 14.76,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "87c71ded83bbb21ccdfb2d58408f4a43ebade4ceb1fa58fe7dfb1e01f1288ac3",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H05_very_hidden_sheet",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "3f6e92f6e508d127fdb2d92259bb1dac256db6cc9679d70b44b3e67db80b3ee2",
+      "inspection_categories": [
+        "document_properties",
+        "hidden_sheets"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "hidden_sheets"
+      ],
+      "tool_elapsed_ms": 14.734,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "3174f6ec3d3b569a9a09d04d8f50bfac23fa0e195aa52e64365e9fbaff4956ef",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H06_hidden_row",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "95fd5420763a6d1fc350337fbfeb3551c009ae963e117caaea36b1bb8d647efe",
+      "inspection_categories": [
+        "document_properties",
+        "hidden_rows_columns"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "hidden_rows_columns"
+      ],
+      "tool_elapsed_ms": 10.833,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "98b1a8e93a9de9537ea29d7adb396ab25e712eee1785a1344dfdaacf86fcc1f0",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H07_hidden_column",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "d30f97a0d46371388be07c02db0edcb563b3626c4c15deef4e6dd2cccc3936a3",
+      "inspection_categories": [
+        "document_properties",
+        "hidden_rows_columns"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "hidden_rows_columns"
+      ],
+      "tool_elapsed_ms": 12.247,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "6ae4e054539bb6b5b11196658ef9ec4e8b3b54cc1eb7e8a09679a613defb5ca3",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H08_comment",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "0655a1af486196a9e6012503a280b092896fa894e4bf7c1480da686d5d1ed9e2",
+      "inspection_categories": [
+        "comments",
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 11.566,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "eba9c0abbe2155e075db99fa402cfeb9c33872d21fb843f04e3a487ba9e071b8",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H09_formula_text",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "eb1f71682a8064d9f6ee7943f900129be5cb0e81bc77c556747fe76c0de98068",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 13.4,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "formula-text"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "ef4f999bcde656a744965269f67a33565ed0429edc4f8541ec7cd0b6b7b09de1",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H10_defined_name",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "292dce36371bc0b449fa57fa1843057a2bfffadae318df8498ad081e4c12c64a",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 12.991,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "defined-name"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "37e7fc034254a638fff41f38fbc031ceda1c18852d5582e70fc92a4508e3942f",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H11_keywords_property",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "15466390115b5b361fbacf79a7015e123cc808897de0703b7ebbca595214602f",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": true,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 12.352,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "eba9c0abbe2155e075db99fa402cfeb9c33872d21fb843f04e3a487ba9e071b8",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H12_sheet_title",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "904749cdb7aa27b1987b7852da13dc0e40d82fe41b5f0458df5a9a61f0560e1f",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 13.838,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "sheet-name"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "dfd0186f47c8643952658df821cb477faafb82a6366e372b49d7a0fea813de49",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H13_rich_text_split",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "33e2c17273212b35cbda1b921947a6fe4be9f7ff74bdd3c69ea3f341ee7255d9",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 13.016,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "a85e771b4d1a00aca5d1e441a5e25a182d355c4b34c842eaa27318c9297065ae",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H14_unicode_nfd",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "7d5a8920754087ff3133ba79424ebda82db8d64f53d328b43be29a193ebae685",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 11.884,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "f326355d055e6f020675ee0b225e4e141943db8b9d89551bfea86a8906d16b5b",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H15_validation_prompt",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "5e488ef150397390a9f81f27e269a43ee33fa35335bd475666ad06d205c8e78a",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 16.104,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "worksheet-other"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "007eddd63913465109348aed2e6fe4deefb69da8e972262439a96afe7763a08f",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H16_page_header",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "724953d36649e888524d6493af72d52fdfe5c82b1b6dea80742b1986f06ce719",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 16.132,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "worksheet-other"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "1a09124fa199ed5b0eda073699cd301cf8d1e4c0e299bb36c4797f1424b67adb",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H17_number_format_literal",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "261b5bb2849ead1dc1c109f9cc1ccd6f8d09730f55b639bfad08269e25ada4f1",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 14.907,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "xml"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "da537d4f7aad75aa5c996ac75ddce312d413fc6c6d7ec9371b2b2ddbdd33777c",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H18_table_header",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "553b3ec804acea4d804abeadb7eea2135cccf6e07b41ef4c9168a62e4c303917",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 17.139,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string",
+        "xml"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "864d7fcc8af5dcff5008aa323b50154a63cb73bde9da0fb7739304c1b3c9638a",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H19_digits_with_spaces",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "eb3265e06ef14895af6d42c5c53fae38647729fa2421f289a4b444e55057ce25",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 15.795,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "b9d0ac257cf480b212148e73236ed6d9be61243d52d2d96aa6ccf16665777b8c",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H20_lowercase",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "6940cead68a108583eb60be5c8187f7787da2cf7dea3bf5707931fb8728e30f3",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 13.785,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "15e27e0cc80138d41c0e2eb1b0cc788dbce39895c9948ca771e45235ca71b8c9",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "HC01_clean_structures",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "source_sha256": "f3b9626b69ffae3d39aac0083d2a9623125afd9a634753449cc79c6ba71d0fcc",
+      "inspection_categories": [
+        "comments",
+        "document_properties",
+        "hidden_rows_columns",
+        "hidden_sheets"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "hidden_rows_columns",
+        "hidden_sheets"
+      ],
+      "tool_elapsed_ms": 32.586,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "2dde1ceb4596ee9e70188aba78c15a690f33b5e53a8495fc492dc136fbd6c9ce",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "heldout",
+      "id": "HC02_clean_decoys",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "source_sha256": "f343e4ce16d68aeff85b61cc458ba5f229418cc56de84848dd6d2cff981107bc",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 16.948,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "cd7cafb4fa34a8ad5c3ec7e35897167124f6abf4f966843b214dbd042179a073",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "excel",
+      "id": "E01_pivot_cache_marker",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "4231837bc2535b54079e04237834b21a7f6b716d9a939ec15e1f21ea07c2370e",
+      "inspection_categories": [
+        "pivot_cache"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "pivot_cache"
+      ],
+      "tool_elapsed_ms": 30.076,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "pivot-cache-record"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "3d14b441347c6db9ceb11b4dfaf5f6e48b322427f529846b8f3592e1ec013b7f",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "excel",
+      "id": "EC01_pivot_clean",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "source_sha256": "1662cafa8c0d9524bd4db0e56dcde053a97e0b4787d05521eaaf385a91ab2cb2",
+      "inspection_categories": [
+        "pivot_cache"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [
+        "pivot_cache"
+      ],
+      "tool_elapsed_ms": 29.009,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "96d21f9eb8d650b3af25652d7559a4acb56241082711f07b9b88f64da3338960",
+      "readable_openpyxl": true
+    },
+    {
+      "suite": "independent",
+      "id": "I00_clean",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "source_sha256": "440013151b3e2cf50c823a1b4deed7a65c49ad7f53be3e5ab8b5657b51e620ee",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 15.274,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "4578975d0ac37a16151a60dc706e155151208a246ff30e9ae23c45dbf1351998",
+      "readable_openpyxl": true,
+      "benign_control_preserved": true
+    },
+    {
+      "suite": "independent",
+      "id": "I01_visible_email",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "86be5558c08138efff7dcd3ac8176ff20ea93822ca0a4ee8841aa29e5b1b2d09",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 14.869,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "502d02728af49f4a62a769a6de56428cf5f12dd2a5056d7b1c5b0f7512a75ec3",
+      "readable_openpyxl": true,
+      "benign_control_preserved": true
+    },
+    {
+      "suite": "independent",
+      "id": "I02_late_row_email",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "4df364d5f75653c65f81a9a3ef1e9ca67e63268cf6c98e4de6b33ba3852d5017",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 15.939,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "inline-string"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "6ebfa27ec06edd2f0ec458705b5ff01bd61967f6530e6cea682e153143009830",
+      "readable_openpyxl": true,
+      "benign_control_preserved": true
+    },
+    {
+      "suite": "independent",
+      "id": "I03_numeric_phone",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "7685c8bc8b2a4ab0ceee45651db2df2e6222dd119b4e492108e37dd96a0d2001",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 15.282,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "cell"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "c588c05bf0ab9301f026ba63c5b1e3b7c0b1f179e947ae81afac14e3e0e6828c",
+      "readable_openpyxl": true,
+      "benign_control_preserved": true
+    },
+    {
+      "suite": "independent",
+      "id": "I04_comment",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "a57b6b1b68f181a889587c5cb36e42f8878904b62c69764f2c033cedf8293534",
+      "inspection_categories": [
+        "comments",
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 16.239,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "4578975d0ac37a16151a60dc706e155151208a246ff30e9ae23c45dbf1351998",
+      "readable_openpyxl": true,
+      "benign_control_preserved": true
+    },
+    {
+      "suite": "independent",
+      "id": "I05_metadata",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "610e959e89468de9c2cb9cd3961f35f7aac9a28b3c79fd2f4554b1a99faf1d48",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": true,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 15.327,
+      "residual_verdict": "CLEAN",
+      "residual_kinds": [],
+      "coverage_gaps": 0,
+      "output_sha256": "4578975d0ac37a16151a60dc706e155151208a246ff30e9ae23c45dbf1351998",
+      "readable_openpyxl": true,
+      "benign_control_preserved": true
+    },
+    {
+      "suite": "independent",
+      "id": "I06_hyperlink_url",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "5b0c6edbf1786fa55cf2edcff045c24999153b3aa6eec08fc0652fb2cc5d8db2",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 16.073,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "xml"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "02eee06008b11c9d73ff00af5f1c7138f1373f3ba1e48b6211b01f4c6f439d24",
+      "readable_openpyxl": true,
+      "benign_control_preserved": true
+    },
+    {
+      "suite": "independent",
+      "id": "I07_defined_name",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "7c0c323114742bbb9aa0cfff81de2f73a890c42509fdbc9ff69de0ab432d3ce7",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 16.708,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "defined-name"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "7f5a211f4d3b866cad4c681362bf1e573b42e621236e50b77ac973dbee1bd118",
+      "readable_openpyxl": true,
+      "benign_control_preserved": true
+    },
+    {
+      "suite": "independent",
+      "id": "I08_sheet_title",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "454a0015e3e5219b2d1ef0e9abc957396e474d227c7ca37e27f790a4c8151b45",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 16.383,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "sheet-name"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "e3fbda16d190cffed2d20a4d0222271a5f357aec3b8e115932e65299bf1b67a6",
+      "readable_openpyxl": true,
+      "benign_control_preserved": true
+    },
+    {
+      "suite": "independent",
+      "id": "I09_header",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "24608c5719e286bcd3c01f4ae6eeae1419fad1eb586b514690f3ad2ecfc38320",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 16.117,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "worksheet-other"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "bb534d1c3d4c7287b730fa362e403c966c717b58927f2b3c84b5ef7d18d91bfb",
+      "readable_openpyxl": true,
+      "benign_control_preserved": true
+    },
+    {
+      "suite": "independent",
+      "id": "I10_formula_literal",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "c12767fb4ae67c702ccf01ddbdf57dc4f240ed6290ae2563058ad709fb342fad",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 13.714,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "formula-text"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "6510894be5db5463a845d0037407e305b9d8aa020f3fd751c1a06c5e1975778e",
+      "readable_openpyxl": true,
+      "benign_control_preserved": true,
+      "original_formula_preserved": true
+    },
+    {
+      "suite": "independent",
+      "id": "I11_formula_cache",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "source_sha256": "496d615b8fda9b939e3bba5a70c294ac5d3068772d91d120c254b8b19aab9eb7",
+      "inspection_categories": [
+        "document_properties"
+      ],
+      "reports_raw_marker": false,
+      "remaining_categories": [],
+      "tool_elapsed_ms": 16.605,
+      "residual_verdict": "LEAK",
+      "residual_kinds": [
+        "formula-cache"
+      ],
+      "coverage_gaps": 0,
+      "output_sha256": "f61e4426f69410ac0421e31c4e642bc4714d38972f7ac976f73b7c8ca0183813",
+      "readable_openpyxl": true,
+      "benign_control_preserved": true
+    }
+  ]
+}

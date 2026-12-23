@@ -1,0 +1,30 @@
+{
+  "core_files_match_exact_final3": true,
+  "core_source_files": {
+    "xlsxpkg.py": "c89422c5227a7392d3b3dab1250f4a2388a5483c3e6e6fefa9e8a99c663a69d6",
+    "fixtures.py": "caf687aa59d24f9603857457000fccb9cc6c8053558c73d1498fdf7999d15339",
+    "zipguard.py": "0d50578dfa0228bee5b2aa74445add89c2491f5a9c51052b83df8d466b08fdae",
+    "bench.py": "d3f028ab3588f51df25aed23d9cad7969caa02a07251e62370eb78ad64bcf247",
+    "verify.py": "3e192829377ace71e0683fc6a92f6542565cc9d75c57f26928d6914cda4602e6",
+    "__main__.py": "c83b46cae14869ef47b2e98162a313f1c51fafbd545c6b6227465e9352fc5dde",
+    "discovery.py": "a94607df48fb7262d9b1188a48d7d810ba636a099d04d61afe747f749b66c465",
+    "sanitize.py": "b35242d46f13e646074dbb275436dba26752737918054cb7c7e5d57a4c80797e",
+    "evaluate.py": "9e0653bbbb40f6c10188d61f016728e12af922d36b04d756086b96ed281cea78",
+    "__init__.py": "787eada7516e27885beeeffc674b963d286b8e048ab405f69fdcf604fd6a80ef"
+  },
+  "integrated_source_files": {
+    "xlsxpkg.py": "c89422c5227a7392d3b3dab1250f4a2388a5483c3e6e6fefa9e8a99c663a69d6",
+    "opaque.py": "f15869a0775fe191ec6d53e7aef6bca7c88463378288c956b57c5ed4cab745c8",
+    "guard.py": "2f4f9b62be7f7da6034e2cbf6719198271d8816997fe6185b193b5dfb7f9f6d2",
+    "fixtures.py": "caf687aa59d24f9603857457000fccb9cc6c8053558c73d1498fdf7999d15339",
+    "zipguard.py": "0d50578dfa0228bee5b2aa74445add89c2491f5a9c51052b83df8d466b08fdae",
+    "bench.py": "d3f028ab3588f51df25aed23d9cad7969caa02a07251e62370eb78ad64bcf247",
+    "verify.py": "3e192829377ace71e0683fc6a92f6542565cc9d75c57f26928d6914cda4602e6",
+    "__main__.py": "c83b46cae14869ef47b2e98162a313f1c51fafbd545c6b6227465e9352fc5dde",
+    "discovery.py": "a94607df48fb7262d9b1188a48d7d810ba636a099d04d61afe747f749b66c465",
+    "sanitize.py": "b35242d46f13e646074dbb275436dba26752737918054cb7c7e5d57a4c80797e",
+    "evaluate.py": "9e0653bbbb40f6c10188d61f016728e12af922d36b04d756086b96ed281cea78",
+    "__init__.py": "787eada7516e27885beeeffc674b963d286b8e048ab405f69fdcf604fd6a80ef",
+    "gui.py": "e813174cda00011bc1845a11a89fb2312a835e37a7707f9244baae3f2eb4afe2"
+  }
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "operation": "discover",
+    "exit": 1,
+    "trace_available": false,
+    "trace_network_syscalls": 0,
+    "af_inet_or_inet6_syscalls": 0,
+    "trace_permission_denied": true
+  },
+  {
+    "operation": "sanitize",
+    "exit": 1,
+    "trace_available": false,
+    "trace_network_syscalls": 0,
+    "af_inet_or_inet6_syscalls": 0,
+    "trace_permission_denied": true
+  }
+]

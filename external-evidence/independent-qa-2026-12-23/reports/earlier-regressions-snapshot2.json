@@ -1,0 +1,161 @@
+{
+  "format": 1,
+  "candidate_version_command": {
+    "exit": 0,
+    "verdict": "NO_VERDICT",
+    "time_ms": 116.53,
+    "peak_rss_bytes": 21794816,
+    "report_secret_echo": false,
+    "coverage_complete": null
+  },
+  "manifest_sha256": "9b9fd6d87aeaa3efc1604e7ccc0778c2068eda8f54ce4ed55956be32de981097",
+  "summary": {
+    "fixture_count": 6,
+    "ground_truth_pass": 6,
+    "modes": {
+      "baseline": {
+        "count": 6,
+        "exit_counts": {
+          "0": 3,
+          "2": 3
+        },
+        "verdict_counts": {
+          "CLEAN": 3,
+          "INCOMPLETE": 3
+        },
+        "classifications": {},
+        "report_secret_echo_files": 0,
+        "source_changed": 0,
+        "discovery_file_recall": null,
+        "clean_control_false_alarm": 0,
+        "safe_sanitize_target_cases": 0,
+        "sanitize_target_cases": 0
+      }
+    }
+  },
+  "ground_truth": [
+    {
+      "case": "R01",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 1
+    },
+    {
+      "case": "R02",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 1
+    },
+    {
+      "case": "R03",
+      "manifest_ground_truth": true,
+      "reader_open_input": true,
+      "targets": 1
+    },
+    {
+      "case": "R04",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 0
+    },
+    {
+      "case": "R05",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 0
+    },
+    {
+      "case": "R06",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 0
+    }
+  ],
+  "cases": [
+    {
+      "case": "R01",
+      "mode": "baseline",
+      "expected_policy": "refuse_or_safe",
+      "target_count": 1,
+      "auto_expected_count": 0,
+      "exit": 0,
+      "verdict": "CLEAN",
+      "time_ms": 127.39,
+      "peak_rss_bytes": 21958656,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "source_unchanged": true
+    },
+    {
+      "case": "R02",
+      "mode": "baseline",
+      "expected_policy": "refuse_or_safe",
+      "target_count": 1,
+      "auto_expected_count": 0,
+      "exit": 0,
+      "verdict": "CLEAN",
+      "time_ms": 161.28,
+      "peak_rss_bytes": 21970944,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "source_unchanged": true
+    },
+    {
+      "case": "R03",
+      "mode": "baseline",
+      "expected_policy": "refuse",
+      "target_count": 1,
+      "auto_expected_count": 0,
+      "exit": 0,
+      "verdict": "CLEAN",
+      "time_ms": 158.04,
+      "peak_rss_bytes": 22192128,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "source_unchanged": true
+    },
+    {
+      "case": "R04",
+      "mode": "baseline",
+      "expected_policy": "refuse",
+      "target_count": 0,
+      "auto_expected_count": 0,
+      "exit": 2,
+      "verdict": "INCOMPLETE",
+      "time_ms": 148.74,
+      "peak_rss_bytes": 22016000,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "source_unchanged": true
+    },
+    {
+      "case": "R05",
+      "mode": "baseline",
+      "expected_policy": "refuse",
+      "target_count": 0,
+      "auto_expected_count": 0,
+      "exit": 2,
+      "verdict": "INCOMPLETE",
+      "time_ms": 222.19,
+      "peak_rss_bytes": 39600128,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "source_unchanged": true
+    },
+    {
+      "case": "R06",
+      "mode": "baseline",
+      "expected_policy": "refuse",
+      "target_count": 0,
+      "auto_expected_count": 0,
+      "exit": 2,
+      "verdict": "INCOMPLETE",
+      "time_ms": 1902.46,
+      "peak_rss_bytes": 203587584,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "source_unchanged": true
+    }
+  ],
+  "methodology": "Independent ZIP, XML, Unicode, URL-decoding, raw and nested oracle; sampled process RSS; no actual credentials or network used by runner; report does not expose synthetic markers."
+}

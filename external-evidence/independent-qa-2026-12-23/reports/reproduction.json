@@ -1,0 +1,15 @@
+{
+  "frozen_holdout_exact_reproduction": {
+    "identical": 40,
+    "total": 40
+  },
+  "separate_type_format_exact_reproduction": {
+    "identical": 10,
+    "total": 10
+  },
+  "extra_perf_exact_reproduction": {
+    "identical": 1,
+    "total": 1
+  },
+  "generator_input": "Verified v0.3 archive or checkout, openpyxl 3.1.5 using pinned synthetic generation metadata."
+}

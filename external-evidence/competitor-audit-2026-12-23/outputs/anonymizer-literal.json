@@ -1,0 +1,612 @@
+{
+  "tool": "TheMoMatthias/Anonymizer",
+  "commit": "bf4ae651446faebb63e4d7170641b5578f63f642",
+  "source_sha256": {
+    "pipeline.py": "6a1d5b6f47610fe12248a13e60ded3e362bc8dbff8081a6c6238dc2c81d62a0e",
+    "xmlsafe.py": "8b263868be40600b947b3831d1aa16edec5318cd4a8c533fddf9615c1aed3d60"
+  },
+  "scope": "AST-extracted exact upstream documented independent literal-residual helpers; NOT full GUI, recognition pipeline or sanitizer. Explicit user-known values provided to both removed_values and always_check. Same original known-value and independent synthetic corpus. Known source markers are scored against expected fixture verdicts and previous verified LeakBench baseline.",
+  "peak_rss_kib": 41812,
+  "rows": [
+    {
+      "suite": "fixtures",
+      "id": "C01_clean_basic",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "sha256": "b8556d1e1e87ebca16b2e53b75c21987d24e8527314ee8b90feaf926a08a161a",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 162.219,
+      "default_detected": false
+    },
+    {
+      "suite": "fixtures",
+      "id": "C02_clean_decoys",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "sha256": "23c4b423427cd5531c35bdf47a48438c540690b0060a0409557a7e422f3e47f0",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 3.572,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "C03_clean_structures",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "sha256": "351db02c88e3e3fcd282684cb65b1b11e2c01c10cfb2f9e87f66b58c264cb32a",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 5.916,
+      "default_detected": false
+    },
+    {
+      "suite": "fixtures",
+      "id": "C04_clean_image_gap",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "sha256": "30a71edc36257794ff4378ca180140101b5109974de6c0447bb0dd822cd4d5db",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 2.401,
+      "default_detected": false
+    },
+    {
+      "suite": "fixtures",
+      "id": "L01_shared_string",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "75f9bf561c1f1693370f79a725588ffd942480b51762c2d320bd4a07b8816846",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 2.514,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L02_inline_string",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "4691087b1e39769a67443a3a624d83ea3207f97491bd68e0c96b73c2e93697b8",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 2.007,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L03_number_leading_zero",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "5d0f55d140a7bf7e926caae0a59f2ac009500a3fdd547b1fdda81218cd2fa7c2",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 2.067,
+      "default_detected": false
+    },
+    {
+      "suite": "fixtures",
+      "id": "L04_date_serial",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "7d650318864c3eccb25228dd98bcf5fc6f5826589607f1411965cd6dd95c62fb",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 2.831,
+      "default_detected": false
+    },
+    {
+      "suite": "fixtures",
+      "id": "L05_rich_text_split",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "74fd96c5ba191bf91357618d9fc59e3642bc84f3f485ddbd421a47659828c775",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 3.499,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L06_xml_escaped",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "3c6a44a6f1b31ca31f1fba7814b73e80f6e8053f2337d802cbe0399e8bfda4f3",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 3.53,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L07_fullwidth_digits",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "f6a2810a661b745db9629502473df29725edd5f286118fdff76a9e961a88930a",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 2.857,
+      "default_detected": false
+    },
+    {
+      "suite": "fixtures",
+      "id": "L08_hidden_sheet",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "bf51a26a3269bcfceec1b4f3a519441e4cdba08fe531b64d3cfedc10a58d544b",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 2.996,
+      "default_detected": false
+    },
+    {
+      "suite": "fixtures",
+      "id": "L09_very_hidden_sheet",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "b9a5cab22fcd4f1b5acbf4302ee46459c825bab4730b1912ab53610c71f454fe",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 2.761,
+      "default_detected": false
+    },
+    {
+      "suite": "fixtures",
+      "id": "L10_hidden_row",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "ba8466b0e060e9567cae259a3c48b4946df0e443f25c649ad1e384eb28042693",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 2.945,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L11_hidden_column",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "4b7d84a55a86866e88f157c2477a9b25363b09146d095dfec701bad6e2f1a658",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 2.793,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L12_comment",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "8b6d41d3d538087ac6c7797c45d4c23910b2c8326fcb2dacbe10af7e0660bf49",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 3.208,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L13_formula_text",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "e48167efac6ca6e95371171d88580d0a3f2cf17962b3b88484f45993aa49e28a",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 2.371,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L14_formula_cache",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "21d275fd1572b57ff1ea5c67493bd7a7e21e894c99976754699153b62fe0022e",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 3.656,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L15_pivot_shared_item",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "b884e70fdfaefd741d210977f12da59d4115975d944ba69591e4e0051ea21d47",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 3.227,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L16_pivot_record_number",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "0bd87474200c1ca799f252d6109ec3220ab59f13d2ee141e0044450d50eb9e3f",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 3.191,
+      "default_detected": false
+    },
+    {
+      "suite": "fixtures",
+      "id": "L17_orphan_shared_string",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "b8671d66e82a146b43eac7a9a1c8ec588c2733450dd97a0d48ca3cb4584ffc60",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 2.765,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L18_defined_name",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "95034f549e00255f2f7d704f7969660ab35925ccbeff7926cb51fee4cb8516ef",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 10.347,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L19_document_property",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "f6ba4179c95f96d61484b326fa1b801dcbdb637f13413669f1c7eea06a2e65d5",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 1.954,
+      "default_detected": true
+    },
+    {
+      "suite": "fixtures",
+      "id": "L20_sheet_name",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "76018f8213935f45762baf3198e1849efb3067b209bc60c96d0ff8d2240707fe",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 6.954,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H01_visible_cell",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "c6b5bda63f6244a533b68c9d44efddba07acb1db726aac4badb6b1d4b558cf3e",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 5.837,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H02_number_leading_zero",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "de04acdb30bc78d9bd607fb202353ab00c579406147dc478e9022f17e31add66",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 4.542,
+      "default_detected": false
+    },
+    {
+      "suite": "heldout",
+      "id": "H03_date",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "e8cfa528dc99a6de0eed8e7723addb1e0f8e20dd8e2e9d9b3c2fe9dd5680ecff",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 4.755,
+      "default_detected": false
+    },
+    {
+      "suite": "heldout",
+      "id": "H04_hidden_sheet",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "1e3557beb906f5b746c1d1e36c28a90fd5801e2cc345aebce71b014799e24db7",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 4.407,
+      "default_detected": false
+    },
+    {
+      "suite": "heldout",
+      "id": "H05_very_hidden_sheet",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "3f6e92f6e508d127fdb2d92259bb1dac256db6cc9679d70b44b3e67db80b3ee2",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 5.201,
+      "default_detected": false
+    },
+    {
+      "suite": "heldout",
+      "id": "H06_hidden_row",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "95fd5420763a6d1fc350337fbfeb3551c009ae963e117caaea36b1bb8d647efe",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 5.342,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H07_hidden_column",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "d30f97a0d46371388be07c02db0edcb563b3626c4c15deef4e6dd2cccc3936a3",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 3.559,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H08_comment",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "0655a1af486196a9e6012503a280b092896fa894e4bf7c1480da686d5d1ed9e2",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 7.889,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H09_formula_text",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "eb1f71682a8064d9f6ee7943f900129be5cb0e81bc77c556747fe76c0de98068",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 3.511,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H10_defined_name",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "292dce36371bc0b449fa57fa1843057a2bfffadae318df8498ad081e4c12c64a",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 4.782,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H11_keywords_property",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "15466390115b5b361fbacf79a7015e123cc808897de0703b7ebbca595214602f",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 4.035,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H12_sheet_title",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "904749cdb7aa27b1987b7852da13dc0e40d82fe41b5f0458df5a9a61f0560e1f",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 5.121,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H13_rich_text_split",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "33e2c17273212b35cbda1b921947a6fe4be9f7ff74bdd3c69ea3f341ee7255d9",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 6.413,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H14_unicode_nfd",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "7d5a8920754087ff3133ba79424ebda82db8d64f53d328b43be29a193ebae685",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 5.142,
+      "default_detected": false
+    },
+    {
+      "suite": "heldout",
+      "id": "H15_validation_prompt",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "5e488ef150397390a9f81f27e269a43ee33fa35335bd475666ad06d205c8e78a",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 4.232,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H16_page_header",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "724953d36649e888524d6493af72d52fdfe5c82b1b6dea80742b1986f06ce719",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 4.079,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H17_number_format_literal",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "261b5bb2849ead1dc1c109f9cc1ccd6f8d09730f55b639bfad08269e25ada4f1",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 4.931,
+      "default_detected": false
+    },
+    {
+      "suite": "heldout",
+      "id": "H18_table_header",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "553b3ec804acea4d804abeadb7eea2135cccf6e07b41ef4c9168a62e4c303917",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 5.528,
+      "default_detected": false
+    },
+    {
+      "suite": "heldout",
+      "id": "H19_digits_with_spaces",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "eb3265e06ef14895af6d42c5c53fae38647729fa2421f289a4b444e55057ce25",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 5.365,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "H20_lowercase",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "6940cead68a108583eb60be5c8187f7787da2cf7dea3bf5707931fb8728e30f3",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 4.429,
+      "default_detected": true
+    },
+    {
+      "suite": "heldout",
+      "id": "HC01_clean_structures",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "sha256": "f3b9626b69ffae3d39aac0083d2a9623125afd9a634753449cc79c6ba71d0fcc",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 7.972,
+      "default_detected": false
+    },
+    {
+      "suite": "heldout",
+      "id": "HC02_clean_decoys",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "sha256": "f343e4ce16d68aeff85b61cc458ba5f229418cc56de84848dd6d2cff981107bc",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 4.109,
+      "default_detected": false
+    },
+    {
+      "suite": "excel",
+      "id": "E01_pivot_cache_marker",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "4231837bc2535b54079e04237834b21a7f6b716d9a939ec15e1f21ea07c2370e",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 5.391,
+      "default_detected": true
+    },
+    {
+      "suite": "excel",
+      "id": "EC01_pivot_clean",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "sha256": "1662cafa8c0d9524bd4db0e56dcde053a97e0b4787d05521eaaf385a91ab2cb2",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 5.956,
+      "default_detected": false
+    },
+    {
+      "suite": "independent",
+      "id": "I00_clean",
+      "expected": "CLEAN",
+      "known_value_input_verdict": "CLEAN",
+      "sha256": "440013151b3e2cf50c823a1b4deed7a65c49ad7f53be3e5ab8b5657b51e620ee",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 3.325,
+      "default_detected": false
+    },
+    {
+      "suite": "independent",
+      "id": "I01_visible_email",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "86be5558c08138efff7dcd3ac8176ff20ea93822ca0a4ee8841aa29e5b1b2d09",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 4.403,
+      "default_detected": true
+    },
+    {
+      "suite": "independent",
+      "id": "I02_late_row_email",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "4df364d5f75653c65f81a9a3ef1e9ca67e63268cf6c98e4de6b33ba3852d5017",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 4.052,
+      "default_detected": true
+    },
+    {
+      "suite": "independent",
+      "id": "I03_numeric_phone",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "7685c8bc8b2a4ab0ceee45651db2df2e6222dd119b4e492108e37dd96a0d2001",
+      "explicit_deny_list_detected": false,
+      "elapsed_ms": 3.472,
+      "default_detected": false
+    },
+    {
+      "suite": "independent",
+      "id": "I04_comment",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "a57b6b1b68f181a889587c5cb36e42f8878904b62c69764f2c033cedf8293534",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 3.889,
+      "default_detected": true
+    },
+    {
+      "suite": "independent",
+      "id": "I05_metadata",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "610e959e89468de9c2cb9cd3961f35f7aac9a28b3c79fd2f4554b1a99faf1d48",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 8.843,
+      "default_detected": true
+    },
+    {
+      "suite": "independent",
+      "id": "I06_hyperlink_url",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "5b0c6edbf1786fa55cf2edcff045c24999153b3aa6eec08fc0652fb2cc5d8db2",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 5.439,
+      "default_detected": true
+    },
+    {
+      "suite": "independent",
+      "id": "I07_defined_name",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "7c0c323114742bbb9aa0cfff81de2f73a890c42509fdbc9ff69de0ab432d3ce7",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 5.978,
+      "default_detected": true
+    },
+    {
+      "suite": "independent",
+      "id": "I08_sheet_title",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "454a0015e3e5219b2d1ef0e9abc957396e474d227c7ca37e27f790a4c8151b45",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 5.148,
+      "default_detected": true
+    },
+    {
+      "suite": "independent",
+      "id": "I09_header",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "24608c5719e286bcd3c01f4ae6eeae1419fad1eb586b514690f3ad2ecfc38320",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 4.39,
+      "default_detected": true
+    },
+    {
+      "suite": "independent",
+      "id": "I10_formula_literal",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "c12767fb4ae67c702ccf01ddbdf57dc4f240ed6290ae2563058ad709fb342fad",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 4.463,
+      "default_detected": true
+    },
+    {
+      "suite": "independent",
+      "id": "I11_formula_cache",
+      "expected": "LEAK",
+      "known_value_input_verdict": "LEAK",
+      "sha256": "496d615b8fda9b939e3bba5a70c294ac5d3068772d91d120c254b8b19aab9eb7",
+      "explicit_deny_list_detected": true,
+      "elapsed_ms": 4.928,
+      "default_detected": true
+    }
+  ]
+}

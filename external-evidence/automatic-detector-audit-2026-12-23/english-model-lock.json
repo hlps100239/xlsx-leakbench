@@ -1,0 +1,11 @@
+{
+  "model": "en_core_web_sm",
+  "version": "3.8.0",
+  "url": "https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl",
+  "sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+  "hash_corroboration": [
+    "https://github.com/googlecolab/backend-info/blob/main/pip-freeze.tpu.txt",
+    "https://github.com/jashdubal/atten/blob/main/uv.lock"
+  ],
+  "note": "Official release URL fetched directly; expected hash independently corroborated from published lockfiles."
+}

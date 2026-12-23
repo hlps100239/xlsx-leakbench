@@ -1,0 +1,6 @@
+deps/
+wheels/
+competitors/
+download-status.json
+*.log
+__pycache__/

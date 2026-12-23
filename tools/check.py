@@ -27,14 +27,24 @@ SCAN_EXT = (".md", ".json", ".yml", ".toml", ".txt")
 
 
 def check_tests(require_openpyxl):
-    p = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests"],
+    # Verbose mode identifies optional platform-specific cases rather than
+    # treating an absent local OCR sandbox as a missing spreadsheet dependency.
+    p = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-v"],
                        cwd=ROOT, capture_output=True, text=True)
-    tail = p.stderr.strip().splitlines()[-3:]
+    lines = p.stderr.strip().splitlines()
+    tail = lines[-3:]
     if p.returncode:
-        return False, "\n".join(p.stderr.strip().splitlines()[-40:])
-    if require_openpyxl and "skipped" in tail[-1]:
-        return False, "tests were skipped but --require-openpyxl was given: " + tail[-1]
-    return True, " / ".join(t for t in tail if t)
+        return False, "\n".join(lines[-40:])
+    skipped = [line for line in lines if " ... skipped " in line]
+    allowed_platform_skips = ("test_ocr_and_png_metadata (test_opaque.", "test_ocr_sandbox_socket_denial (test_opaque.")
+    if require_openpyxl:
+        unexpected = [line for line in skipped if not any(line.startswith(prefix) for prefix in allowed_platform_skips)]
+        if unexpected:
+            return False, "required tests were skipped: " + "; ".join(unexpected)
+    detail = " / ".join(t for t in tail if t)
+    if skipped:
+        detail += "; explicitly skipped: " + "; ".join(skipped)
+    return True, detail
 
 
 def check_bench(name, tmp):

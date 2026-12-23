@@ -1,10 +1,10 @@
 # XLSX-LeakBench
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [繁體中文](README.zh-TW.md)
 
-**Status:** alpha baseline, known-value verifier and benchmark. Automatic discovery and safe cleaning are active future-development goals, not v0.3 features. Local checks pass. The [CI workflow template](docs/ci/ci.yml) is ready; hosted workflow activation awaits GitHub workflow-file permission.
+**Status:** v0.4 alpha; local development and verification are reproducible. The [CI workflow template](docs/ci/ci.yml) is ready, but hosted workflow activation awaits the repository credential's workflow-file permission.
 
-A synthetic benchmark for **residual data in `.xlsx` files**, a known-value verifier that scores it, and a workflow for evaluating sanitizers against it.
+A local-first Excel privacy tool and synthetic benchmark for **residual data in .xlsx files**. v0.4 adds automatic candidate discovery and conservative, independently verified copy sanitization while preserving the original known-value verifier and evaluation workflow. See [privacy commands and coverage](docs/PRIVACY_V04.md).
 
 Spreadsheets keep copies of data in places a sanitizer can miss:
 - the shared string table, and hidden sheets, rows and columns;
@@ -12,7 +12,7 @@ Spreadsheets keep copies of data in places a sanitizer can miss:
 - defined names and document properties;
 - validation prompts, page headers, number formats and table headers.
 
-Sanitizer projects tend to find these places one at a time and keep their test files to themselves. This repository publishes them as a shared, reproducible test set:
+This repository publishes shared, reproducible test sets to make coverage and limitations measurable:
 
 - **Main set** (`fixtures/`, 36 files): deterministic fixtures built by this project. Each plants invented markers in one place, or is a clean control or a malformed or unsupported file.
 - **Held-out set** (`heldout/`, 22 files): workbooks written by an independent library (openpyxl 3.1.5). Every placement was confirmed by reading the file back with openpyxl.
@@ -25,6 +25,17 @@ The package is Python 3.11+ standard library only. It has no runtime dependencie
 
 ## Quick start
 
+New local privacy commands (v0.4):
+
+    python -m leakbench.guard workbook.xlsx
+    python -m leakbench discover workbook.xlsx
+    python -m leakbench sanitize workbook.xlsx --out reviewed.xlsx
+    python -m leakbench verify reviewed.xlsx --values private-values.json --strict
+    python -m leakbench.opaque workbook.xlsx --auto --ocr
+    python -m leakbench.gui
+
+No output is created on a blocked or incomplete sanitization. Review [privacy coverage](docs/PRIVACY_V04.md) and [opaque inspection limits](OPAQUE_INSPECTION.md) before distributing a workbook. `guard` combines candidate discovery, optional strict known-value verification, and structural/opaque preflight (risk flags are not confirmed leaks). `gui` is an optional desktop front-end for Python with Tk support. OCR is optional, local and requires an isolated Linux sandbox; it does not erase images. The core still has zero runtime dependencies and zero LLM calls.
+
 ```sh
 python -m leakbench --version
 python -m leakbench verify fixtures/L08_hidden_sheet.xlsx --values fixtures/values.json
@@ -35,7 +46,7 @@ python -m leakbench validate fixtures/C01_clean_basic.xlsx             # structu
 python tools/check.py                                                  # everything CI runs (tests + reproducibility)
 ```
 
-Verifier output from an actual run:
+Verifier example output from v0.3 (the original command is still available):
 
 ```
 XLSX-LeakBench verify 0.3.0
@@ -77,7 +88,7 @@ note: CLEAN means no listed value in the inspected content listed under coverage
    failed requirements: no_residual_values
    exit: 1
    ```
-3. **Read the report.** It is written as `evaluation.json` (machine-readable) and `EVALUATION.md` (readable), with provenance: versions, manifest and values hashes, an integrity check of every input against the manifest, output hashes, and the sanitizer details exactly as you gave them. LeakBench never runs the sanitizer.
+3. **Read the report.** It is written as `evaluation.json` (machine-readable) and `EVALUATION.md` (readable), with provenance: versions, manifest and values hashes, an integrity check of every input against the manifest, output hashes, and the sanitizer details exactly as you gave them. The evaluate command never runs the external sanitizer.
 
 **Exit codes for `evaluate`:**
 
@@ -114,7 +125,7 @@ The values file has these limits:
 
 | Exit | Verdict | Meaning |
 |---|---|---|
-| 0 | `CLEAN` | No listed value was found **in the inspected content**. Images are the only gap that does not downgrade the verdict, and it is always reported: a `note:` line, a `coverage_gaps` entry, and `ocr_performed: false`. |
+| 0 | `CLEAN` | No listed value was found **in the inspected content**. Image coverage and ambiguous untyped date serials do not downgrade the nonstrict verdict, but are explicitly reported as gaps and notes; strict mode refuses them. |
 | 1 | `LEAK` | At least one listed value was found, with its location. |
 | 2 | `INCOMPLETE` | Nothing found, but some part could not be fully inspected (size or ratio limit, DTD, unknown binary, Power Query), or the scan-work budget stopped the scan. With `--strict`, images also count. |
 | 2 | `UNSUPPORTED` | XLSB, or an OLE container (legacy XLS or encrypted XLSX). |
@@ -173,7 +184,7 @@ It keeps measured runs and documented claims strictly apart.
 
 ## Limitations
 
-- **Known values only.** The verifier answers "does *this* value survive?". It does not discover unknown personal data.
+- **Known-value verifier scope.** The verify command answers "does *this* value survive?". The separate discover command recognizes documented deterministic and contextual candidates, not arbitrary personal data.
 - **No general accuracy claim.** Both fixture sets are small and synthetic, and were written by people who knew what they were testing.
 - **Excel-open evidence is narrow.** One Excel build on one Windows machine opened 48 files read-only, with macros disabled and without saving. That shows Excel opened them without a repaired-caption indicator (alerts were disabled), not that every Excel version would, or that Excel keeps every part on save. A separate narrow four-file headless LibreOfficeDev import/export trial is documented in [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md); it is not a stable-release or broad compatibility test.
 - **Document Inspector was not a test of values.** Through COM, this Excel build exposed 5 inspector modules and no PivotTable/cache module, and all 5 found nothing in both pivot workbooks. The PivotTable check that Microsoft documents was not reachable that way and was not automated through the UI.
@@ -223,5 +234,7 @@ Independent release preflight: [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md). Contr
 - [Contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md)
 - [Security policy](SECURITY.md) and [threat model](THREAT_MODEL.md)
 - [Development provenance](docs/PROVENANCE.md) and [development logs](docs/log/)
-- [Roadmap](docs/ROADMAP.md) and [local validation](LOCAL_VALIDATION.md)
-- [Citation](CITATION.cff)
+- [Competing tools: pinned source and reproducible independent known-value benchmarks](external-evidence/competitor-audit-2026-12-23/README.md)
+- [Independent automatic-detector comparisons](external-evidence/automatic-detector-audit-2026-12-23/README.md)
+- [v0.4 integrated validation](docs/V04_VALIDATION.md) and [independent QA evidence](external-evidence/independent-qa-2026-12-23/README.md)
+- [Roadmap](docs/ROADMAP.md), [earlier local validation](LOCAL_VALIDATION.md) and [citation](CITATION.cff)

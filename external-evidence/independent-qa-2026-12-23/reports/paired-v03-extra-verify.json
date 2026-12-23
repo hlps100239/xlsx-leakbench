@@ -1,0 +1,80 @@
+{
+  "format": 1,
+  "candidate_source_sha256": {
+    "leakbench/__init__.py": "00e372fb23a2c10a0e164c3a929a38214c62f17c449d838fbbb7b5cc5dd5043e",
+    "leakbench/__main__.py": "75064f82d7dcc0deb3647ebb73ec8033864e2f75f2679754530538dd0b897991",
+    "leakbench/bench.py": "d3f028ab3588f51df25aed23d9cad7969caa02a07251e62370eb78ad64bcf247",
+    "leakbench/evaluate.py": "9e0653bbbb40f6c10188d61f016728e12af922d36b04d756086b96ed281cea78",
+    "leakbench/fixtures.py": "caf687aa59d24f9603857457000fccb9cc6c8053558c73d1498fdf7999d15339",
+    "leakbench/verify.py": "7a9767f1a7848a7b0000ebd47552080f2d296b03c25297b66b884cdf80a902f0",
+    "leakbench/xlsxpkg.py": "c89422c5227a7392d3b3dab1250f4a2388a5483c3e6e6fefa9e8a99c663a69d6"
+  },
+  "candidate_source_manifest_sha256": "732a0f3fde3336f774f280de7d5e006f03094efc142ca2a8640ee4bfae926c4c",
+  "candidate_version_command": {
+    "exit": 0,
+    "verdict": "NO_VERDICT",
+    "time_ms": 188.1,
+    "peak_rss_bytes": 20234240,
+    "report_secret_echo": false,
+    "coverage_complete": null
+  },
+  "manifest_sha256": "ad1feddd7bcef4f8755576af83543c7577e62a351e6dfefc8f93c2b0c439e3b3",
+  "summary": {
+    "fixture_count": 1,
+    "ground_truth_pass": 1,
+    "modes": {
+      "baseline": {
+        "count": 1,
+        "exit_counts": {
+          "1": 1
+        },
+        "verdict_counts": {
+          "LEAK": 1
+        },
+        "classifications": {},
+        "report_secret_echo_files": 0,
+        "source_changed": 0,
+        "all_oracle_zero_outputs": 0,
+        "manual_scope_residue_outputs": 0,
+        "safe_refusals": 0,
+        "unsafe_outputs": 0,
+        "known_positive_false_clean": 0,
+        "auto_positive_incomplete_or_malformed": null,
+        "auto_positive_false_clean": null,
+        "discovery_file_recall": null,
+        "clean_control_false_alarm": 0,
+        "safe_sanitize_target_cases": 0,
+        "sanitize_target_cases": 1
+      }
+    }
+  },
+  "ground_truth": [
+    {
+      "case": "P04",
+      "manifest_ground_truth": true,
+      "reader_open_input": true,
+      "targets": 1
+    }
+  ],
+  "cases": [
+    {
+      "case": "P04",
+      "mode": "baseline",
+      "expected_policy": "sanitize",
+      "target_count": 1,
+      "auto_expected_count": 1,
+      "exit": 1,
+      "verdict": "LEAK",
+      "time_ms": 2234.3,
+      "peak_rss_bytes": 122937344,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "performance_rows": 34000,
+      "median_time_ms": 2009.62,
+      "peak_rss_bytes_max": 122937344,
+      "consistent_repeat_exits": true,
+      "source_unchanged": true
+    }
+  ],
+  "methodology": "Independent ZIP, XML, Unicode, URL-decoding, raw and nested oracle; sampled process RSS; no actual credentials or network used by runner; report does not expose synthetic markers."
+}

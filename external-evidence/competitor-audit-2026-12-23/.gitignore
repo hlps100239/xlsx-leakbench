@@ -1,0 +1,11 @@
+baseline/
+deps/
+competitors/
+wheels/
+inputs/fixtures/
+inputs/heldout/
+inputs/excel/
+outputs/**/*.xlsx
+outputs/*.log
+candidate-results*.json
+__pycache__/

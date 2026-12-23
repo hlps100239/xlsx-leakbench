@@ -4,6 +4,8 @@ import json
 import sys
 
 from . import __version__, bench, evaluate, fixtures
+from .discovery import discover, parse_columns
+from .sanitize import sanitize_copy
 from .verify import DEFAULT_LIMITS, EXIT_USAGE, UsageError, format_text, load_values, verify
 from .xlsxpkg import validate_package
 
@@ -37,13 +39,13 @@ def positive_int(text):
 class Parser(argparse.ArgumentParser):
     def error(self, message):  # argparse would exit 2, which means INCOMPLETE here
         self.print_usage(sys.stderr)
-        print(f"error: {message}", file=sys.stderr)
+        print("error: invalid arguments; use --help", file=sys.stderr)
         sys.exit(EXIT_USAGE)
 
 
 def main(argv=None):
     sys.stdout.reconfigure(errors="replace")
-    p = Parser(prog="python -m leakbench", description="Synthetic XLSX leak fixtures and a known-value residue verifier.")
+    p = Parser(prog="python -m leakbench", description="Local XLSX privacy discovery, safe sanitization and known-value residual verification.")
     p.add_argument("--version", action="version", version=f"xlsx-leakbench {__version__}")
     sub = p.add_subparsers(dest="cmd", required=True, parser_class=Parser)
     g = sub.add_parser("generate", help="write deterministic fixtures, values.json and manifest.json")
@@ -54,10 +56,23 @@ def main(argv=None):
     v.add_argument("--values", required=True, help='JSON: {"values": [{"id": "...", "value": "..."}]}')
     v.add_argument("--json", action="store_true", help="print the full JSON report")
     v.add_argument("--strict", action="store_true",
-                   help="also report INCOMPLETE when images were present (pixels are never OCR'd)")
+                   help="also report INCOMPLETE for images (not OCR'd) or untyped known date-serial ambiguity")
     v.add_argument("--max-member-mb", type=positive_int, help="override the per-member decompressed size limit")
     v.add_argument("--max-findings", type=positive_int,
                    help=f"stop after this many findings (default {DEFAULT_LIMITS['max_findings']}); the verdict stays LEAK")
+    d = sub.add_parser("discover", help="scan for sensitive-data candidates locally; counts only (0 no candidates, 1 candidates, 2 incomplete)")
+    d.add_argument("file")
+    d.add_argument("--sensitive-column", action="append", help="explicit sheet-index:column, e.g. 1:B; all populated cells")
+    d.add_argument("--no-inferred-columns", action="store_true", help="disable inferred first-row header context")
+    t = sub.add_parser("sanitize", help="create and independently verify a safe sanitized copy; refuse when coverage is incomplete")
+    t.add_argument("file")
+    t.add_argument("--out", required=True, help="new .xlsx file; never overwrites an existing file")
+    t.add_argument("--values", help="optional private JSON values list for exact/normalized verification")
+    t.add_argument("--known-only", action="store_true", help="do not automatically redact detected candidates; requires --values")
+    t.add_argument("--sensitive-column", action="append", help="explicit sheet-index:column, e.g. 1:B; all populated cells")
+    t.add_argument("--no-inferred-columns", action="store_true", help="disable inferred first-row header context")
+    t.add_argument("--allow-ambiguous-columns", action="store_true", help="opt in to generic name/account/address header candidates")
+    t.add_argument("--clear-stale-constant-cache", action="store_true", help="opt in to removal of stale caches only for statically literal, nonsensitive formulas")
     b = sub.add_parser("bench", help="score the verifier and a naive baseline against the manifest")
     b.add_argument("--fixtures", default="fixtures")
     b.add_argument("--out", default="results")
@@ -89,6 +104,24 @@ def main(argv=None):
             report = verify(a.file, load_values(a.values), limits, strict=a.strict)
             print(json.dumps(report, indent=2) if a.json else format_text(report))
             return report["exit_code"]
+        if a.cmd == "discover":
+            try:
+                columns = parse_columns(a.sensitive_column)
+            except ValueError:
+                raise UsageError("invalid sensitive-column selection") from None
+            r = discover(a.file, columns=columns, inferred_columns=not a.no_inferred_columns)
+            print(json.dumps(r, indent=2, ensure_ascii=False))
+            return r["exit_code"]
+        if a.cmd == "sanitize":
+            try:
+                columns = parse_columns(a.sensitive_column)
+            except ValueError:
+                raise UsageError("invalid sensitive-column selection") from None
+            r = sanitize_copy(a.file, a.out, load_values(a.values) if a.values else None, auto=not a.known_only,
+                              columns=columns, inferred_columns=not a.no_inferred_columns,
+                              allow_ambiguous=a.allow_ambiguous_columns, clear_stale_constant_cache=a.clear_stale_constant_cache)
+            print(json.dumps(r, indent=2, ensure_ascii=False))
+            return r["exit_code"]
         if a.cmd == "bench":
             result = bench.run_bench(a.fixtures, a.out)
             print(bench.summary_text(result))

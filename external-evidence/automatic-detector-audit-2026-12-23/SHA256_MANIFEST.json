@@ -1,0 +1,20 @@
+{
+  ".gitignore": "8c783243e647cf0a7dbb6fcf80132856bff8a5fb904616af4510e491462074a8",
+  "README.md": "e818f896f16d768bb8935fad50f90f16d38de7c369e881dde66a03d5bc428f4e",
+  "dependency-lock.json": "c7548d611766a17c15a1ef72a6585cd006dc374151ade4ce4bd4fd98238cf5b3",
+  "english-model-lock.json": "d99a6255232a597c4d639e1091f11a47ad8987b7b54e3e553f81e5493f2d49b7",
+  "results/pii-guard-regex-format-results.json": "df0404eb906a516a2c8c29db505ed11b2da203050bec368a9f825c1bad39038b",
+  "results/pii-guard-regex-qa-results.json": "bc6129ed2e256a12b80bbeed05f2834f67bf0b299cbe94b8c97d407612bdb470",
+  "results/presidio-small-default-threshold-format-results.json": "15a02e381d963221ce33d5d6f5102e4bd8578cedb46bb6dc057b1ad64321b708",
+  "results/presidio-small-format-results.json": "0fa289f881b232c3a1f0ad1d5fe3bc1b8d1ff77801779c3ee52e3d258e7f731e",
+  "results/presidio-small-qa-bounded-results.json": "b9acc1ffc608a583cb0c2c326f638789848d285df7d744576d8a1ab07381c609",
+  "run_trials.sh": "22ecf98e25d5e9751f73e140df9d54c1ffc3b0a6027576bec586d13fb35b815d",
+  "scripts/prepare.py": "0980ccd4e59fb3759925661767ce778910d30149c238ac7bdc9df6863ff5aa92",
+  "scripts/prepare_english.py": "0d87117a2faf01912c305462950bb5ad35ad3701b44d3f7fd2ee52d3ec591b70",
+  "scripts/run_pii_guard.py": "e43ea5fbcc21406bd10d950c0486bc5f9c2472d1470565b9527d6149e5c0d63b",
+  "scripts/run_pii_guard_formats.py": "cf776edb5921ffc192d1f009d11f06589e5756be3b9bfc6f01c15ddcb0e0bc9d",
+  "scripts/run_presidio_bounded.py": "cce8234b0fa9898fdc84d057cf569684a302e31a5f337f3cfe645a704a3223e1",
+  "scripts/run_presidio_default_threshold_formats.py": "c6705672081670c963c4751f4306ab1e071dbb51e696c7d891a33b088fd2954c",
+  "scripts/run_presidio_formats.py": "e2a4af7d907cacee51a34bfb1df41d1b5d5eea085b7e7357af3940081ebea4a9",
+  "source-hashes.json": "d0f217ccbd85f60e370d3f233e92b8edb68d214ce2ac5a03c283e85db3cfe082"
+}

@@ -4,8 +4,8 @@ Thank you for helping. This project depends on trust, so contributions follow a 
 
 ## Ground rules
 
-- **Synthetic data only.** Never add a real workbook, a real identifier, or a value that follows a real identifier format (national IDs, card numbers, phone numbers, emails). Planted values are invented markers. Dates are in the 2080s and 2090s.
-- **No runtime dependencies.** The `leakbench` package stays standard-library only. openpyxl is allowed only in `tools/`, as optional developer tooling.
+- **Synthetic data only.** Never add a real workbook, a real identifier or any value tied to a real person. Known-value corpora use invented markers. Detection tests may generate clearly fictitious reserved-domain emails, documented test numbers/checksum illustrations and nonfunctional vendor-shaped examples at runtime; do not commit live-looking credential literals or real identity data. Dates in the legacy fixtures are in the 2080s and 2090s. Keep any private input/value file and raw development transcripts out of source control.
+- **No runtime dependencies.** The core package stays standard-library only. openpyxl and other third-party comparator dependencies belong only to optional isolated development/benchmark tooling. Optional OCR must use the supported local sandbox and never silently fall back to an unisolated executable.
 - **Never print a value.** Reports, errors and test failure messages must not contain a planted value. Use IDs. `tools/check.py` scans docs and results for values.
 - **No accuracy claims beyond the evidence.** Report numbers per fixture set (main and held-out separately). Say what was not tested.
 

@@ -1,0 +1,111 @@
+{
+  "format": 1,
+  "candidate_version_command": {
+    "exit": 0,
+    "verdict": "NO_VERDICT",
+    "time_ms": 105.49,
+    "peak_rss_bytes": 20209664,
+    "report_secret_echo": false,
+    "coverage_complete": null
+  },
+  "manifest_sha256": "d3407c8427b6462066956feb124557dabf82a28b0aa6597c149425357c7edcd3",
+  "summary": {
+    "fixture_count": 3,
+    "ground_truth_pass": 3,
+    "modes": {
+      "baseline": {
+        "count": 3,
+        "exit_counts": {
+          "1": 3
+        },
+        "verdict_counts": {
+          "LEAK": 3
+        },
+        "classifications": {},
+        "report_secret_echo_files": 0,
+        "source_changed": 0,
+        "discovery_file_recall": null,
+        "clean_control_false_alarm": 0,
+        "safe_sanitize_target_cases": 0,
+        "sanitize_target_cases": 3
+      }
+    }
+  },
+  "ground_truth": [
+    {
+      "case": "P01",
+      "manifest_ground_truth": true,
+      "reader_open_input": true,
+      "targets": 1
+    },
+    {
+      "case": "P02",
+      "manifest_ground_truth": true,
+      "reader_open_input": true,
+      "targets": 1
+    },
+    {
+      "case": "P03",
+      "manifest_ground_truth": true,
+      "reader_open_input": true,
+      "targets": 1
+    }
+  ],
+  "cases": [
+    {
+      "case": "P01",
+      "mode": "baseline",
+      "expected_policy": "sanitize",
+      "target_count": 1,
+      "auto_expected_count": 1,
+      "exit": 1,
+      "verdict": "LEAK",
+      "time_ms": 105.22,
+      "peak_rss_bytes": 20680704,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "performance_rows": 100,
+      "median_time_ms": 105.25,
+      "peak_rss_bytes_max": 20705280,
+      "consistent_repeat_exits": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "P02",
+      "mode": "baseline",
+      "expected_policy": "sanitize",
+      "target_count": 1,
+      "auto_expected_count": 1,
+      "exit": 1,
+      "verdict": "LEAK",
+      "time_ms": 263.47,
+      "peak_rss_bytes": 29487104,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "performance_rows": 3000,
+      "median_time_ms": 223.02,
+      "peak_rss_bytes_max": 29605888,
+      "consistent_repeat_exits": true,
+      "source_unchanged": true
+    },
+    {
+      "case": "P03",
+      "mode": "baseline",
+      "expected_policy": "sanitize",
+      "target_count": 1,
+      "auto_expected_count": 1,
+      "exit": 1,
+      "verdict": "LEAK",
+      "time_ms": 872.0,
+      "peak_rss_bytes": 66449408,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "performance_rows": 15000,
+      "median_time_ms": 872.0,
+      "peak_rss_bytes_max": 66478080,
+      "consistent_repeat_exits": true,
+      "source_unchanged": true
+    }
+  ],
+  "methodology": "Independent ZIP, XML, Unicode, URL-decoding, raw and nested oracle; sampled process RSS; no actual credentials or network used by runner; report does not expose synthetic markers."
+}

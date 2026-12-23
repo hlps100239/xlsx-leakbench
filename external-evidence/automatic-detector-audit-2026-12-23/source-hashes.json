@@ -1,0 +1,19 @@
+{
+  "repo": "https://github.com/danyuchn/pii-guard",
+  "commit": "988d75cc1fdcde987453e9ad015b18cc63f1d1c8",
+  "sha256": {
+    "uv.lock": "e0f4309a08d200651d9389ec297a1a6e27a50fd24c9a832ad1956fb47bf377ca",
+    "pyproject.toml": "f9c1915926ed0e3e73993b323745509e9cac4f71bffb03fd61977b0f9120d7f2",
+    "src/pii_guard/hook_engine.py": "ac5e2440d4cf28d3c5370d0312433b78421426326dca70ef743cfd99d8d1c9da",
+    "src/pii_guard/pipeline/engine.py": "c8e18eaa2a3f23b9d095be7d604d8010c545feada00250e4776e6705f4f7d726",
+    "src/pii_guard/file_handlers.py": "e010bca94537d74817e419b4d91a1f39aec5a7376a5c8472855ff84d86359794",
+    "src/pii_guard/recognizers/__init__.py": "5b7ef223ba461394c4fc5aedacf41d5ad0416fa89972f56bd3ce4f3920e8c46f",
+    "src/pii_guard/recognizers/english_ner_recognizer.py": "dc74477ebc336e8ed4abd29fbd2d67a9ecc2856bc5494c1fac2dd8c9d77b4588",
+    "src/pii_guard/recognizers/tw_business_recognizer.py": "6c48ac599727267116a7e70e71c81e88e692528fd09c5e093c00f832020af413",
+    "src/pii_guard/recognizers/tw_extra_recognizers.py": "7633132d5e83153d1042e50b9bf4dfb01539c5d0babff1894d63c7b363e2c0a0",
+    "src/pii_guard/recognizers/tw_id_recognizer.py": "add343d3adede81222c67e60397fb1ff97ed00688d8634f7fec7d9b20552e80b",
+    "src/pii_guard/recognizers/tw_misc_recognizers.py": "646634940934d437b7f10e7749940b5de0f2f1d0d1c3c8646982fd8e788dc4d3",
+    "src/pii_guard/recognizers/tw_phone_recognizer.py": "c2a510eb6c18bf43b2e7758ff26f8c613c81d31c09065adc748318393ad06082",
+    "src/pii_guard/recognizers/tw_recognizers.py": "079f134736e85b9c4dd6c10df175d126e4a6c4ad6fc753c55397d134fd9ce8d4"
+  }
+}

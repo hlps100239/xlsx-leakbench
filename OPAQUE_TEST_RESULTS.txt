@@ -1,0 +1,27 @@
+test_archive_comment_match (test_opaque.OpaqueTests.test_archive_comment_match) ... ok
+test_callback_opaque_report (test_opaque.OpaqueTests.test_callback_opaque_report) ... ok
+test_cli_bad_argument_not_echoed (test_opaque.OpaqueTests.test_cli_bad_argument_not_echoed) ... ok
+test_cli_privacy_and_exit (test_opaque.OpaqueTests.test_cli_privacy_and_exit) ... ok
+test_disabled_no_process (test_opaque.OpaqueTests.test_disabled_no_process) ... ok
+test_dtd_fail_closed (test_opaque.OpaqueTests.test_dtd_fail_closed) ... ok
+test_duplicate_and_unsafe_names (test_opaque.OpaqueTests.test_duplicate_and_unsafe_names) ... ok
+test_event_limit (test_opaque.OpaqueTests.test_event_limit) ... ok
+test_global_decompressed_cap (test_opaque.OpaqueTests.test_global_decompressed_cap) ... ok
+test_input_not_zip (test_opaque.OpaqueTests.test_input_not_zip) ... ok
+test_nested_depth (test_opaque.OpaqueTests.test_nested_depth) ... ok
+test_nested_workbook_even_disguised (test_opaque.OpaqueTests.test_nested_workbook_even_disguised) ... ok
+test_nested_zip_xml (test_opaque.OpaqueTests.test_nested_zip_xml) ... ok
+test_no_matcher (test_opaque.OpaqueTests.test_no_matcher) ... ok
+test_ocr_and_png_metadata (test_opaque.OpaqueTests.test_ocr_and_png_metadata) ... ok
+test_ocr_sandbox_socket_denial (test_opaque.OpaqueTests.test_ocr_sandbox_socket_denial) ... ok
+test_ratio_limit (test_opaque.OpaqueTests.test_ratio_limit) ... ok
+test_root_clean_scope (test_opaque.OpaqueTests.test_root_clean_scope) ... ok
+test_structure_inventory (test_opaque.OpaqueTests.test_structure_inventory) ... ok
+test_unknown_binary (test_opaque.OpaqueTests.test_unknown_binary) ... ok
+test_utf16_and_percent_encoded (test_opaque.OpaqueTests.test_utf16_and_percent_encoded) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.512s
+
+OK
+opaque OCR fixture: 1 known OCR match: True
