@@ -170,5 +170,56 @@
       "automatic_detector_audit": "553829544d34c59ea225a4101163066be5c66619b0797e79d8aceaad9ba66aee",
       "independent_qa_source": "542e1f8de0d11198ff32829a0c9cf11736bd2d9b6cf60e6421cc2432bda6ec19"
     }
+  },
+  "final_integrated_v04": {
+    "recorded_on": "2026-12-23",
+    "base_public_commit": "c8ad55b0232b4f4bc02fe29df92a57b7d1be5ad6",
+    "optimization_delta_sha256": "ec8af24a7dbeca4a2203302c54eea5a08003aa990f7ef13e226cfa110ed23de3",
+    "data_only_final2_delta_sha256": "4b764409a1b32dcc4b6e71d13f1d2a8a5bdae924675192517b02ab7e8c639114",
+    "public_qa_sha256": {
+      "optimization": "961dfa5a2010919db24a6aac59a3b1f31ee866d301656bf5d955019585798084",
+      "data_only_initial": "fd0ef2e6c0bc0508f52b5b0edd0292f183799fd13be1becf31c09602f2c3331a",
+      "data_only_corrected": "65a7ba4f6f7b4522afd8ca8e7e1115fe5225aa2c1659c983cb094528c005cd76"
+    },
+    "source_files": {
+      "leakbench/__init__.py": "787eada7516e27885beeeffc674b963d286b8e048ab405f69fdcf604fd6a80ef",
+      "leakbench/__main__.py": "c83b46cae14869ef47b2e98162a313f1c51fafbd545c6b6227465e9352fc5dde",
+      "leakbench/bench.py": "d3f028ab3588f51df25aed23d9cad7969caa02a07251e62370eb78ad64bcf247",
+      "leakbench/data_only.py": "038e99a77a2e606ae07c9892ec2b56ac68801a72b26b10b154af777433bd5463",
+      "leakbench/discovery.py": "3c3e7aab71cd1dd1b535de91019b4be0ed9c5008139e10b3adbc1749d7cc2ead",
+      "leakbench/evaluate.py": "9e0653bbbb40f6c10188d61f016728e12af922d36b04d756086b96ed281cea78",
+      "leakbench/fixtures.py": "caf687aa59d24f9603857457000fccb9cc6c8053558c73d1498fdf7999d15339",
+      "leakbench/guard.py": "2f4f9b62be7f7da6034e2cbf6719198271d8816997fe6185b193b5dfb7f9f6d2",
+      "leakbench/gui.py": "36ddaa2179d7292d2f49533b1eab29d76c858827d05b35207cf673d741e29a37",
+      "leakbench/opaque.py": "f15869a0775fe191ec6d53e7aef6bca7c88463378288c956b57c5ed4cab745c8",
+      "leakbench/sanitize.py": "c804e9788118a332eae12245e24f9e7c7098668a854061bb8940f34b320977cd",
+      "leakbench/verify.py": "3e192829377ace71e0683fc6a92f6542565cc9d75c57f26928d6914cda4602e6",
+      "leakbench/xlsxpkg.py": "c89422c5227a7392d3b3dab1250f4a2388a5483c3e6e6fefa9e8a99c663a69d6",
+      "leakbench/zipguard.py": "0d50578dfa0228bee5b2aa74445add89c2491f5a9c51052b83df8d466b08fdae",
+      "tests/spec_check.py": "ed4e86923583860ba461e7e19f9c0be0b7e4ee21d241379ddd2e96cb9c1060fa",
+      "tests/test_data_only.py": "d53765f588d087a3eb5594ba2ba6d37324e652b8a1eea2dc7efcef127a5d6705",
+      "tests/test_guard.py": "b144cb85e3864be083fe66712b6314c24d9d0ac305f904292f38dbc67936231f",
+      "tests/test_gui.py": "e70fe7c2cd2e2b58b76b8c85fcb25045c19497b252a7c3029858149988ac957f",
+      "tests/test_leakbench.py": "58adfccb4bd4d0159cd656333a645ceb071bc0c1591e33ea165ae5df391cde00",
+      "tests/test_opaque.py": "8deed8d551be30ea636e8e7d5438071d855b0ac85fe726a45d644f3998560d9a",
+      "tests/test_phase2.py": "47c1949b0a3e312f5fd1b6187c65bc84fdfb6bfd58fbfde1ffbf701c6ce14ad2",
+      "tests/test_v03.py": "7a84692d00086bc8998e01d981100174c28941594349aa4c9fb9b6c9a86b0e2b",
+      "tests/test_v04.py": "3313772c3523ae9693b08f9e71c9fc9c1177108f826aa05c15d7cb3ca21f6601",
+      "tests/test_v04_optimization.py": "1394e0dc7c33e5ef34f7dc2f042e560df13425999d952f4fb35547362b7f3420",
+      "tools/_repack.py": "4ad425b72edb0ca1cfc7c4d5fdfa85d6580f479c0657a517f3684dd24a7716da",
+      "tools/baselines.py": "621a70b015fc22478b0a03b18bc078c86237ab132b9109218fdcc1352d86d902",
+      "tools/check.py": "db8476aba56ce665b7c7e4e0334bed178e4ce2b34043d16b408107bcb448e452",
+      "tools/ci-build-requirements.txt": "492b49b2b77d41004e9f081c9ae84d9fcb0c097e6968dd1ff13dd714b9211a66",
+      "tools/ci-constraints.txt": "8f456e103b907c4d9af6d31bd2977659faeee65ba87d8002ca7f96b3b77adf5b",
+      "tools/ci-dev-requirements.txt": "986f13260dc05d8e491f2d66a746613d4369c799d4540f13cfaef639dc10b524",
+      "tools/compare_v04.py": "9815c7af30bd1da13d2cc7ce6241265d9bdc74e01fd7795c406d3064017b2351",
+      "tools/excel_probe.ps1": "64c25ea56547802ab73d0b30042f8b9d55f0b631489b1b14987ffd4d348ef13f",
+      "tools/make_excel_set.py": "b2f0a524fb0b4f2f5f79121d861004d52c0a563464b2789789094eb7e5ad322c",
+      "tools/make_heldout.py": "b3abc116d6af15e1267b94a20a403ad49ef4c7aea6d71388796b8b8fb4816213",
+      "tools/prepare_comparator_from_public.py": "1ec07e2339212ef4339ab55676b2f7650eb874e170fcf0c567498fb3cbd432b2",
+      "tools/privacy_bench.py": "d237357a13793d773380ea2d175a779a007d794f8b1a6af75b4d1557a54f3496",
+      "tools/recognition_equivalence.py": "a18f170456544c916359828313f0ffdc77538b1436cdd9ac7904a90dababca8d",
+      "tools/run_data_only_bench.py": "d186da61cce05574a867b05a59bf013be7842d77b38b3073f8c00fedcf33df06"
+    }
   }
 }

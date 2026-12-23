@@ -85,3 +85,7 @@ All tests use invented markers, publicly documented checksum illustrations and r
 Run `python -m leakbench.guard workbook.xlsx --values private-values.json` for a count-only combined local preflight. `--ocr` attempts supported isolated Linux OCR; an OCR success is not proof that all pixels or metadata were inspected. Structural findings (including legitimate chart/pivot/embedded data) remain independent review flags.
 
 Run `python -m leakbench.gui` in a graphical environment with Python Tk support. The UI uses the same local API and strict known-value verification, with source and destination pickers and an optional private values file. Its screen shows safe counts/status rather than source values, paths in the report, or exception text.
+
+### Explicitly lossy data-only sharing view
+
+When the full-fidelity `sanitize` gate refuses an unsupported surface, users may explicitly choose [data-only export](../DATA_ONLY.md). It reconstructs a fresh minimal workbook without copying source parts; ordinary structurally visible values alone are retained after local matching/omission and independent output checks. It does not preserve formulas, styling, caches, comments, links, embedded objects or original metadata and must never be silently substituted for full-fidelity sanitization. Complex or visually ambiguous source data is omitted or refused.

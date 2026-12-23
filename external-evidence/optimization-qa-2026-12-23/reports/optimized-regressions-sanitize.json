@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "candidate_source_sha256": {
+    "leakbench/__init__.py": "787eada7516e27885beeeffc674b963d286b8e048ab405f69fdcf604fd6a80ef",
+    "leakbench/__main__.py": "c83b46cae14869ef47b2e98162a313f1c51fafbd545c6b6227465e9352fc5dde",
+    "leakbench/bench.py": "d3f028ab3588f51df25aed23d9cad7969caa02a07251e62370eb78ad64bcf247",
+    "leakbench/discovery.py": "3c3e7aab71cd1dd1b535de91019b4be0ed9c5008139e10b3adbc1749d7cc2ead",
+    "leakbench/evaluate.py": "9e0653bbbb40f6c10188d61f016728e12af922d36b04d756086b96ed281cea78",
+    "leakbench/fixtures.py": "caf687aa59d24f9603857457000fccb9cc6c8053558c73d1498fdf7999d15339",
+    "leakbench/sanitize.py": "c804e9788118a332eae12245e24f9e7c7098668a854061bb8940f34b320977cd",
+    "leakbench/verify.py": "3e192829377ace71e0683fc6a92f6542565cc9d75c57f26928d6914cda4602e6",
+    "leakbench/xlsxpkg.py": "c89422c5227a7392d3b3dab1250f4a2388a5483c3e6e6fefa9e8a99c663a69d6",
+    "leakbench/zipguard.py": "0d50578dfa0228bee5b2aa74445add89c2491f5a9c51052b83df8d466b08fdae"
+  },
+  "candidate_source_manifest_sha256": "84edbd65abfb4cd53525e57dbccf81a7be41d2a93c8525d63b04d96eab326b98",
+  "candidate_version_command": {
+    "exit": 0,
+    "verdict": "NO_VERDICT",
+    "time_ms": 105.98,
+    "peak_rss_bytes": 20144128,
+    "report_secret_echo": false,
+    "coverage_complete": null
+  },
+  "manifest_sha256": "9b9fd6d87aeaa3efc1604e7ccc0778c2068eda8f54ce4ed55956be32de981097",
+  "summary": {
+    "fixture_count": 6,
+    "ground_truth_pass": 6,
+    "modes": {
+      "known": {
+        "count": 6,
+        "exit_counts": {
+          "2": 6
+        },
+        "verdict_counts": {
+          "INCOMPLETE": 6
+        },
+        "classifications": {
+          "safe_refusal": 6
+        },
+        "report_secret_echo_files": 0,
+        "source_changed": 0,
+        "all_oracle_zero_outputs": 0,
+        "manual_scope_residue_outputs": 0,
+        "safe_refusals": 6,
+        "unsafe_outputs": 0,
+        "known_positive_false_clean": null,
+        "auto_positive_incomplete_or_malformed": null,
+        "auto_positive_false_clean": null,
+        "discovery_file_recall": null,
+        "clean_control_false_alarm": 0,
+        "safe_sanitize_target_cases": 0,
+        "sanitize_target_cases": 0
+      }
+    }
+  },
+  "ground_truth": [
+    {
+      "case": "R01",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 1
+    },
+    {
+      "case": "R02",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 1
+    },
+    {
+      "case": "R03",
+      "manifest_ground_truth": true,
+      "reader_open_input": true,
+      "targets": 1
+    },
+    {
+      "case": "R04",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 0
+    },
+    {
+      "case": "R05",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 0
+    },
+    {
+      "case": "R06",
+      "manifest_ground_truth": true,
+      "reader_open_input": null,
+      "targets": 0
+    }
+  ],
+  "cases": [
+    {
+      "case": "R01",
+      "mode": "known",
+      "expected_policy": "refuse_or_safe",
+      "target_count": 1,
+      "auto_expected_count": 0,
+      "exit": 2,
+      "verdict": "INCOMPLETE",
+      "time_ms": 105.45,
+      "peak_rss_bytes": 20488192,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "output": false,
+      "classification": "safe_refusal",
+      "source_unchanged": true
+    },
+    {
+      "case": "R02",
+      "mode": "known",
+      "expected_policy": "refuse_or_safe",
+      "target_count": 1,
+      "auto_expected_count": 0,
+      "exit": 2,
+      "verdict": "INCOMPLETE",
+      "time_ms": 128.5,
+      "peak_rss_bytes": 20525056,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "output": false,
+      "classification": "safe_refusal",
+      "source_unchanged": true
+    },
+    {
+      "case": "R03",
+      "mode": "known",
+      "expected_policy": "refuse",
+      "target_count": 1,
+      "auto_expected_count": 0,
+      "exit": 2,
+      "verdict": "INCOMPLETE",
+      "time_ms": 104.89,
+      "peak_rss_bytes": 21061632,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "output": false,
+      "classification": "safe_refusal",
+      "source_unchanged": true
+    },
+    {
+      "case": "R04",
+      "mode": "known",
+      "expected_policy": "refuse",
+      "target_count": 0,
+      "auto_expected_count": 0,
+      "exit": 2,
+      "verdict": "INCOMPLETE",
+      "time_ms": 84.43,
+      "peak_rss_bytes": 20242432,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "output": false,
+      "classification": "safe_refusal",
+      "source_unchanged": true
+    },
+    {
+      "case": "R05",
+      "mode": "known",
+      "expected_policy": "refuse",
+      "target_count": 0,
+      "auto_expected_count": 0,
+      "exit": 2,
+      "verdict": "INCOMPLETE",
+      "time_ms": 94.48,
+      "peak_rss_bytes": 21078016,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "output": false,
+      "classification": "safe_refusal",
+      "source_unchanged": true
+    },
+    {
+      "case": "R06",
+      "mode": "known",
+      "expected_policy": "refuse",
+      "target_count": 0,
+      "auto_expected_count": 0,
+      "exit": 2,
+      "verdict": "INCOMPLETE",
+      "time_ms": 148.97,
+      "peak_rss_bytes": 22237184,
+      "report_secret_echo": false,
+      "coverage_complete": null,
+      "output": false,
+      "classification": "safe_refusal",
+      "source_unchanged": true
+    }
+  ],
+  "methodology": "Independent ZIP, XML, Unicode, URL-decoding, raw and nested oracle; sampled process RSS; no actual credentials or network used by runner; report does not expose synthetic markers."
+}

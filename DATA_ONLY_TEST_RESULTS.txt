@@ -1,0 +1,25 @@
+test_active_filter_and_conditional_formatting (test_data_only.TestDataOnly.test_active_filter_and_conditional_formatting) ... ok
+test_adjacent_split_known_and_auto_candidates (test_data_only.TestDataOnly.test_adjacent_split_known_and_auto_candidates) ... ok
+test_auto_only_and_empty_scope (test_data_only.TestDataOnly.test_auto_only_and_empty_scope) ... ok
+test_cli_and_badarg_privacy (test_data_only.TestDataOnly.test_cli_and_badarg_privacy) ... ok
+test_dense_column_windows_3000_and_15000 (test_data_only.TestDataOnly.test_dense_column_windows_3000_and_15000) ... ok
+test_dtd_and_resource_limits (test_data_only.TestDataOnly.test_dtd_and_resource_limits) ... ok
+test_duplicate_and_ambiguous_rows (test_data_only.TestDataOnly.test_duplicate_and_ambiguous_rows) ... ok
+test_duplicate_or_invalid_sheet_state (test_data_only.TestDataOnly.test_duplicate_or_invalid_sheet_state) ... ok
+test_duplicate_or_invalid_zip_envelope (test_data_only.TestDataOnly.test_duplicate_or_invalid_zip_envelope) ... ok
+test_formula_range_and_typed_cache_omission (test_data_only.TestDataOnly.test_formula_range_and_typed_cache_omission) ... ok
+test_join_before_individual_redaction_qa_d05 (test_data_only.TestDataOnly.test_join_before_individual_redaction_qa_d05) ... ok
+test_joined_known_match_across_window_boundary (test_data_only.TestDataOnly.test_joined_known_match_across_window_boundary) ... ok
+test_merged_interior_and_style (test_data_only.TestDataOnly.test_merged_interior_and_style) ... ok
+test_no_overwrite_and_sensitive_output_filename (test_data_only.TestDataOnly.test_no_overwrite_and_sensitive_output_filename) ... ok
+test_openpyxl_production_style_fixture (test_data_only.TestDataOnly.test_openpyxl_production_style_fixture) ... ok
+test_ordinary_values_and_hidden (test_data_only.TestDataOnly.test_ordinary_values_and_hidden) ... ok
+test_selected_column_does_not_erase_unrelated_neighbors_qa_d04 (test_data_only.TestDataOnly.test_selected_column_does_not_erase_unrelated_neighbors_qa_d04) ... ok
+test_shared_index_failure (test_data_only.TestDataOnly.test_shared_index_failure) ... ok
+test_unparsed_archive_bomb_blocked (test_data_only.TestDataOnly.test_unparsed_archive_bomb_blocked) ... ok
+test_user_selected_column_and_short_duplicate (test_data_only.TestDataOnly.test_user_selected_column_and_short_duplicate) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 6.638s
+
+OK

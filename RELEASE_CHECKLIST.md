@@ -61,3 +61,12 @@ These steps are for the owner to run by hand:
 - [ ] Independent external user review and authenticated release attestations.
 
 Remember: refusal counts are not successful sanitization, and scoped no-match is not universal safety.
+
+## Optimized alpha acceptance update
+
+- [x] Final integrated 198-test local run, optional sandboxed OCR observed.
+- [x] Independent 162/162 optimized outcomes equivalent and paired memory/time improvements recorded.
+- [x] Actual desktop Excel reopen on three full-format synthetic sanitized outputs, pivot total 107 retained.
+- [x] Corrected lossy data-only mode, explicit 112-invocation independent evidence with unknown/refusal outcomes separated.
+- [ ] Native Excel reopen on the newly added minimal data-only output (the independent openpyxl reader checks already passed).
+- [ ] GitHub hosted CI and build attestation remain pending workflow-file authorization.

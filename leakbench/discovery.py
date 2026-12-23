@@ -123,6 +123,9 @@ def excel_unescape(text):
 
 
 def text_variants(text):
+    # ASCII without either supported escape marker is exactly its own variant.
+    if text.isascii() and "%" not in text and "_x" not in text:
+        return (text,)
     n = normalized(text)
     uri = unquote(n) if "%" in n else n
     dec = excel_unescape(n) if "_x" in n else n
@@ -130,42 +133,68 @@ def text_variants(text):
     return tuple(dict.fromkeys((text, n, uri, dec, uri_dec)))
 
 
+# Each gate is a necessary lexical condition for the unchanged associated
+# regular expression, not a heuristic exclusion. No candidate surface is sampled.
+_ASCII_DIGIT = re.compile("[0-9]")
+_SECRET_PREFIXES = {
+    "aws_access_key": ("AKIA","ASIA"),
+    "github_token": ("ghp_","gho_","ghu_","ghs_","ghr_","github_pat_"),
+    "openai_anthropic_key": ("sk-",),
+    "google_api_key": ("AIza",),
+    "slack_token": ("xox",),
+    "stripe_key": ("sk_","rk_"),
+    "jwt": ("eyJ",),
+}
 def recognize(text):
     """Return internal (kind, matched value) pairs. Do not log or serialize the returned values."""
     # URL and SpreadsheetML escapes can obscure text inside otherwise ordinary fields.
     for t in text_variants(text):
-        for match in _EMAIL.finditer(t):
-            yield "email", match.group()
-        for rx in (_TW_ID, _TW_OLD_ARC):
-            for match in rx.finditer(t):
-                if tw_id_valid(match.group()):
-                    yield "tw_personal_id", match.group()
-        for m in _UBN.finditer(t):
-            if tw_ubn_valid(m.group()):
-                yield "tw_business_id_candidate", m.group()
-        for m in _MOBILE.finditer(t):
-            yield "tw_mobile", m.group()
-        for m in _PHONE_LABEL.finditer(t):
-            yield "tw_landline", m.group(1)
-        for m in _TW_FORMATTED_LANDLINE.finditer(t):
-            yield "tw_landline", m.group()
-        for m in _NANP.finditer(t):
-            yield "nanp_phone_candidate", m.group()
-        for m in _CARD.finditer(t):
-            if luhn_valid(m.group()):
-                yield "payment_card_candidate", m.group()
+        if "@" in t:
+            for match in _EMAIL.finditer(t):
+                yield "email", match.group()
+        digits = len(_ASCII_DIGIT.findall(t))
+        if digits >= 8:
+            for rx in (_TW_ID, _TW_OLD_ARC):
+                for match in rx.finditer(t):
+                    if tw_id_valid(match.group()):
+                        yield "tw_personal_id", match.group()
+            for m in _UBN.finditer(t):
+                if tw_ubn_valid(m.group()):
+                    yield "tw_business_id_candidate", m.group()
+        if digits >= 10:
+            for m in _MOBILE.finditer(t):
+                yield "tw_mobile", m.group()
+        labeled = ":" in t or "=" in t or "：" in t
+        if digits >= 9 and labeled:
+            for m in _PHONE_LABEL.finditer(t):
+                yield "tw_landline", m.group(1)
+        if digits >= 9:
+            for m in _TW_FORMATTED_LANDLINE.finditer(t):
+                yield "tw_landline", m.group()
+        if digits >= 10:
+            for m in _NANP.finditer(t):
+                yield "nanp_phone_candidate", m.group()
+        if digits >= 13:
+            for m in _CARD.finditer(t):
+                if luhn_valid(m.group()):
+                    yield "payment_card_candidate", m.group()
         for kind, rx in _SECRET_PATTERNS:
-            for m in rx.finditer(t):
-                yield kind, m.group()
-        for rx in (_ASSIGNMENT, _BEARER, _URL_AUTH):
-            for m in rx.finditer(t):
-                v = m.group(1)
-                if not v.upper().startswith(("REDACTED", "MASKED")):
-                    yield "credential", v
-        for kind, rx in (("person_name_context", _NAME), ("address_context", _ADDRESS)):
-            for m in rx.finditer(t):
-                yield kind, m.group(1).strip()
-        if _PRIVATE_KEY.search(t):
+            if any(prefix in t for prefix in _SECRET_PREFIXES[kind]):
+                for m in rx.finditer(t):
+                    yield kind, m.group()
+        for active, rx in ((labeled, _ASSIGNMENT),
+                           ("bearer" in t.casefold(), _BEARER),
+                           ("://" in t and "@" in t, _URL_AUTH)):
+            if active:
+                for m in rx.finditer(t):
+                    v = m.group(1)
+                    if not v.upper().startswith(("REDACTED", "MASKED")):
+                        yield "credential", v
+        if labeled:
+            for kind, rx in (("person_name_context", _NAME), ("address_context", _ADDRESS)):
+                for m in rx.finditer(t):
+                    yield kind, m.group(1).strip()
+        if "-----BEGIN " in t and _PRIVATE_KEY.search(t):
             # The marker itself is a candidate; multiline opaque key bodies are not reconstructed.
             for m in _PRIVATE_KEY.finditer(t):
                 yield "private_key_marker", m.group()
@@ -256,7 +285,11 @@ class Discovery(Scan):
                 continue
             header = None
             selected = self.columns.get(idx, set())
+            if not selected and not self.inferred_columns:
+                continue
             for sd in _kids(roots[part], "sheetData"):
+                if header is not None and not header and not selected:
+                    break
                 for row in _kids(sd, "row"):
                     cells = {}
                     for c in _kids(row, "c"):
@@ -266,6 +299,10 @@ class Discovery(Scan):
                             continue
                         if pos[0] in selected:
                             selected_seen.add((idx,pos[0]))
+                        elif header is not None and pos[0] not in header:
+                            # Pattern discovery already scanned every cell. This
+                            # separate pass only needs the selected/header columns.
+                            continue
                         t = c.get("t", "n")
                         v = next(iter(_kids(c, "v")), None)
                         inl = next(iter(_kids(c, "is")), None)
@@ -284,6 +321,8 @@ class Discovery(Scan):
                                       for col, (value, _) in cells.items()
                                       for label, names in _HEADERS.items()
                                       if normalized(value).strip().casefold() in names}
+                        if not header and not selected:
+                            break
                     for col, (value, ref) in cells.items():
                         if col in selected:
                             category, ambiguous = "selected_column_candidate", False

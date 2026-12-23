@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 (unreleased)
+## 0.4.0 (2026-12-23; alpha)
 
 - Add local deterministic and contextual PII/credential discovery, explicit sensitive-column selection, opt-in ambiguous header handling, and conservative safe-copy redaction with independent verification. See [privacy coverage](docs/PRIVACY_V04.md).
 - Preserve original OOXML markup/non-target bytes and UTF-16 encoding; redact supported text, numeric cells, comments/person metadata, chart string caches, hyperlinks, document properties and pivot string data. Refuse unsafe references and opaque content. Optional constant-only stale-cache removal does not change formulas.
@@ -8,6 +8,8 @@
 - Improve memory use by releasing decompressed package members before reading the next and avoiding per-cell claim maps.
 - Add 38 v0.4 regression tests and a repeatable local synthetic timing benchmark. No cloud token or runtime dependency added.
 
+- Add an explicit lossy data-only fallback, reconstructing a fresh minimal workbook from structurally visible ordinary cells while omitting original formulas, hidden/ambiguous cells, caches, embedded objects and metadata. Verified outputs use the independent output gate.
+- Optimize discovery and lexical sanitation without weakening checks. Independent P04 comparison demonstrates 36% lower auto-sanitation wall time and 63.8% lower sampled peak RSS; 162/162 compared outcome records are unchanged.
 - Add separate bounded nested/opaque inspection, optional Linux OCR, combined guard, offline Tk GUI and independent public comparator evidence. Integrate MIT metadata and public provenance.
 
 ## 0.3.0 (unreleased)

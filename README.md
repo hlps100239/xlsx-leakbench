@@ -23,6 +23,14 @@ This repository publishes shared, reproducible test sets to make coverage and li
 
 The package is Python 3.11+ standard library only. It has no runtime dependencies, makes no network access and uses no real data. openpyxl is used only by two optional developer tools in `tools/`.
 
+## What makes this project useful
+
+- **Inspect first:** the local `guard` command combines schema-aware discovery, optional strict known-value verification and opaque/embedded risk inspection.
+- **Choose how to share:** create a conservatively sanitized copy with independent post-checks, or explicitly choose a lossy data-only reconstruction when preserving the original workbook is unsafe.
+- **Make coverage visible:** unsupported formats, ambiguous formulas and inaccessible content are reported or refused, never silently treated as safely redacted.
+- **Use it locally:** Python standard-library core, no API key, no telemetry and zero LLM tokens; optional isolated Linux OCR and optional desktop Tk interface.
+- **Check the evidence:** 60/60 known-value fixture verdicts in the pinned competitor corpus; 38/52 positive cases produced a verified clean full-format copy, and the remaining 14 were explicitly refused. On the paired 102,000-cell workload, the final optimized automatic sanitizer reduced time by 36.0% and sampled peak RSS by 63.8% versus its previous implementation. These are reproducible, scoped measurements, not a claim of universal superiority or exhaustive recognition.
+
 ## Quick start
 
 New local privacy commands (v0.4):
@@ -32,9 +40,10 @@ New local privacy commands (v0.4):
     python -m leakbench sanitize workbook.xlsx --out reviewed.xlsx
     python -m leakbench verify reviewed.xlsx --values private-values.json --strict
     python -m leakbench.opaque workbook.xlsx --auto --ocr
+    python -m leakbench.data_only workbook.xlsx data-view.xlsx --values private-values.json
     python -m leakbench.gui
 
-No output is created on a blocked or incomplete sanitization. Review [privacy coverage](docs/PRIVACY_V04.md) and [opaque inspection limits](OPAQUE_INSPECTION.md) before distributing a workbook. `guard` combines candidate discovery, optional strict known-value verification, and structural/opaque preflight (risk flags are not confirmed leaks). `gui` is an optional desktop front-end for Python with Tk support. OCR is optional, local and requires an isolated Linux sandbox; it does not erase images. The core still has zero runtime dependencies and zero LLM calls.
+No output is created on a blocked or incomplete full-fidelity sanitization. For a deliberately **lossy** alternative when original structures cannot be rewritten safely, `data_only` rebuilds a fresh workbook from structurally visible ordinary cells; it never copies original OOXML parts, formulas/caches, hidden data, objects or metadata. Read [data-only limits](DATA_ONLY.md). Review [privacy coverage](docs/PRIVACY_V04.md) and [opaque inspection limits](OPAQUE_INSPECTION.md) before distributing a workbook. `guard` combines candidate discovery, optional strict known-value verification, and structural/opaque preflight (risk flags are not confirmed leaks). `gui` is an optional desktop front-end for Python with Tk support. OCR is optional, local and requires an isolated Linux sandbox; it does not erase images. The core still has zero runtime dependencies and zero LLM calls.
 
 ```sh
 python -m leakbench --version
@@ -237,4 +246,6 @@ Independent release preflight: [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md). Contr
 - [Competing tools: pinned source and reproducible independent known-value benchmarks](external-evidence/competitor-audit-2026-12-23/README.md)
 - [Independent automatic-detector comparisons](external-evidence/automatic-detector-audit-2026-12-23/README.md)
 - [v0.4 integrated validation](docs/V04_VALIDATION.md) and [independent QA evidence](external-evidence/independent-qa-2026-12-23/README.md)
+- [Paired performance optimization](docs/OPTIMIZATION_V04.md) and [independent regression equivalence](external-evidence/optimization-qa-2026-12-23/README.md)
+- [Data-only fallback](DATA_ONLY.md), [initial independent findings](external-evidence/data-only-qa-initial-2026-12-23/README.md) and [corrected rerun](external-evidence/data-only-qa-final-2026-12-23/README.md)
 - [Roadmap](docs/ROADMAP.md), [earlier local validation](LOCAL_VALIDATION.md) and [citation](CITATION.cff)

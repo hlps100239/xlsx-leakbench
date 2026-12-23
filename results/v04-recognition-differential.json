@@ -1,0 +1,6 @@
+{
+  "synthetic_cases": 10192,
+  "exact_matches": 10192,
+  "disagreements": 0,
+  "method": "hash comparison of all ordered candidate/variant outputs across deterministic synthetic values and decoys; no raw values included"
+}

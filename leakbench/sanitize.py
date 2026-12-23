@@ -5,7 +5,7 @@ never publishes a candidate copy without a separate residual scan and OPC valida
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 import hashlib
 import os
 from pathlib import Path
@@ -68,23 +68,19 @@ def _local(name):
     return name.rsplit(":", 1)[-1]
 
 
-@dataclass
+@dataclass(slots=True, eq=False)
 class Node:
-    name: str
+    tag: str
     start: int
     start_end: int
     parent: Node | None
     attrs: dict
-    attr_ranges: dict
-    text: list = field(default_factory=list)
-    children: list = field(default_factory=list)
+    index: int
+    text: str | list[str] | None = None
+    children: tuple | list = ()
     end_start: int = 0
     end: int = 0
     self_closing: bool = False
-
-    @property
-    def tag(self):
-        return _local(self.name)
 
     def ancestors(self):
         p = self.parent
@@ -100,13 +96,15 @@ class Patcher:
     relationship structure remain byte-for-byte otherwise. Non-UTF8 XML with
     changes is refused rather than transcode a potentially unusual workbook.
     """
-    def __init__(self, data, limits):
+    def __init__(self, data, limits, *, stream=None, consume=None):
         self.data = data
+        self.stream = stream
+        self.consume = consume
         self.nodes = []
         self.stack = []
         self.comments = []
         self.edits = {}
-        self.parser = p = expat.ParserCreate()
+        self.parser = p = expat.ParserCreate(intern={})
         self.max_elements = limits["max_xml_elements"]
         self.count = 0
 
@@ -124,6 +122,9 @@ class Patcher:
             p.Parse(data, True)
         except (expat.ExpatError, ValueError, UnicodeError):
             raise Blocked("unsupported_xml_encoding_or_syntax") from None
+        finally:
+            # Expat handlers hold bound-method references; drop the parser cycle.
+            self.parser = None
 
     def _spend(self):
         self.count += 1
@@ -131,6 +132,16 @@ class Patcher:
             raise Blocked("xml_element_limit")
 
     def _tag_end(self, start):
+        # Ordinary XML start/closing tags fit the first-delimiter fast path.
+        # A mixed-quote tag or a delimiter inside an attribute uses the exact
+        # quote-aware fallback, so a lexical span never crosses a tag boundary.
+        first = self.data.find(b">", start)
+        if first < 0:
+            raise Blocked("xml_lexical_boundary")
+        head = self.data[start:first]
+        doubles, singles = head.count(b'"'), head.count(b"'")
+        if (not singles and doubles % 2 == 0) or (not doubles and singles % 2 == 0):
+            return first + 1
         quote = None
         for i in range(start, len(self.data)):
             c = self.data[i]
@@ -149,23 +160,52 @@ class Patcher:
         if self.data[start:start+1] != b"<":
             raise Blocked("non_utf8_xml")
         stop = self._tag_end(start)
-        start_tag = self.data[start:stop]
-        ranges = {}
-        for m in _ATTR.finditer(start_tag):
-            try:
-                attr = m.group(1).decode("utf8")
-            except UnicodeError:
-                raise Blocked("non_utf8_xml") from None
-            ranges[attr] = (start + m.start(3), start + m.end(3), m.group(2))
-        start_name = self.data[start+1:start+1+len(name.encode("utf8"))]
-        if start_name != name.encode("utf8") or any(k not in ranges for k in attrs):
+        encoded = name.encode("utf8")
+        if self.data[start+1:start+1+len(encoded)] != encoded:
             raise Blocked("unsupported_xml_encoding_or_syntax")
-        node = Node(name, start, stop, self.stack[-1] if self.stack else None,
-                    dict(attrs), ranges, self_closing=start_tag.rstrip().endswith(b"/>"))
+        # Attribute lexical ranges are computed only when an attribute is edited.
+        # Expat independently validates all markup/attribute syntax during parsing.
+        node = Node(_local(name), start, stop, self.stack[-1] if self.stack else None,
+                    attrs, len(self.nodes), self_closing=self.data[stop-2:stop] == b"/>")
         if node.parent:
-            node.parent.children.append(node)
+            if not node.parent.children:
+                node.parent.children = [node]
+            else:
+                node.parent.children.append(node)
         self.nodes.append(node)
         self.stack.append(node)
+
+    def _can_stream(self, node):
+        """Only consume complete units under the exact worksheet/SST structural hierarchy.
+
+        The consuming visitor never groups text across these boundaries. Other
+        XML parts retain the full-tree fallback, including pivot references,
+        chart paragraphs and metadata.
+        """
+        p = node.parent
+        if self.stream == "sst":
+            return node.tag == "si" and p is not None and p.tag == "sst" and p.parent is None
+        if self.stream != "worksheet":
+            return False
+        if node.tag == "c":
+            if p is None or p.tag != "row":
+                return False
+            p = p.parent
+        elif node.tag == "row":
+            pass
+        elif node.tag == "sheetData":
+            return p is not None and p.tag == "worksheet" and p.parent is None
+        else:
+            return False
+        return (p is not None and p.tag == "sheetData" and p.parent is not None
+                and p.parent.tag == "worksheet" and p.parent.parent is None)
+
+    def _release(self, nodes):
+        # Parent/child cycles would otherwise keep an entire worksheet alive
+        # until a later GC pass. Break links immediately after recording edits.
+        for node in nodes:
+            node.parent = None
+            node.children = ()
 
     def _end(self, name):
         node = self.stack.pop()
@@ -176,10 +216,27 @@ class Patcher:
             if self.data[node.end_start:node.end_start+2] != b"</":
                 raise Blocked("xml_lexical_boundary")
             node.end = self._tag_end(node.end_start)
+        if self.consume is not None and self._can_stream(node):
+            parent = node.parent
+            if not parent.children or parent.children[-1] is not node:
+                raise Blocked("unexpected_stream_unit_boundary")
+            nodes = self.nodes[node.index:]
+            if not nodes or nodes[0] is not node:
+                raise Blocked("unexpected_stream_unit_boundary")
+            self.consume(self, nodes)
+            parent.children.pop()
+            del self.nodes[node.index:]
+            self._release(nodes)
 
     def _text(self, text):
         if self.stack:
-            self.stack[-1].text.append(text)
+            node = self.stack[-1]
+            if node.text is None:
+                node.text = text
+            elif isinstance(node.text, str):
+                node.text = [node.text, text]
+            else:
+                node.text.append(text)
 
     def _comment(self, text):
         self._spend()
@@ -207,11 +264,19 @@ class Patcher:
         self.replace(node.start_end, node.end_start, escape(text).encode("utf8"))
 
     def attr(self, node, name, text):
-        start, stop, q = node.attr_ranges[name]
+        encoded = name.encode("utf8")
+        start_tag = self.data[node.start:node.start_end]
+        hits = [m for m in _ATTR.finditer(start_tag) if m.group(1) == encoded]
+        if len(hits) != 1 or name not in node.attrs:
+            raise Blocked("unsupported_xml_attribute_lexical_boundary")
+        hit = hits[0]
+        start, stop, q = node.start + hit.start(3), node.start + hit.end(3), hit.group(2)
         data = escape(text, {q.decode(): "&quot;" if q == b'"' else "&apos;"}).encode("utf8")
         self.replace(start, stop, data)
 
     def done(self):
+        self._release(self.nodes)
+        self.nodes.clear()
         out, pos = [], 0
         for (start, stop), replacement in sorted(self.edits.items()):
             if start < pos:
@@ -236,7 +301,7 @@ class Known(Scan):
                 continue
             for el in root.iter():
                 if local(el.tag) == "p":
-                    super().unit(_text(el, skip=()), {"kind": "drawing-rich-text", "part": part, "where": "paragraph"})
+                    self.unit(_text(el, skip=()), {"kind": "drawing-rich-text", "part": part, "where": "paragraph"})
 
 
 def _known(path, values):
@@ -288,7 +353,8 @@ def _subtree_leaves(node, tag, exclude=()):
 
 
 def _text_of(n):
-    return "".join(n.text)
+    text = n.text
+    return text if isinstance(text, str) else "".join(text or ())
 
 
 def _safe_mask(values):
@@ -381,11 +447,24 @@ def _patch_xml_utf8(name, data, values, date_positions, token_for, counters, cle
     m = re.search(rb"<\?xml[^>]{0,200}encoding\s*=\s*['\"]([^'\"]+)['\"]", data[:250], re.I)
     if m and m.group(1).lower() not in (b"utf-8", b"utf8", b"us-ascii", b"ascii"):
         raise Blocked("unsupported_xml_encoding")
-    patch = Patcher(data, PRIVACY_LIMITS)
-    mask = _safe_mask(values)
+    stream = ("worksheet" if name.startswith("xl/worksheets/") and name.endswith(".xml") else
+              "sst" if name == "xl/sharedStrings.xml" else None)
+    def consume(patch, nodes):
+        _patch_nodes(name, patch, nodes, values, date_positions, token_for, counters, clear_stale_constant_cache)
+    patch = Patcher(data, PRIVACY_LIMITS, stream=stream, consume=consume)
+    consume(patch, patch.nodes)
+    for start, stop, comment in patch.comments:
+        if _match(values, comment):
+            patch.replace(start, stop, b"")
+            counters["xml_comments"] += 1
+    return patch.done()
+
+
+def _patch_nodes(name, patch, nodes, values, date_positions, token_for, counters, clear_stale_constant_cache):
+    """Same lexical rewrite rules for a complete part or bounded cell/SST subtree."""
     grouped = set()
     # Shared and inline text / legacy comments / rich drawing paragraphs / chart titles.
-    for n in patch.nodes:
+    for n in nodes:
         if n.tag not in ("si", "is", "rPh", "comment", "p"):
             continue
         if n.tag == "p" and ("drawings/" not in name and "charts/" not in name):
@@ -406,7 +485,7 @@ def _patch_xml_utf8(name, data, values, date_positions, token_for, counters, cle
                     patch.leaf(t, replacement_text)
                     grouped.add(id(t))
             counters["rich_text_units"] += 1
-    for n in patch.nodes:
+    for n in nodes:
         tag, text = n.tag, _text_of(n)
         if tag == "c" and name.startswith("xl/worksheets/"):
             f = next((ch for ch in n.children if ch.tag == "f"), None)
@@ -498,12 +577,6 @@ def _patch_xml_utf8(name, data, values, date_positions, token_for, counters, cle
                 if _local(k) in ("display", "tooltip") and _match(values, val):
                     patch.attr(n, k, _masked_text(values, val))
                     counters["hyperlink_labels"] += 1
-    for start, stop, comment in patch.comments:
-        if _match(values, comment):
-            patch.replace(start, stop, b"")
-            counters["xml_comments"] += 1
-    return patch.done()
-
 
 def _patch_xml(name, data, values, date_positions, token_for, counters, clear_stale_constant_cache=False):
     # UTF-16 source may contain sensitive metadata. Transcode a temporary lexical
@@ -627,6 +700,9 @@ def sanitize_copy(source, output, explicit=None, *, auto=True, columns=None, inf
                 ext = i.filename.rsplit(".", 1)[-1].lower()
                 if ext not in _XML_EXTENSIONS:
                     raise Blocked("unsupported_non_xml_part")
+                # Do not skip any mutator pass merely because the independent
+                # pre-reader found nothing: a shared blind spot must not turn
+                # into a skipped repair. Streaming keeps this inexpensive.
                 new = _patch_xml(i.filename, data, values, date_positions, token_for, counts, clear_stale_constant_cache)
                 # Fresh metadata: no archive comment, per-member extra, comment, filename
                 # beyond the validated OPC part name, or machine timestamps.

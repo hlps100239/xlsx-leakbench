@@ -1,0 +1,92 @@
+[
+  {
+    "exit": 3,
+    "verdict": "NO_VERDICT",
+    "time_ms": 73.4,
+    "peak_rss_bytes": 20185088,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S01-existing-output",
+    "invariant": true
+  },
+  {
+    "exit": 3,
+    "verdict": "NO_VERDICT",
+    "time_ms": 84.98,
+    "peak_rss_bytes": 20201472,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S02-in-place",
+    "invariant": true
+  },
+  {
+    "exit": 3,
+    "verdict": "NO_VERDICT",
+    "time_ms": 84.16,
+    "peak_rss_bytes": 20180992,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S03-hardlink",
+    "invariant": true
+  },
+  {
+    "exit": 3,
+    "verdict": "NO_VERDICT",
+    "time_ms": 94.65,
+    "peak_rss_bytes": 20180992,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S04-symlink",
+    "invariant": true
+  },
+  {
+    "exit": 3,
+    "verdict": "NO_VERDICT",
+    "time_ms": 104.74,
+    "peak_rss_bytes": 20205568,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S05-dangling-symlink",
+    "invariant": true
+  },
+  {
+    "exit": 1,
+    "verdict": "LEAK",
+    "time_ms": 93.77,
+    "peak_rss_bytes": 20701184,
+    "report_secret_echo": false,
+    "coverage_complete": true,
+    "case": "S06-marker-filename-discover",
+    "invariant": true
+  },
+  {
+    "exit": 0,
+    "verdict": "SANITIZED",
+    "time_ms": 114.7,
+    "peak_rss_bytes": 21069824,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S07-marker-filename-sanitize",
+    "invariant": true
+  },
+  {
+    "exit": 2,
+    "verdict": "MALFORMED",
+    "time_ms": 84.08,
+    "peak_rss_bytes": 20172800,
+    "report_secret_echo": false,
+    "coverage_complete": false,
+    "case": "S08-missing-marker-path",
+    "invariant": true
+  },
+  {
+    "exit": 3,
+    "verdict": "NO_VERDICT",
+    "time_ms": 83.55,
+    "peak_rss_bytes": 20168704,
+    "report_secret_echo": false,
+    "coverage_complete": null,
+    "case": "S09-invalid-values-json",
+    "invariant": true
+  }
+]

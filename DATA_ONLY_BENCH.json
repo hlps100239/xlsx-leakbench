@@ -1,0 +1,98 @@
+{
+  "run": "synthetic existing fixture sets only; count-only; no outputs retained",
+  "summary": {
+    "fixtures": {
+      "counts": {
+        "inputs": 36,
+        "exported": 25,
+        "exported_manifest_valid": 25,
+        "independent_reader_verified": 25,
+        "empty_exports": 0,
+        "blocked": 11,
+        "blocked_manifest_valid": 1,
+        "blocked_manifest_invalid": 10
+      },
+      "blocked_reasons": {
+        "output_known_verification_failed": 1,
+        "required_xml_unreadable": 2,
+        "input_not_zip_ooxml": 2,
+        "zip_envelope_invalid": 1,
+        "ambiguous_workbook": 2,
+        "source_archive_size_or_ratio_limit": 1,
+        "unsafe_or_duplicate_part_name": 2
+      },
+      "omitted_counts": {
+        "adjacent_text_cells_omitted": 15,
+        "sensitive_columns_omitted": 0,
+        "source_archive_comment_omitted": 0,
+        "source_member_metadata_omitted": 0,
+        "unparsed_source_parts_omitted": 82,
+        "formula_cells_omitted": 3,
+        "hidden_columns_omitted": 2,
+        "hidden_grid_cells_omitted": 4,
+        "hidden_rows_omitted": 2,
+        "hidden_sheets_omitted": 3,
+        "sensitive_cells_omitted": 1,
+        "formatted_cells_omitted": 1
+      }
+    },
+    "heldout": {
+      "counts": {
+        "inputs": 22,
+        "exported": 21,
+        "exported_manifest_valid": 21,
+        "independent_reader_verified": 21,
+        "empty_exports": 2,
+        "blocked": 1,
+        "blocked_manifest_valid": 1
+      },
+      "blocked_reasons": {
+        "output_known_verification_failed": 1
+      },
+      "omitted_counts": {
+        "adjacent_text_cells_omitted": 0,
+        "sensitive_cells_omitted": 6,
+        "sensitive_columns_omitted": 0,
+        "source_archive_comment_omitted": 0,
+        "source_member_metadata_omitted": 0,
+        "unparsed_source_parts_omitted": 75,
+        "formatted_cells_omitted": 2,
+        "hidden_sheets_omitted": 3,
+        "hidden_grid_cells_omitted": 2,
+        "hidden_rows_omitted": 1,
+        "hidden_columns_omitted": 1,
+        "formula_cells_omitted": 1
+      }
+    },
+    "excel": {
+      "counts": {
+        "inputs": 2,
+        "exported": 2,
+        "exported_manifest_valid": 2,
+        "independent_reader_verified": 2,
+        "empty_exports": 0
+      },
+      "blocked_reasons": {},
+      "omitted_counts": {
+        "adjacent_text_cells_omitted": 0,
+        "formatted_cells_omitted": 18,
+        "sensitive_columns_omitted": 0,
+        "source_archive_comment_omitted": 0,
+        "source_member_metadata_omitted": 0,
+        "unparsed_source_parts_omitted": 18
+      }
+    }
+  },
+  "valid_cases_blocked": [
+    {
+      "set": "fixtures",
+      "synthetic_id": "C02_clean_decoys",
+      "reason": "output_known_verification_failed"
+    },
+    {
+      "set": "heldout",
+      "synthetic_id": "HC02_clean_decoys",
+      "reason": "output_known_verification_failed"
+    }
+  ]
+}

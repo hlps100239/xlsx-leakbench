@@ -1,0 +1,162 @@
+{
+  "fixture": {
+    "sha256": "fde6bc84e5fe9dc7f7c2d73560d2808c1abf95735d2294f4fc3ecaefd468c2a3",
+    "rows": 34000,
+    "populated_cells": 102000,
+    "worksheet_xml_bytes": 6582936,
+    "synthetic_target_count": 1
+  },
+  "repeats_per_mode": 3,
+  "methodology": "Same local Linux machine and sealed synthetic input; median wall time including CLI startup, max sampled process-tree RSS over three repeats (10 ms sampling); baseline then optimized, not randomized; independent ZIP/XML/normalized residual oracle and reader checks. No universal performance claim.",
+  "baseline_profile_instrumented_seconds": {
+    "whole_run": 42.302,
+    "five_scan_zip_calls_cumulative": 29.709,
+    "patch_xml_cumulative": 9.841,
+    "patcher_start_cumulative": 5.253
+  },
+  "core_tests_passed": 147,
+  "baseline": {
+    "source_manifest_sha256": "8ffb7a533d931c58b61a147fa21d68b5cb23f3689231260ccdd7273e0e2683d0",
+    "source_files_sha256": {
+      "leakbench/__init__.py": "787eada7516e27885beeeffc674b963d286b8e048ab405f69fdcf604fd6a80ef",
+      "leakbench/__main__.py": "c83b46cae14869ef47b2e98162a313f1c51fafbd545c6b6227465e9352fc5dde",
+      "leakbench/bench.py": "d3f028ab3588f51df25aed23d9cad7969caa02a07251e62370eb78ad64bcf247",
+      "leakbench/discovery.py": "a94607df48fb7262d9b1188a48d7d810ba636a099d04d61afe747f749b66c465",
+      "leakbench/evaluate.py": "9e0653bbbb40f6c10188d61f016728e12af922d36b04d756086b96ed281cea78",
+      "leakbench/fixtures.py": "caf687aa59d24f9603857457000fccb9cc6c8053558c73d1498fdf7999d15339",
+      "leakbench/sanitize.py": "b35242d46f13e646074dbb275436dba26752737918054cb7c7e5d57a4c80797e",
+      "leakbench/verify.py": "3e192829377ace71e0683fc6a92f6542565cc9d75c57f26928d6914cda4602e6",
+      "leakbench/xlsxpkg.py": "c89422c5227a7392d3b3dab1250f4a2388a5483c3e6e6fefa9e8a99c663a69d6",
+      "leakbench/zipguard.py": "0d50578dfa0228bee5b2aa74445add89c2491f5a9c51052b83df8d466b08fdae"
+    },
+    "fixture_manifest_sha256": "ad1feddd7bcef4f8755576af83543c7577e62a351e6dfefc8f93c2b0c439e3b3",
+    "modes": [
+      {
+        "mode": "discover",
+        "exit": 1,
+        "verdict": "LEAK",
+        "report_secret_echo": false,
+        "coverage_complete": true,
+        "median_time_ms": 3561.78,
+        "peak_rss_bytes_max": 123273216,
+        "consistent_repeat_exits": true,
+        "source_unchanged": true
+      },
+      {
+        "mode": "known",
+        "exit": 0,
+        "verdict": "SANITIZED",
+        "report_secret_echo": false,
+        "coverage_complete": null,
+        "residual_count": 0,
+        "residual_auto_expected": 0,
+        "zip_valid": true,
+        "formula_unchanged": true,
+        "controls": true,
+        "reader_open": true,
+        "unrelated_changed": 0,
+        "changed_parts": 1,
+        "classification": "safe_output",
+        "median_time_ms": 19237.02,
+        "peak_rss_bytes_max": 404406272,
+        "consistent_repeat_exits": true,
+        "source_unchanged": true
+      },
+      {
+        "mode": "auto",
+        "exit": 0,
+        "verdict": "SANITIZED",
+        "report_secret_echo": false,
+        "coverage_complete": null,
+        "residual_count": 0,
+        "residual_auto_expected": 0,
+        "zip_valid": true,
+        "formula_unchanged": true,
+        "controls": true,
+        "reader_open": true,
+        "unrelated_changed": 0,
+        "changed_parts": 1,
+        "classification": "safe_output",
+        "median_time_ms": 17425.24,
+        "peak_rss_bytes_max": 404627456,
+        "consistent_repeat_exits": true,
+        "source_unchanged": true
+      }
+    ]
+  },
+  "optimized": {
+    "source_manifest_sha256": "84edbd65abfb4cd53525e57dbccf81a7be41d2a93c8525d63b04d96eab326b98",
+    "source_files_sha256": {
+      "leakbench/__init__.py": "787eada7516e27885beeeffc674b963d286b8e048ab405f69fdcf604fd6a80ef",
+      "leakbench/__main__.py": "c83b46cae14869ef47b2e98162a313f1c51fafbd545c6b6227465e9352fc5dde",
+      "leakbench/bench.py": "d3f028ab3588f51df25aed23d9cad7969caa02a07251e62370eb78ad64bcf247",
+      "leakbench/discovery.py": "3c3e7aab71cd1dd1b535de91019b4be0ed9c5008139e10b3adbc1749d7cc2ead",
+      "leakbench/evaluate.py": "9e0653bbbb40f6c10188d61f016728e12af922d36b04d756086b96ed281cea78",
+      "leakbench/fixtures.py": "caf687aa59d24f9603857457000fccb9cc6c8053558c73d1498fdf7999d15339",
+      "leakbench/sanitize.py": "c804e9788118a332eae12245e24f9e7c7098668a854061bb8940f34b320977cd",
+      "leakbench/verify.py": "3e192829377ace71e0683fc6a92f6542565cc9d75c57f26928d6914cda4602e6",
+      "leakbench/xlsxpkg.py": "c89422c5227a7392d3b3dab1250f4a2388a5483c3e6e6fefa9e8a99c663a69d6",
+      "leakbench/zipguard.py": "0d50578dfa0228bee5b2aa74445add89c2491f5a9c51052b83df8d466b08fdae"
+    },
+    "fixture_manifest_sha256": "ad1feddd7bcef4f8755576af83543c7577e62a351e6dfefc8f93c2b0c439e3b3",
+    "modes": [
+      {
+        "mode": "discover",
+        "exit": 1,
+        "verdict": "LEAK",
+        "report_secret_echo": false,
+        "coverage_complete": true,
+        "median_time_ms": 2031.15,
+        "peak_rss_bytes_max": 121200640,
+        "consistent_repeat_exits": true,
+        "source_unchanged": true,
+        "wall_time_reduction_pct": 42.97,
+        "rss_reduction_pct": 1.68
+      },
+      {
+        "mode": "known",
+        "exit": 0,
+        "verdict": "SANITIZED",
+        "report_secret_echo": false,
+        "coverage_complete": null,
+        "residual_count": 0,
+        "residual_auto_expected": 0,
+        "zip_valid": true,
+        "formula_unchanged": true,
+        "controls": true,
+        "reader_open": true,
+        "unrelated_changed": 0,
+        "changed_parts": 1,
+        "classification": "safe_output",
+        "median_time_ms": 10848.64,
+        "peak_rss_bytes_max": 148512768,
+        "consistent_repeat_exits": true,
+        "source_unchanged": true,
+        "wall_time_reduction_pct": 43.61,
+        "rss_reduction_pct": 63.28
+      },
+      {
+        "mode": "auto",
+        "exit": 0,
+        "verdict": "SANITIZED",
+        "report_secret_echo": false,
+        "coverage_complete": null,
+        "residual_count": 0,
+        "residual_auto_expected": 0,
+        "zip_valid": true,
+        "formula_unchanged": true,
+        "controls": true,
+        "reader_open": true,
+        "unrelated_changed": 0,
+        "changed_parts": 1,
+        "classification": "safe_output",
+        "median_time_ms": 11150.24,
+        "peak_rss_bytes_max": 146567168,
+        "consistent_repeat_exits": true,
+        "source_unchanged": true,
+        "wall_time_reduction_pct": 36.01,
+        "rss_reduction_pct": 63.78
+      }
+    ]
+  }
+}

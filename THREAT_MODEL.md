@@ -59,3 +59,7 @@ See [SECURITY.md](SECURITY.md) for responsible private reporting. Never include 
 ## Combined preflight and opaque inspection
 
 The optional [guard and opaque inspector](OPAQUE_INSPECTION.md) expose structural risks and incomplete coverage separately from matches. External content is never fetched. Embedded archive traversal is bounded; an unknown structure is a review/block condition, not evidence that it is clean. Optional OCR uses a supported local Linux sandbox with a restricted process and no network sockets; unsupported platforms or sandbox failures stay incomplete. A text/OCR match is only a candidate. Desktop UI summaries are count/status-only, with no source values or exception text.
+
+### Data-only reconstruction
+
+The explicitly lossy [data-only mode](DATA_ONLY.md) does not carry source parts into the output. It omits hidden or structurally ambiguous source cells, formulas/derived caches, embedded/active data, original sheet names and metadata, then independently verifies a fresh minimal package. It cannot render Excel's complex visual semantics, discover arbitrary unknown PII or preserve source functionality. Refusals and empty outputs remain possible. This mode is intentionally separate from conservative original-format sanitization.
