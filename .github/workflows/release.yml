@@ -1,0 +1,84 @@
+# Create an alpha release only for a tag pushed by the repository maintainer.
+# No personal access token or third-party secret. Build job is read-only.
+name: release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'hlps100239/xlsx-leakbench'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install pinned build and test dependencies
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r tools/ci-build-requirements.txt -r tools/ci-dev-requirements.txt
+      - name: Verify synthetic tests and release version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          python tools/check.py --require-openpyxl
+          python tools/demo.py
+          test "$TAG" = "v$(python -c 'from leakbench import __version__; print(__version__)')"
+      - name: Build distribution
+        run: |
+          python -m build --no-isolation
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --no-index --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          venv/bin/xlsx-leakbench --version
+          venv/bin/xlsx-leakbench generate --out gen
+          venv/bin/xlsx-leakbench verify gen/C01_clean_basic.xlsx --values gen/values.json --strict
+      - name: Hash release assets
+        run: |
+          cd dist
+          sha256sum *.whl *.tar.gz > SHA256SUMS.txt
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f  # v6.0.0
+        with:
+          name: release-packages
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    if: github.repository == 'hlps100239/xlsx-leakbench'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          name: release-packages
+          path: release
+      - name: Verify hashes and create prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          cd release
+          sha256sum --check SHA256SUMS.txt
+          if gh release view "$TAG" --repo "$GH_REPO" > /dev/null 2>&1; then
+            echo "Refusing to overwrite an existing release."
+            exit 1
+          fi
+          gh release create "$TAG" ./*.whl ./*.tar.gz SHA256SUMS.txt \
+            --repo "$GH_REPO" --verify-tag --prerelease --title "$TAG (alpha)" \
+            --notes "Local-first XLSX privacy toolkit and reproducible synthetic benchmarks. See CHANGELOG.md, README.md, and SECURITY.md for coverage, limitations, and attribution. This is an alpha release, not a guarantee that all PII has been removed. Core uses no runtime dependencies, network APIs or LLM tokens. Verify attached package checksums before installation."
