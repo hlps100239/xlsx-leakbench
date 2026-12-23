@@ -1,6 +1,6 @@
 # XLSX-LeakBench
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [繁體中文](README.zh-TW.md)
+[![CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml/badge.svg)](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) | [v0.4.1 alpha download](https://github.com/hlps100239/xlsx-leakbench/releases/tag/v0.4.1) | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [繁體中文](README.zh-TW.md)
 
 **Status:** v0.4.1 alpha. [Hosted CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) runs the reproducible synthetic test suite; the [release workflow](.github/workflows/release.yml) builds and publishes tagged prereleases with checksums. See [Releases](https://github.com/hlps100239/xlsx-leakbench/releases) for installation packages.
 
@@ -22,6 +22,8 @@ This repository publishes shared, reproducible test sets to make coverage and li
 - **Bench** (`python -m leakbench bench`): scores the verifier and a naive "unzip and grep" baseline against a set's ground truth.
 
 The package is Python 3.11+ standard library only. It has no runtime dependencies, makes no network access and uses no real data. openpyxl is used only by two optional developer tools in `tools/`.
+
+![XLSX-LeakBench: visible Excel cells may hide residual comments, sheets and caches](docs/assets/social-preview.png)
 
 ## Try it in 30 seconds
 
