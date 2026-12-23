@@ -1,0 +1,71 @@
+# Runs the same checks as `python tools/check.py` locally.
+# Version-controlled template for the read-only hosted CI workflow.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  stdlib-only:
+    # The package has no dependencies; this job proves it (openpyxl-based tests skip and say so).
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python tools/check.py
+      - run: python tools/demo.py
+
+  package:
+    # Builds the sdist, then the wheel from that sdist, installs the wheel offline into a fresh venv
+    # and runs the console script from outside the source tree.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --only-binary=:all: --require-hashes -r tools/ci-build-requirements.txt
+      - run: python -m build --no-isolation
+      - name: wheel holds only the package
+        run: python -c "import glob,zipfile,sys; n=zipfile.ZipFile(glob.glob('dist/*.whl')[0]).namelist(); bad=[x for x in n if not x.startswith(('leakbench/','xlsx_leakbench-'))]; print(len(n),'members'); sys.exit(bool(bad))"
+      - name: install offline and smoke-test
+        run: |
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --no-index --no-deps dist/*.whl
+          cd "$RUNNER_TEMP"
+          venv/bin/xlsx-leakbench --version
+          venv/bin/xlsx-leakbench generate --out gen
+          venv/bin/xlsx-leakbench bench --fixtures gen --out res
+          venv/bin/xlsx-leakbench verify gen/C01_clean_basic.xlsx --values gen/values.json
+          set +e
+          venv/bin/xlsx-leakbench verify gen/L01_shared_string.xlsx --values gen/values.json; test $? -eq 1 || exit 1
+          venv/bin/xlsx-leakbench verify gen/C04_clean_image_gap.xlsx --values gen/values.json --strict; test $? -eq 2 || exit 1
+          venv/bin/xlsx-leakbench verify gen/C01_clean_basic.xlsx --values missing.json; test $? -eq 3 || exit 1
+
+  with-openpyxl:
+    # Optional dev tooling: rebuilds the held-out set and reruns the reference baselines.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --only-binary=:all: --require-hashes -r tools/ci-dev-requirements.txt
+      - run: python tools/check.py --require-openpyxl
