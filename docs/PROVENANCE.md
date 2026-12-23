@@ -1,0 +1,35 @@
+# Development provenance
+
+This document was prepared on 2026-12-23 from preserved project artifacts and development records. It is a retrospective, not a claim that Git history already existed on those dates. The GitHub repository was created before the first source import; subsequent commit timestamps should reflect the actual commit date.
+
+## Authorship and attribution
+
+XLSX-LeakBench is an independently developed personal side project directed by the repository owner. The owner commissioned the work, selected the problem and quality criteria, and directed the iterative development. Implementation and testing were AI-assisted using Claude Code and ChatGPT; do not represent every line as manually written by the owner. The source tree contains the verifier, synthetic fixtures, test harnesses and benchmark documentation developed for this project. The comparison harnesses query or run pinned upstream implementations for evaluation; those projects are not claimed as original work and their implementations are not vendored into the source tree. See [COMPETITORS.md](../COMPETITORS.md) and [external-evidence](../external-evidence/).
+
+## Evidence of iteration
+
+The original archived bytes are preserved locally. Their SHA-256 fingerprints were measured on 2026-12-23:
+
+| Preserved artifact | Bytes | SHA-256 |
+| --- | ---: | --- |
+| v1-2026-12-22.zip | 120759 | 3a7dca9b1491888a38d08d1d34c4b7c99838e7e86bbc753576d6ef8887828011 |
+| v0.2.0-before-v0.3.zip | 1249061 | fa8a9ffbeedb1489910a027075a786e81020742062adac74f943010a3447d283 |
+| XLSX-LeakBench-0.2.0-release-candidate.zip | 316207 | 2787642bf8529789c131f0b0c7895fd1bd16cc922f2e13457c2ed208c3a1dfbd |
+| XLSX-LeakBench-0.3.0-preflight.zip | 386846 | 2a6795e2f46bea593b2cce53e024011146ef73a5885533bafd17356ef8b29fc7 |
+| XLSX-LeakBench-0.3.0-release-candidate.zip | 393561 | 1b755e9fed232ea9086a6845390e8be55c6733fe44d60ad3081e9854f0bf5fcc |
+
+The last archive has 136 source/evidence members. All 136 matched the local files byte-for-byte before this documentation pass. These fingerprints support integrity and historical review; without an independently timestamped publication or signature they cannot independently prove a creation date, legal ownership, or the absence of all copied code.
+
+### Timeline
+
+- **2026-12-22:** Define a narrow known-value residual verifier rather than another generic anonymizer. Initial synthetic corpus and parser baseline; v0.2 adds independent openpyxl fixtures, evaluator and reproducible results. See the original first-run evidence retained in `results/heldout-first-run/`.
+- **2026-12-23:** Extend the independent corpus with desktop Excel-authored PivotTables; diagnose and fix blind spots, report safety, matching semantics and scan limits. Preserve the initial Excel oracle correction, independent comparisons, and verification results. The final v0.3 candidate includes 100 tests, 60 fixture verdicts and 45 expected locations.
+- **2026-12-23:** Prepare public repository materials and verify the prior candidate archive against the checkout; the owner subsequently authorized MIT licensing and public source import on 2026-12-23. The first commit is an honest import of existing work, not a retroactively manufactured history.
+
+See [development log](log/), [CHANGELOG](../CHANGELOG.md), [LOCAL_VALIDATION](../LOCAL_VALIDATION.md), [COMPARISON](../COMPARISON.md) and [SPEC](../SPEC.md).
+
+## Reproducibility and privacy
+
+Run `python tools/check.py` from a clean checkout; use pinned optional dependencies to regenerate the held-out corpus and run all tests. The public repository is to contain synthetic workbooks and sanitized reports only. Private raw development conversations, local settings, API keys, account identifiers and backup bundles must stay private. Historical commit imports, if made, must be labeled honestly with their actual import dates. Signed commits can later authenticate their signer, and GitHub build attestations can bind a build to a commit; neither proves who manually wrote the source.
+
+The [source evolution manifest](provenance-manifest.json) records per-file source SHA-256 digests for each archived milestone and the added, modified and removed code files. It permits an independent reviewer with the original archives to verify the exact revisions.

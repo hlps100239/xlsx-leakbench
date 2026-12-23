@@ -1,0 +1,9 @@
+* text=auto
+*.xlsx binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.whl binary
+
+# Preserve independently archived evidence verbatim.
+external-evidence/** -text

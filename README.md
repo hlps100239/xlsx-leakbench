@@ -1,0 +1,227 @@
+# XLSX-LeakBench
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+**Status:** alpha baseline, known-value verifier and benchmark. Automatic discovery and safe cleaning are active future-development goals, not v0.3 features. Local checks pass. The [CI workflow template](docs/ci/ci.yml) is ready; hosted workflow activation awaits GitHub workflow-file permission.
+
+A synthetic benchmark for **residual data in `.xlsx` files**, a known-value verifier that scores it, and a workflow for evaluating sanitizers against it.
+
+Spreadsheets keep copies of data in places a sanitizer can miss:
+- the shared string table, and hidden sheets, rows and columns;
+- comments, stale formula caches and pivot caches;
+- defined names and document properties;
+- validation prompts, page headers, number formats and table headers.
+
+Sanitizer projects tend to find these places one at a time and keep their test files to themselves. This repository publishes them as a shared, reproducible test set:
+
+- **Main set** (`fixtures/`, 36 files): deterministic fixtures built by this project. Each plants invented markers in one place, or is a clean control or a malformed or unsupported file.
+- **Held-out set** (`heldout/`, 22 files): workbooks written by an independent library (openpyxl 3.1.5). Every placement was confirmed by reading the file back with openpyxl.
+- **Excel set** (`excel/`, 2 files): working PivotTable workbooks written by desktop Microsoft Excel. One keeps an invented marker only in its saved pivot cache; the other is the same workbook without it.
+- **Verifier** (`python -m leakbench verify`): reads a workbook without executing or resolving anything and reports which known value survives where. It never prints the values.
+- **Evaluator** (`python -m leakbench evaluate`): scores a sanitizer's output folder on residual leakage, missing outputs, clean controls, structural integrity and preservation, each reported separately.
+- **Bench** (`python -m leakbench bench`): scores the verifier and a naive "unzip and grep" baseline against a set's ground truth.
+
+The package is Python 3.11+ standard library only. It has no runtime dependencies, makes no network access and uses no real data. openpyxl is used only by two optional developer tools in `tools/`.
+
+## Quick start
+
+```sh
+python -m leakbench --version
+python -m leakbench verify fixtures/L08_hidden_sheet.xlsx --values fixtures/values.json
+python -m leakbench bench --fixtures fixtures --out results            # main set
+python -m leakbench bench --fixtures heldout --out results/heldout     # held-out set
+python -m leakbench bench --fixtures excel --out results/excel         # Excel-written set
+python -m leakbench validate fixtures/C01_clean_basic.xlsx             # structural check, not an Excel-open test
+python tools/check.py                                                  # everything CI runs (tests + reproducibility)
+```
+
+Verifier output from an actual run:
+
+```
+XLSX-LeakBench verify 0.3.0
+file: L08_hidden_sheet.xlsx  sha256: bf51a26a3269bcfc
+verdict: LEAK (exit 1)
+findings: 1
+  [V-TXT] shared-string in xl/sharedStrings.xml at sheet2!A1  match=text  visibility=hidden-sheet
+coverage: 10 XML parts parsed, 0 gap(s), 0 not fully inspected, OCR: no
+```
+
+A clean workbook that contains an image says so explicitly (add `--strict` to count that gap as `INCOMPLETE` instead):
+
+```
+verdict: CLEAN (exit 0)
+note: 1 image part(s) not OCR'd: text drawn inside images was not checked
+note: CLEAN means no listed value in the inspected content listed under coverage
+```
+
+## Evaluating a sanitizer
+
+1. **Run your sanitizer.** Process every file in a fixture set (`fixtures/` or `heldout/`) and write the outputs to a **separate** folder, each with the same file name as its input. Refusing an input marked `valid_xlsx: false` in the manifest (L22, M01–M09) is fine.
+2. **Score the outputs:**
+
+   ```sh
+   python -m leakbench evaluate --fixtures heldout --outputs out/mytool --report results/eval/mytool \
+       --sanitizer-name mytool --sanitizer-version 1.2.3 --sanitizer-command "mytool clean IN -o OUT"
+   ```
+
+   Real output (the reference `known-values` baseline on the held-out set):
+
+   ```
+   residual:     4/20 outputs still leak (4 findings), 16 clean within coverage
+   delivery:     0 missing for 22 valid inputs, 0 invalid inputs refused
+   controls:     2/2 clean, valid and fully preserved
+   structure:    22/22 outputs pass the structural check (not Excel-open)
+   preservation: 49/49 listed non-sensitive cell texts still present (value presence only)
+   unverified:   0 outputs could not be fully inspected
+   inputs:       0 missing or not matching the manifest sha256
+   failed requirements: no_residual_values
+   exit: 1
+   ```
+3. **Read the report.** It is written as `evaluation.json` (machine-readable) and `EVALUATION.md` (readable), with provenance: versions, manifest and values hashes, an integrity check of every input against the manifest, output hashes, and the sanitizer details exactly as you gave them. LeakBench never runs the sanitizer.
+
+**Exit codes for `evaluate`:**
+
+| Exit | Meaning |
+|---|---|
+| 1 | Some output still contains a planted value. This takes priority over everything else. |
+| 2 | No residual, but another requirement failed: an input is missing or does not match the manifest sha256, a valid input has no output, an output is unreadable or fails the structural check, an output has parts the verifier cannot inspect, a clean control did not come back clean with all its content, or a listed non-sensitive text is gone. |
+| 0 | Every requirement holds. |
+| 3 | Usage error, such as overlapping directories or an invalid manifest or values file. |
+
+**Preservation is value presence only.** It checks that listed non-sensitive cell texts are still present in a cell. It does not compare types, number formats, formulas, layout or charts. It also does not open the file in Excel.
+
+**Reference baselines.** `tools/baselines.py` holds three simple sanitizers written to exercise this workflow: an identity copy, a visible-cells-only scrub and a broader known-value scrub. They are **not third-party tools** and not recommended sanitizers. Their scored results are in `results/eval/` and summarised in [COMPARISON.md](COMPARISON.md).
+
+## Checking a real workbook for your own values
+
+```json
+{"values": [{"id": "CUST-17", "value": "the exact string to look for"}]}
+```
+
+```sh
+python -m leakbench verify report.xlsx --values my-values.json
+```
+
+**Keep the values file private.** Reports name only `CUST-17`.
+
+The values file has these limits:
+- **Size and count:** at most 1 MiB and 1000 entries, with each value at most 256 characters and at least 3.
+- **IDs:** at most 64 characters, drawn from `A-Z a-z 0-9 . _ -`.
+- **IDs must not reveal values:** an ID that contains, or is part of, any listed value is rejected, because IDs are printed.
+- **Errors:** they name the entry number only, never the value or the ID.
+
+## Verifier exit codes and verdicts
+
+| Exit | Verdict | Meaning |
+|---|---|---|
+| 0 | `CLEAN` | No listed value was found **in the inspected content**. Images are the only gap that does not downgrade the verdict, and it is always reported: a `note:` line, a `coverage_gaps` entry, and `ocr_performed: false`. |
+| 1 | `LEAK` | At least one listed value was found, with its location. |
+| 2 | `INCOMPLETE` | Nothing found, but some part could not be fully inspected (size or ratio limit, DTD, unknown binary, Power Query), or the scan-work budget stopped the scan. With `--strict`, images also count. |
+| 2 | `UNSUPPORTED` | XLSB, or an OLE container (legacy XLS or encrypted XLSX). |
+| 2 | `MALFORMED` | Not a readable ZIP/OPC package, or an ambiguous one (duplicate member names, or names that differ only in ASCII case). |
+| 2 | n/a | Internal error. No verdict is produced, no traceback is printed, and the result is never reported as clean. |
+| 3 | n/a | Usage error: bad arguments, unreadable input, or an invalid values file. |
+
+`LEAK` always wins. After `max_findings` findings (default 1000, `--max-findings`) the scan stops: the verdict is still `LEAK`, `findings_truncated` is `true`, and `coverage.limits_hit` names the limit. `coverage.complete` is `true` only when nothing was left uninspected.
+
+## Fixture sets
+
+**Main set** (`fixtures/manifest.json`):
+
+| Group | Count | What it contains |
+|---|---|---|
+| Clean controls | C01–C04 | A plain workbook, near-miss decoys, every structure without markers, and an image gap |
+| Single-place leaks | L01–L21 | Shared and inline strings; numbers with a dropped leading zero; date serials; split rich text; XML-escaped text; full-width digits; hidden and veryHidden sheets; hidden rows and columns; comments; formula text and stale caches; pivot shared items, records and `maxValue`; orphan shared strings; defined names; document properties; sheet names; UTF-16 inside an embedded binary |
+| Adversarial and malformed | L22, M01–M10 | DTD entity tricks, not a ZIP, a truncated ZIP, a missing workbook, a ZIP bomb, OLE, XLSB, duplicate member names, a traversal name, an unknown binary |
+
+**Held-out set** (`heldout/manifest.json`, written by openpyxl):
+- **H01–H20:** visible, hidden and veryHidden placements, a number, a date, a comment, formula text, a defined name, keywords, a sheet title, split rich text, decomposed Unicode, a data-validation prompt, a page header, a number-format literal, a table header, spaced digits and lower case.
+- **HC01–HC02:** clean controls.
+- **Differences from the main set:** it uses different invented markers. Expected findings were recorded before the verifier first ran. That first run is kept in `results/heldout-first-run/`, and [COMPARISON.md](COMPARISON.md) explains what it found.
+
+Every planted value is an invented marker. None follows a real identifier format, and the dates are in the 2080s and 2090s.
+
+## Results from this machine
+
+Windows 11, Python 3.11.9:
+
+| Run | Result |
+|---|---|
+| Main set, verifier | 36/36 verdicts, 23/23 locations, 0 unexpected |
+| Main set, naive grep | 21/36 safe outcomes; 14 false CLEAN; 1 false LEAK on a decoy |
+| Held-out set, verifier | 22/22 verdicts, 21/21 locations, 0 unexpected (first run before correcting expectations: 11/21 locations) |
+| Excel set, verifier | 2/2 verdicts, 1/1 locations, 0 unexpected (first run, with one wrong expectation: 0/1; kept in `results/excel-first-run/`) |
+| Structural checks | All 50 valid files (26 main + 22 held-out + 2 Excel) pass both structural checkers |
+| Desktop Excel open | Excel 16.0 build 20625, read-only, macros disabled: 48/48 files offered opened, 0 repaired, 0 errors (24 main, 22 held-out, 2 Excel set). L21 and M10 were not offered. A deliberately broken calibration file failed to open, as it should. See [results/excel/EXCEL-RUN.md](results/excel/EXCEL-RUN.md). |
+| Excel pivot refresh | E01: the marker left the pivot items after refresh, and copies saved after refresh no longer contain it; the total stayed 107 |
+| Independent reader | openpyxl 3.1.5 opened all 26 valid main fixtures (earlier session) and wrote and re-read all 22 held-out files |
+
+See [COMPARISON.md](COMPARISON.md) for:
+- the reference baselines;
+- two third-party sanitizer trials the owner ran in isolation;
+- an independent crosscheck of the verifier;
+- PySanitize's manual verifier run by the owner on the main and held-out bytes. It agreed on 34 of 47 file decisions; every difference comes from different matching rules, not a defect.
+
+It keeps measured runs and documented claims strictly apart.
+
+## Reproducibility
+
+- **Main set:** written with `ZIP_STORED`, fixed timestamps and a fixed member order. `generate` is byte-for-byte deterministic. The one exception is M05, which is deflated, so its bytes depend on the zlib build.
+- **Held-out set:** openpyxl stamps save times, so `tools/_repack.py` rewrites exactly those two fields. A rebuild matches every member's content digest (`python tools/make_heldout.py --check heldout`). File bytes also match on the same zlib build.
+- **Bench and evaluation reports:** they contain no timestamps, so a rerun on the same platform reproduces them exactly.
+- **What `python tools/check.py` runs:** the test suite, a regeneration comparison, both benches, the held-out rebuild (if openpyxl is installed) and a scan proving no committed document contains a planted value.
+
+## Limitations
+
+- **Known values only.** The verifier answers "does *this* value survive?". It does not discover unknown personal data.
+- **No general accuracy claim.** Both fixture sets are small and synthetic, and were written by people who knew what they were testing.
+- **Excel-open evidence is narrow.** One Excel build on one Windows machine opened 48 files read-only, with macros disabled and without saving. That shows Excel opened them without a repaired-caption indicator (alerts were disabled), not that every Excel version would, or that Excel keeps every part on save. A separate narrow four-file headless LibreOfficeDev import/export trial is documented in [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md); it is not a stable-release or broad compatibility test.
+- **Document Inspector was not a test of values.** Through COM, this Excel build exposed 5 inspector modules and no PivotTable/cache module, and all 5 found nothing in both pivot workbooks. The PivotTable check that Microsoft documents was not reachable that way and was not automated through the UI.
+- **Not supported:** XLSB, legacy XLS, encrypted workbooks and ODS. In `.xlsm` files the VBA project is binary.
+- **Not fully inspected** (the verdict becomes `INCOMPLETE` unless a value is found):
+  - embedded binaries, VBA, the data model, printer settings and nested packages, which are byte-scanned for UTF-8 and UTF-16 only;
+  - image extensions with the wrong signature;
+  - Power Query mashups;
+  - XML refused for containing a DTD.
+- **Images are byte-scanned, not OCR'd.** They are reported as an explicit gap and do not downgrade `CLEAN` by default; use `--strict` to fail closed on gaps.
+- **Not detected:**
+  - values split across cells or rebuilt by formulas;
+  - hashed, truncated or reformatted values beyond the forms in SPEC.md;
+  - dates in field orders other than ISO.
+- **Generic locations:** chart caches, slicer caches, threaded comments, run font names and pivot group items are caught by the generic XML scan (kind `xml`). It checks every text, tail, comment, processing instruction and attribute, except attributes that only hold indexes, counts or ids (SPEC §5).
+- **Scan limits:** a scan stops at `max_findings` (verdict still `LEAK`) or at the `max_scan_work` budget (`INCOMPLETE` unless something was already found). Both are reported under `coverage.limits_hit`.
+- **Evaluator limits:** preservation checks presence only. The evaluator does not run sanitizers, and does not check that outputs open in Excel.
+
+See [THREAT_MODEL.md](THREAT_MODEL.md) for what the tool defends against and what it does not.
+
+## Privacy
+
+Values stay in memory and are never written anywhere. Before output, every untrusted string in a report goes through a final guard: if it contains any form of a listed value that the verifier would match, the XML-escaped form or the integer inside longer text, the **whole field** becomes `[REDACTED:<id>]`. That covers, for example, a file name in full-width letters or decomposed Unicode. Fixed schema tokens (`verdict`, `kind`, `match`, `notes` and similar) are never rewritten. So a value that happens to equal a token such as `CLEAN` stays visible there, which reveals nothing the schema does not already contain. The tests assert that no report, bench result, evaluation or committed document contains a planted value.
+
+## Layout
+
+```
+leakbench/verify.py     verifier, values validation, redaction guard
+leakbench/evaluate.py   sanitizer evaluation (manifest validation, scoring, reports)
+leakbench/bench.py      verifier/baseline scoring against a manifest, MATRIX.md
+leakbench/xlsxpkg.py    OPC/SpreadsheetML writer for fixtures + bounded structural validator
+leakbench/fixtures.py   main fixture catalog with ground truth
+leakbench/__main__.py   CLI
+fixtures/  heldout/     the main and held-out fixture sets (manifest.json, values.json)
+excel/                  two workbooks written by desktop Excel, with manifest and values
+results/                bench and evaluation output from actual runs
+tools/                  check.py (local CI), make_heldout.py, baselines.py (optional, openpyxl),
+                        excel_probe.ps1 + make_excel_set.py (Windows + desktop Excel only)
+tests/                  unittest suite; spec_check.py = independent structural checker
+external-evidence/      owner-provided reports from isolated third-party trials (kept as received)
+```
+
+Independent release preflight: [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Changes: [CHANGELOG.md](CHANGELOG.md). Release steps: [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). Specification: [SPEC.md](SPEC.md).
+
+## Project and contribution records
+
+- [Contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md)
+- [Security policy](SECURITY.md) and [threat model](THREAT_MODEL.md)
+- [Development provenance](docs/PROVENANCE.md) and [development logs](docs/log/)
+- [Roadmap](docs/ROADMAP.md) and [local validation](LOCAL_VALIDATION.md)
+- [Citation](CITATION.cff)

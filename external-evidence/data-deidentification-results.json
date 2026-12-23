@@ -1,0 +1,100 @@
+{
+  "tool": "data-deidentification",
+  "source": "https://github.com/dean9703111/data-deidentification",
+  "commit": "a2b4b82af36a7b04f50ad2ab486e23fe8d7e4f13",
+  "package_lock_sha256": "8abfb4a5f01e6bf2b27b65fbb08274c8849d0c20b3760cddc13de4dd6c1dbebc",
+  "node_version": "24.24.0",
+  "npm_version": "11.21.3",
+  "test_scope": "actual source parseXlsx/generateXlsx, explicit known-marker edits discovered in exposed text; not automatic PII detection; same held-out synthetic inputs as Latenspect",
+  "dependencies": "npm ci --ignore-scripts --no-audit --no-fund (official npm registry)",
+  "rows": [
+    {
+      "fixture": "comment",
+      "exposed_to_manual_text_edit": 0,
+      "output": true,
+      "marker_placed": true,
+      "residual_exact_utf8": true,
+      "reader_opens": true,
+      "benign_cells_preserved": true,
+      "input_sha256": "e09e8ca1a990784add42576f69083f9eb36af689348da04a83461f1e04cd9e84",
+      "output_sha256": "a5dad1787c407208f0a317e6e30f74bffc1330bd4785248d66bfd77ce8c2ec46"
+    },
+    {
+      "fixture": "control",
+      "exposed_to_manual_text_edit": 0,
+      "output": true,
+      "marker_placed": false,
+      "residual_exact_utf8": false,
+      "reader_opens": true,
+      "benign_cells_preserved": true,
+      "input_sha256": "401c588479b44fd71b8e14cd67d5c19fade1f5fa80edc0e3de9695b2c1d21bae",
+      "output_sha256": "854d16b55ca9bf0c648ae5a1ae43c930ce5b9294a7ca5db372c3a3287be5e43c"
+    },
+    {
+      "fixture": "defined_name",
+      "exposed_to_manual_text_edit": 0,
+      "output": true,
+      "marker_placed": true,
+      "residual_exact_utf8": true,
+      "reader_opens": true,
+      "benign_cells_preserved": true,
+      "input_sha256": "28a85012e93c21546b5eabac64f44cc727703ebaae2b12eaea407699a5ebbaa8",
+      "output_sha256": "cfdf0d0b497d2a59bf1478b90ac57809c72fda622d4467dfed0e6cd5a2a8596b"
+    },
+    {
+      "fixture": "formula",
+      "exposed_to_manual_text_edit": 0,
+      "output": true,
+      "marker_placed": true,
+      "residual_exact_utf8": true,
+      "reader_opens": true,
+      "benign_cells_preserved": true,
+      "input_sha256": "53845e700ea1b4a9a28ac7198437c371c3cc2199c0fbf3c7bf1475a3e4e1f224",
+      "output_sha256": "09cf09a748b8311e5bd60da69afd03646a87def6a1277f08282e1c02a82b2398"
+    },
+    {
+      "fixture": "hidden_row",
+      "exposed_to_manual_text_edit": 1,
+      "output": true,
+      "marker_placed": true,
+      "residual_exact_utf8": false,
+      "reader_opens": true,
+      "benign_cells_preserved": true,
+      "input_sha256": "c1ddde73bcfa0f2c1e56d489bd7055deab938e9fcbf5f26ab182cc3fa8f4a98d",
+      "output_sha256": "f29f1fad507e5b94eb149adffafcbd3fcedcd7507b9cd979ab6987ed1c5f75b1"
+    },
+    {
+      "fixture": "hidden_sheet",
+      "exposed_to_manual_text_edit": 1,
+      "output": true,
+      "marker_placed": true,
+      "residual_exact_utf8": false,
+      "reader_opens": true,
+      "benign_cells_preserved": true,
+      "input_sha256": "1ec52a1494382a4a9a5261c69759a2eb86c5ac0ac74312b9011e19efa6af12aa",
+      "output_sha256": "35f9c1a60ef6b61eb185bbd3bd4caf4d318ae24c6ddda08492a265c4b57f338f"
+    },
+    {
+      "fixture": "metadata",
+      "exposed_to_manual_text_edit": 0,
+      "output": true,
+      "marker_placed": true,
+      "residual_exact_utf8": true,
+      "reader_opens": true,
+      "benign_cells_preserved": true,
+      "input_sha256": "ff32afed6ea466cb8ddf121fbcb51ef4c71669525eddd8480d2ceb7b38bb176b",
+      "output_sha256": "99a73b4ab3ce523a98eeb775760c9e7b758e367ae922177bbaca8e31121cfa3b"
+    },
+    {
+      "fixture": "visible",
+      "exposed_to_manual_text_edit": 1,
+      "output": true,
+      "marker_placed": true,
+      "residual_exact_utf8": false,
+      "reader_opens": true,
+      "benign_cells_preserved": true,
+      "input_sha256": "03c18b1459e8f3b1394de6f4f9bd2fcfe65cdef3805fe518b4e83017a5ceb56b",
+      "output_sha256": "7b0814e617396ac60ef22dae0d494b6fe9b3dbdf2b74ebe838b8765420557886"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+build/
+dist/
+*.egg-info/
+
+# Local, regenerable or private working state
+.snapshots/
+.work/
+out/
+_tmp_*/
+
+# Never commit real data or private values files
+*.private.json
+private/
+
+# Private local credentials and agent records
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jsonl
+.claude/
+.privacy-guard.json
+*.log
+
+# Local copy awaiting GitHub workflow permission (template is tracked in docs/ci/)
+.github/workflows/ci.yml

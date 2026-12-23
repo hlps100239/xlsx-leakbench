@@ -1,0 +1,20 @@
+name: Feature request
+description: Propose a useful improvement or uncovered spreadsheet surface
+title: "[Feature]: "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What real problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed approach, alternatives, and measurable acceptance criteria
+    validations:
+      required: true
+  - type: textarea
+    id: fixture
+    attributes:
+      label: Synthetic reproduction or evidence (optional; no private data)

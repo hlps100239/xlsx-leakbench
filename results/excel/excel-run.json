@@ -1,0 +1,673 @@
+{
+  "tool": "xlsx-leakbench excel run",
+  "excel": {
+    "excel_version": "16.0",
+    "excel_build": 20625,
+    "operating_system": "Windows (64-bit) NT 10.00",
+    "excel_file_version": "16.0.20625.20254",
+    "separate_process": true,
+    "preexisting_excel_processes": 0,
+    "automation_security": 3,
+    "display_alerts": false,
+    "enable_events": false,
+    "visible": false
+  },
+  "summary": {
+    "files_offered": 48,
+    "opened": 48,
+    "caption_says_repaired": 0,
+    "errors": 0,
+    "personal_strings_found": 0
+  },
+  "files": [
+    {
+      "file": "E01_pivot_cache_marker.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 2,
+      "pivot_tables": 1,
+      "total_before_refresh": 107,
+      "marker_in_pivot_items_before_refresh": true,
+      "document_inspector": [
+        {
+          "name": "自訂 XML 資料(&X)",
+          "status": 0,
+          "results": "找不到自訂 XML 資料。"
+        },
+        {
+          "name": "頁首及頁尾(&H)",
+          "status": 0,
+          "results": "找不到任何頁首及頁尾。"
+        },
+        {
+          "name": "隱藏的列與欄(&A)",
+          "status": 0,
+          "results": "找不到含有資料的隱藏列或欄。"
+        },
+        {
+          "name": "隱藏的工作表(&W)",
+          "status": 0,
+          "results": "找不到隱藏的工作表。"
+        },
+        {
+          "name": "隱藏的內容(&V)",
+          "status": 0,
+          "results": "找不到隱藏物件。"
+        }
+      ],
+      "total_after_refresh": 107,
+      "marker_in_pivot_items_after_refresh": false,
+      "marker_in_pivot_items_after_refresh_missing_none": false,
+      "ms": 1491,
+      "personal_strings_found": false,
+      "set": "excel"
+    },
+    {
+      "file": "EC01_pivot_clean.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 2,
+      "pivot_tables": 1,
+      "total_before_refresh": 107,
+      "marker_in_pivot_items_before_refresh": false,
+      "document_inspector": [
+        {
+          "name": "自訂 XML 資料(&X)",
+          "status": 0,
+          "results": "找不到自訂 XML 資料。"
+        },
+        {
+          "name": "頁首及頁尾(&H)",
+          "status": 0,
+          "results": "找不到任何頁首及頁尾。"
+        },
+        {
+          "name": "隱藏的列與欄(&A)",
+          "status": 0,
+          "results": "找不到含有資料的隱藏列或欄。"
+        },
+        {
+          "name": "隱藏的工作表(&W)",
+          "status": 0,
+          "results": "找不到隱藏的工作表。"
+        },
+        {
+          "name": "隱藏的內容(&V)",
+          "status": 0,
+          "results": "找不到隱藏物件。"
+        }
+      ],
+      "total_after_refresh": 107,
+      "marker_in_pivot_items_after_refresh": false,
+      "marker_in_pivot_items_after_refresh_missing_none": false,
+      "ms": 187,
+      "personal_strings_found": false,
+      "set": "excel"
+    },
+    {
+      "file": "C01_clean_basic.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 78,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "C02_clean_decoys.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 80,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "C03_clean_structures.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 3,
+      "pivot_tables": 1,
+      "ms": 149,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "C04_clean_image_gap.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 66,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L01_shared_string.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 72,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L02_inline_string.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 75,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L03_number_leading_zero.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 75,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L04_date_serial.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 111,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L05_rich_text_split.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 74,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L06_xml_escaped.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 73,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L07_fullwidth_digits.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 69,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L08_hidden_sheet.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 2,
+      "pivot_tables": 0,
+      "ms": 69,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L09_very_hidden_sheet.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 2,
+      "pivot_tables": 0,
+      "ms": 69,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L10_hidden_row.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 70,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L11_hidden_column.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 65,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L12_comment.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 69,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L13_formula_text.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 65,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L14_formula_cache.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 93,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L15_pivot_shared_item.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 1,
+      "ms": 83,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L16_pivot_record_number.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 1,
+      "ms": 80,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L17_orphan_shared_string.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 64,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L18_defined_name.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 67,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L19_document_property.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 80,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "L20_sheet_name.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 2,
+      "pivot_tables": 0,
+      "ms": 77,
+      "personal_strings_found": false,
+      "set": "fixtures"
+    },
+    {
+      "file": "H01_visible_cell.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 93,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H02_number_leading_zero.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 65,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H03_date.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 71,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H04_hidden_sheet.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 2,
+      "pivot_tables": 0,
+      "ms": 93,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H05_very_hidden_sheet.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 2,
+      "pivot_tables": 0,
+      "ms": 71,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H06_hidden_row.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 80,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H07_hidden_column.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 83,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H08_comment.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 77,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H09_formula_text.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 88,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H10_defined_name.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 71,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H11_keywords_property.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 88,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H12_sheet_title.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 2,
+      "pivot_tables": 0,
+      "ms": 72,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H13_rich_text_split.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 67,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H14_unicode_nfd.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 65,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H15_validation_prompt.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 73,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H16_page_header.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 65,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H17_number_format_literal.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 66,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H18_table_header.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 82,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H19_digits_with_spaces.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 93,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "H20_lowercase.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 84,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "HC01_clean_structures.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 2,
+      "pivot_tables": 0,
+      "ms": 89,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "HC02_clean_decoys.xlsx",
+      "opened": true,
+      "caption_says_repaired": false,
+      "read_only": true,
+      "sheets": 1,
+      "pivot_tables": 0,
+      "ms": 72,
+      "personal_strings_found": false,
+      "set": "heldout"
+    },
+    {
+      "file": "X01_bad_shared_string_index.xlsx",
+      "opened": false,
+      "error": "COMException at open (0x800A03EC)",
+      "ms": 55,
+      "personal_strings_found": false,
+      "set": "calibration"
+    }
+  ],
+  "after_refresh_copies": [
+    {
+      "verdict": "INCOMPLETE",
+      "findings": [],
+      "not_inspected": [
+        "xl/printerSettings/printerSettings1.bin",
+        "xl/printerSettings/printerSettings2.bin"
+      ],
+      "parts_with_marker_bytes": [],
+      "copy": "refresh-default_E01_pivot_cache_marker.xlsx"
+    },
+    {
+      "verdict": "INCOMPLETE",
+      "findings": [],
+      "not_inspected": [
+        "xl/printerSettings/printerSettings1.bin",
+        "xl/printerSettings/printerSettings2.bin"
+      ],
+      "parts_with_marker_bytes": [],
+      "copy": "refresh-default_EC01_pivot_clean.xlsx"
+    },
+    {
+      "verdict": "INCOMPLETE",
+      "findings": [],
+      "not_inspected": [
+        "xl/printerSettings/printerSettings1.bin",
+        "xl/printerSettings/printerSettings2.bin"
+      ],
+      "parts_with_marker_bytes": [],
+      "copy": "refresh-missing-none_E01_pivot_cache_marker.xlsx"
+    },
+    {
+      "verdict": "INCOMPLETE",
+      "findings": [],
+      "not_inspected": [
+        "xl/printerSettings/printerSettings1.bin",
+        "xl/printerSettings/printerSettings2.bin"
+      ],
+      "parts_with_marker_bytes": [],
+      "copy": "refresh-missing-none_EC01_pivot_clean.xlsx"
+    }
+  ],
+  "notes": [
+    "Files were opened read-only in a new Excel instance with macros force-disabled and closed without saving.",
+    "Fixtures with opaque binary parts (L21, M10) and every valid_xlsx=false fixture were not offered to Excel.",
+    "The calibration file is a benign copy of C01 with one shared-string index out of range.",
+    "after_refresh_copies were saved by Excel with SaveCopyAs after an in-memory refresh; they stay in out/ and are not committed (Excel added printer-settings parts to them).",
+    "Workbook.DocumentInspectors exposed 5 modules in this Excel build; the PivotTable/cached-data module of the Document Inspector dialog was not among them, so it was not run."
+  ]
+}

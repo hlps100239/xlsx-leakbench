@@ -1,0 +1,89 @@
+# Changelog
+
+## 0.3.0 (unreleased)
+
+**Added**
+- **Excel set** (`excel/`): two working PivotTable workbooks written by desktop Microsoft Excel 16.0 (build 20625).
+  - `E01` keeps an invented marker only in its saved pivot cache; `EC01` is the same workbook without it.
+  - Only one field was normalized (`pivotCacheDefinition@refreshedBy`), and it is listed in the manifest.
+  - The first bench run is kept in `results/excel-first-run/`. Its one wrong expectation (Excel stores an unused field's text inline in the cache records, not as a shared item) was corrected; the verifier was not changed.
+- **Desktop Excel run** (`tools/excel_probe.ps1`, `tools/make_excel_set.py`, `results/excel/`):
+  - 48 files opened read-only in a separate, invisible Excel instance with macros force-disabled: 0 repaired, 0 errors.
+  - A broken calibration file was refused, as it should be.
+  - The E01 marker left the pivot items after refresh, and copies saved after refresh no longer contain it.
+  - Document Inspector, through COM, exposed no PivotTable module in this build, and its 5 modules found nothing in either file.
+- **Strict mode** (`verify --strict`, `evaluate --strict`, `verify(..., strict=True)`): image gaps give INCOMPLETE.
+- **Scan limits** `max_findings` (default 1000, `--max-findings`) and `max_scan_work`. New report fields: `findings_truncated`, `strict`, `coverage.complete` and `coverage.limits_hit`.
+- **New kinds:** `inline-string-phonetic`, `xml-comment` and `xml-processing-instruction`.
+- **COMPARISON.md C6:** PySanitize's manual verifier, run by the owner on the main and held-out bytes. It agreed on 34 of 47 file decisions; all 13 differences come from different matching rules. Also a narrow independent check, where both tools agreed 24/24.
+- **Tests:** `tests/test_v03.py` (30 tests) and a CI job that builds the sdist and wheel and smoke-tests an offline install.
+
+**Fixed** (correctness)
+- **Redaction broke the schema.** With a known value equal to `CLEAN`, v0.2 replaced the verdict with a redaction token while still exiting 0. Fixed tokens are now never redacted; see SPEC §7 for the documented coincidence.
+- **Redaction left normalized forms visible.** A file name in full-width letters matching an ASCII value was left as it was. Every untrusted field that mentions a value in any matched, case-folded, NFKC, escaped or numeric form is now replaced whole, and cross-value matches list every id.
+- **Walker blind spots.** Each of these produced no finding in v0.2, even with the value present:
+  - a defined-name `comment` (and `description`, `help`, `statusBar`, `customMenu`, `shortcutKey`);
+  - a pivot `cacheField@caption` and an item caption `c`;
+  - an inline string's `<rPh>` phonetic run;
+  - XML comments and processing instructions;
+  - custom document property names, because docProps were read for text only;
+  - run properties such as font names in shared strings and comments;
+  - pivot group items, calculated-field formulas and other attributes beside the walked ones;
+  - `<v>` of boolean or error cells.
+
+  A residual pass now covers whatever a walker does not claim. It skips attributes that only hold indexes, counts or ids, so structural numbers do not match.
+- **Quadratic duplicate check.** In v0.2 a file with 300,000 findings did not finish in 10 minutes. Duplicates are now found with a hash set, and the findings cap stops the scan.
+- **Case-colliding member names** (`XL/Workbook.xml` beside `xl/workbook.xml`) were CLEAN. They are now MALFORMED in the verifier and a problem in the validator.
+- **Date serials:** January and February 1900 now use Excel's 1900 numbering (the fictitious 1900-02-29 is serial 60). Dates with no serial in a system (before 1900, or before 1904 in the 1904 system) no longer get a negative or shifted one.
+
+**Changed**
+- The redaction result is now whole-field: `"see X here"` becomes `"[REDACTED:id]"`, not `"see [REDACTED:id] here"`.
+- The independent structural checker honours the root `mc:Ignorable` (ECMA-376 Part 3), which Excel's own workbooks need.
+- Manifest validation notes now say which files were opened in Excel.
+- Build backend: `setuptools>=70.1`. CI pins tool versions in `tools/ci-constraints.txt`.
+
+## 0.2.0 (unreleased)
+
+**Added**
+- **Held-out set** (`heldout/`, 22 workbooks) written by openpyxl 3.1.5, independently of this project's writer.
+  - Every placement was confirmed by reading the file back with openpyxl.
+  - It adds locations the main set lacks: data-validation prompts, page headers, number-format literals, table column names, spaced digits, lower case and decomposed Unicode.
+  - The first verifier run is kept in `results/heldout-first-run/`. Its expectations were corrected once (shared strings to inline strings), and the verifier was not changed.
+- **`evaluate` command** for scoring a sanitizer's output folder.
+  - It reports residual values, missing outputs, clean controls, structural integrity, unverified outputs and value-presence preservation separately.
+  - It records provenance and writes `evaluation.json` and `EVALUATION.md`.
+  - Exit codes: 1 for any residual (takes priority), otherwise 2 if any other requirement fails, 0 if all hold.
+- **`preserve` lists in manifests:** non-sensitive cell texts a sanitizer should keep.
+- **Reference baselines** in `tools/baselines.py` (identity, visible-cells, known-values) and their scored results in `results/eval/`. These are not third-party tools.
+- **Oracle tests:** UTF-16 shared strings, numeric character references, CDATA, a string shared by visible and hidden cells, and parser-limit boundaries.
+- **Comparison docs:**
+  - `COMPETITORS.md`: eight related projects, each with a pinned version, documented command, documented scope and a fair test plan. None was run on the development machine.
+  - `COMPARISON.md` Part C: two owner-run isolated trials, plus an independent crosscheck of 0.1.0 that agreed 24/24.
+- **Project files:** `--version`, `pyproject.toml`, `tools/check.py`, a CI workflow, `THREAT_MODEL.md`, `CONTRIBUTING.md` and `RELEASE_CHECKLIST.md`.
+
+**Fixed** (reported by the independent review of 0.1.0; regression-tested through the API and the CLI)
+- A backslash in a value ID broke redaction. The ID is now restricted to `[A-Za-z0-9][A-Za-z0-9._-]{0,63}`, and replacement is literal.
+- Text that looked like a date but was not a real calendar date raised `ValueError`. It is now matched as digits only.
+- An unpaired surrogate raised `UnicodeEncodeError`. It is now rejected with a generic message.
+- A huge digit string raised `ValueError`. Values are now limited to 256 characters, and digit mode applies only to values with 8–64 digits.
+- An ID equal to its value exposed the value in reports. IDs that overlap a value are now rejected.
+- The values file is now bounded: 1 MiB, 1000 entries. Malformed or deeply nested JSON fails generically.
+- Unexpected errors now exit 2 with no traceback and no verdict.
+
+**Hardened (`evaluate`)**
+- Manifest `file` and `values_file` must be plain names that resolve inside their directory after following symlinks and junctions.
+- Windows device names are rejected.
+- Size, count, hash format and ID uniqueness are checked.
+- An output that escapes its directory is not read.
+
+**Changed**
+- Bench results no longer contain a timestamp, so reruns reproduce exactly.
+- The independent structural checker now accepts an empty `<v/>` after a formula, which the schema allows and openpyxl writes.
+
+## 0.1.0
+
+- **Initial release:**
+  - 36 deterministic synthetic fixtures with ground truth.
+  - The known-value verifier, with verdicts, exit codes and a redaction guard.
+  - The bench against a naive grep baseline.
+  - A bounded structural validator and an independent ECMA-376-based checker.

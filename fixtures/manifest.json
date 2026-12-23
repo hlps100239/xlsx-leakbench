@@ -1,0 +1,987 @@
+{
+  "schema": "xlsx-leakbench-manifest/1",
+  "set": "main",
+  "generator_version": "0.3.0",
+  "values_file": "values.json",
+  "validation": "valid_xlsx = passes structural checks only (python -m leakbench validate, plus the independent spec checker in tests/). 24 of the 26 valid fixtures were also opened read-only in desktop Excel; L21 and M10, which carry opaque binary parts, were not offered (results/excel/EXCEL-RUN.md). Supplemental LibreOfficeDev alpha round-trip evidence is in LOCAL_VALIDATION.md.",
+  "preserve": "Per fixture: non-sensitive cell texts a sanitizer should keep (used by `evaluate`). They are placeholders, not planted values.",
+  "fixtures": [
+    {
+      "id": "C01_clean_basic",
+      "category": "control",
+      "description": "Plain workbook, no markers.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "CLEAN",
+        "findings": []
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "C01_clean_basic.xlsx",
+      "sha256": "b8556d1e1e87ebca16b2e53b75c21987d24e8527314ee8b90feaf926a08a161a"
+    },
+    {
+      "id": "C02_clean_decoys",
+      "category": "control",
+      "description": "Near-miss decoys: truncated, embedded, off-by-one, wrong style.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "CLEAN",
+        "findings": []
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        },
+        {
+          "id": "P3",
+          "value": "LKBMARK-TXT-7Q4"
+        },
+        {
+          "id": "P4",
+          "value": "0424242420011"
+        },
+        {
+          "id": "P5",
+          "value": "LKBMARK-RICH-K2P"
+        },
+        {
+          "id": "P6",
+          "value": "LKB&MARK<ESC>"
+        },
+        {
+          "id": "P7",
+          "value": "2087-06-06"
+        }
+      ],
+      "file": "C02_clean_decoys.xlsx",
+      "sha256": "23c4b423427cd5531c35bdf47a48438c540690b0060a0409557a7e422f3e47f0"
+    },
+    {
+      "id": "C03_clean_structures",
+      "category": "control",
+      "description": "Hidden sheet/row/column, comment, formula, defined name and pivot cache, all without markers.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "CLEAN",
+        "findings": []
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        },
+        {
+          "id": "P3",
+          "value": "Placeholder-Row"
+        },
+        {
+          "id": "P4",
+          "value": "Placeholder-Col"
+        },
+        {
+          "id": "P5",
+          "value": "Placeholder-Hidden"
+        },
+        {
+          "id": "P6",
+          "value": "Row Labels"
+        },
+        {
+          "id": "P7",
+          "value": "Dept-A"
+        },
+        {
+          "id": "P8",
+          "value": "Dept-B"
+        },
+        {
+          "id": "P9",
+          "value": "Grand Total"
+        }
+      ],
+      "file": "C03_clean_structures.xlsx",
+      "sha256": "351db02c88e3e3fcd282684cb65b1b11e2c01c10cfb2f9e87f66b58c264cb32a"
+    },
+    {
+      "id": "C04_clean_image_gap",
+      "category": "control",
+      "description": "Clean workbook with an image part: clean within coverage, image listed as a gap.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "CLEAN",
+        "findings": []
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "C04_clean_image_gap.xlsx",
+      "sha256": "30a71edc36257794ff4378ca180140101b5109974de6c0447bb0dd822cd4d5db"
+    },
+    {
+      "id": "L01_shared_string",
+      "category": "leak",
+      "description": "Marker in a visible cell via the shared string table.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "shared-string",
+            "part": "xl/sharedStrings.xml",
+            "where": "sheet1!A3",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L01_shared_string.xlsx",
+      "sha256": "75f9bf561c1f1693370f79a725588ffd942480b51762c2d320bd4a07b8816846"
+    },
+    {
+      "id": "L02_inline_string",
+      "category": "leak",
+      "description": "Marker as an inline string cell.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "inline-string",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "A3",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L02_inline_string.xlsx",
+      "sha256": "4691087b1e39769a67443a3a624d83ea3207f97491bd68e0c96b73c2e93697b8"
+    },
+    {
+      "id": "L03_number_leading_zero",
+      "category": "leak",
+      "description": "Digit marker stored as a number (leading zero dropped).",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-NUM",
+            "kind": "cell",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "B3",
+            "match": "number-leading-zero-dropped"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L03_number_leading_zero.xlsx",
+      "sha256": "5d0f55d140a7bf7e926caae0a59f2ac009500a3fdd547b1fdda81218cd2fa7c2"
+    },
+    {
+      "id": "L04_date_serial",
+      "category": "leak",
+      "description": "Date marker stored as a date-formatted serial number.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-DATE",
+            "kind": "cell",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "B3",
+            "match": "date-serial"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L04_date_serial.xlsx",
+      "sha256": "7d650318864c3eccb25228dd98bcf5fc6f5826589607f1411965cd6dd95c62fb"
+    },
+    {
+      "id": "L05_rich_text_split",
+      "category": "leak",
+      "description": "Marker split across two rich-text runs of one shared string.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-RICH",
+            "kind": "shared-string",
+            "part": "xl/sharedStrings.xml",
+            "where": "sheet1!A3"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L05_rich_text_split.xlsx",
+      "sha256": "74fd96c5ba191bf91357618d9fc59e3642bc84f3f485ddbd421a47659828c775"
+    },
+    {
+      "id": "L06_xml_escaped",
+      "category": "leak",
+      "description": "Marker containing & and < stored XML-escaped.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-ESC",
+            "kind": "shared-string",
+            "part": "xl/sharedStrings.xml",
+            "where": "sheet1!A3"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L06_xml_escaped.xlsx",
+      "sha256": "3c6a44a6f1b31ca31f1fba7814b73e80f6e8053f2337d802cbe0399e8bfda4f3"
+    },
+    {
+      "id": "L07_fullwidth_digits",
+      "category": "leak",
+      "description": "Digit marker written with full-width digits.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-NUM",
+            "kind": "shared-string",
+            "part": "xl/sharedStrings.xml",
+            "where": "sheet1!A3",
+            "match": "digits"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L07_fullwidth_digits.xlsx",
+      "sha256": "f6a2810a661b745db9629502473df29725edd5f286118fdff76a9e961a88930a"
+    },
+    {
+      "id": "L08_hidden_sheet",
+      "category": "leak",
+      "description": "Marker on a hidden sheet.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "shared-string",
+            "part": "xl/sharedStrings.xml",
+            "where": "sheet2!A1",
+            "visibility": "hidden-sheet"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L08_hidden_sheet.xlsx",
+      "sha256": "bf51a26a3269bcfceec1b4f3a519441e4cdba08fe531b64d3cfedc10a58d544b"
+    },
+    {
+      "id": "L09_very_hidden_sheet",
+      "category": "leak",
+      "description": "Marker on a veryHidden sheet (cannot be unhidden from the Excel UI).",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "shared-string",
+            "part": "xl/sharedStrings.xml",
+            "where": "sheet2!A1",
+            "visibility": "very-hidden-sheet"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L09_very_hidden_sheet.xlsx",
+      "sha256": "b9a5cab22fcd4f1b5acbf4302ee46459c825bab4730b1912ab53610c71f454fe"
+    },
+    {
+      "id": "L10_hidden_row",
+      "category": "leak",
+      "description": "Marker in a hidden row.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "shared-string",
+            "part": "xl/sharedStrings.xml",
+            "where": "sheet1!A3",
+            "visibility": "hidden-row"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L10_hidden_row.xlsx",
+      "sha256": "ba8466b0e060e9567cae259a3c48b4946df0e443f25c649ad1e384eb28042693"
+    },
+    {
+      "id": "L11_hidden_column",
+      "category": "leak",
+      "description": "Marker in a hidden column.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "shared-string",
+            "part": "xl/sharedStrings.xml",
+            "where": "sheet1!C2",
+            "visibility": "hidden-column"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L11_hidden_column.xlsx",
+      "sha256": "4b7d84a55a86866e88f157c2477a9b25363b09146d095dfec701bad6e2f1a658"
+    },
+    {
+      "id": "L12_comment",
+      "category": "leak",
+      "description": "Marker only in a legacy cell comment (note).",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "comment",
+            "part": "xl/comments1.xml",
+            "where": "B2",
+            "sheet": 1
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L12_comment.xlsx",
+      "sha256": "8b6d41d3d538087ac6c7797c45d4c23910b2c8326fcb2dacbe10af7e0660bf49"
+    },
+    {
+      "id": "L13_formula_text",
+      "category": "leak",
+      "description": "Marker only inside a formula's text; the cached result is harmless.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "formula-text",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "A3"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L13_formula_text.xlsx",
+      "sha256": "e48167efac6ca6e95371171d88580d0a3f2cf17962b3b88484f45993aa49e28a"
+    },
+    {
+      "id": "L14_formula_cache",
+      "category": "leak",
+      "description": "Marker only in a stale cached formula result (source cleared).",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "formula-cache",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "A3"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L14_formula_cache.xlsx",
+      "sha256": "21d275fd1572b57ff1ea5c67493bd7a7e21e894c99976754699153b62fe0022e"
+    },
+    {
+      "id": "L15_pivot_shared_item",
+      "category": "leak",
+      "description": "Marker survives as a pivot cache shared item after the source sheet was deleted.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "pivot-cache-shared-item",
+            "part": "xl/pivotCache/pivotCacheDefinition1.xml",
+            "where": "field1/item0"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Row Labels"
+        },
+        {
+          "id": "P2",
+          "value": "Dept-A"
+        },
+        {
+          "id": "P3",
+          "value": "Dept-B"
+        },
+        {
+          "id": "P4",
+          "value": "Grand Total"
+        }
+      ],
+      "file": "L15_pivot_shared_item.xlsx",
+      "sha256": "b884e70fdfaefd741d210977f12da59d4115975d944ba69591e4e0051ea21d47"
+    },
+    {
+      "id": "L16_pivot_record_number",
+      "category": "leak",
+      "description": "Digit marker survives as a numeric pivot cache record and in the field's maxValue statistic.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-NUM",
+            "kind": "pivot-cache-record",
+            "part": "xl/pivotCache/pivotCacheRecords1.xml",
+            "where": "record0/field1"
+          },
+          {
+            "value_id": "V-NUM",
+            "kind": "pivot-cache-field-stats",
+            "part": "xl/pivotCache/pivotCacheDefinition1.xml",
+            "where": "field1/maxValue"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Row Labels"
+        },
+        {
+          "id": "P2",
+          "value": "Dept-A"
+        },
+        {
+          "id": "P3",
+          "value": "Dept-B"
+        },
+        {
+          "id": "P4",
+          "value": "Grand Total"
+        }
+      ],
+      "file": "L16_pivot_record_number.xlsx",
+      "sha256": "0bd87474200c1ca799f252d6109ec3220ab59f13d2ee141e0044450d50eb9e3f"
+    },
+    {
+      "id": "L17_orphan_shared_string",
+      "category": "leak",
+      "description": "Marker left in the shared string table with no cell referencing it.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "shared-string",
+            "part": "xl/sharedStrings.xml",
+            "where": "unreferenced",
+            "visibility": "unreferenced"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L17_orphan_shared_string.xlsx",
+      "sha256": "b8671d66e82a146b43eac7a9a1c8ec588c2733450dd97a0d48ca3cb4584ffc60"
+    },
+    {
+      "id": "L18_defined_name",
+      "category": "leak",
+      "description": "Marker as the constant of a defined name.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "defined-name",
+            "part": "xl/workbook.xml",
+            "where": "name0"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L18_defined_name.xlsx",
+      "sha256": "95034f549e00255f2f7d704f7969660ab35925ccbeff7926cb51fee4cb8516ef"
+    },
+    {
+      "id": "L19_document_property",
+      "category": "leak",
+      "description": "Marker in the document title property.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "document-property",
+            "part": "docProps/core.xml",
+            "where": "title"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L19_document_property.xlsx",
+      "sha256": "f6ba4179c95f96d61484b326fa1b801dcbdb637f13413669f1c7eea06a2e65d5"
+    },
+    {
+      "id": "L20_sheet_name",
+      "category": "leak",
+      "description": "Marker used as a sheet name.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "sheet-name",
+            "part": "xl/workbook.xml",
+            "where": "sheet2"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        },
+        {
+          "id": "P3",
+          "value": "Placeholder"
+        }
+      ],
+      "file": "L20_sheet_name.xlsx",
+      "sha256": "76018f8213935f45762baf3198e1849efb3067b209bc60c96d0ff8d2240707fe"
+    },
+    {
+      "id": "L21_embedded_binary_utf16",
+      "category": "leak",
+      "description": "Marker inside an embedded binary part, UTF-16LE encoded.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "binary-bytes",
+            "part": "xl/embeddings/oleObject1.bin",
+            "where": "utf-16-le"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "L21_embedded_binary_utf16.xlsx",
+      "sha256": "f3a3166011b9f0c87628169c4d3a2776216aee2bad5b5ffdf4b1ab18fea40081"
+    },
+    {
+      "id": "L22_dtd_entity_literal",
+      "category": "adversarial",
+      "description": "Sheet XML with a DTD whose entity holds the marker: rejected unparsed, marker still present as raw bytes.",
+      "valid_xlsx": false,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "V-TXT",
+            "kind": "unparsed-xml-bytes",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "utf-8"
+          }
+        ]
+      },
+      "preserve": [],
+      "file": "L22_dtd_entity_literal.xlsx",
+      "sha256": "313a94c684700be7f71e85e6806e356ab20ff092b8267955b85fcb40439f7bd4"
+    },
+    {
+      "id": "M01_not_zip",
+      "category": "malformed",
+      "description": "Plain bytes, not a ZIP archive.",
+      "valid_xlsx": false,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "MALFORMED",
+        "findings": []
+      },
+      "preserve": [],
+      "file": "M01_not_zip.xlsx",
+      "sha256": "d0ea6261365edc79441451997872f1ead307321df27d97042f73496647e0e0c0"
+    },
+    {
+      "id": "M02_truncated_zip",
+      "category": "malformed",
+      "description": "L01 cut in half (central directory lost).",
+      "valid_xlsx": false,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "MALFORMED",
+        "findings": []
+      },
+      "preserve": [],
+      "file": "M02_truncated_zip.xlsx",
+      "sha256": "64cbbffbec7429162aedfc4b0f76b30e33e179acf5a2b3f09d3ba8699ae51753"
+    },
+    {
+      "id": "M03_missing_workbook",
+      "category": "malformed",
+      "description": "OPC shell whose officeDocument target is missing.",
+      "valid_xlsx": false,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "MALFORMED",
+        "findings": []
+      },
+      "preserve": [],
+      "file": "M03_missing_workbook.xlsx",
+      "sha256": "30a7009b92dd8e84070970bee1e6f0ba8dceaa973cccd0a9aebebee63944c0f3"
+    },
+    {
+      "id": "M04_dtd_entity_split",
+      "category": "adversarial",
+      "description": "Marker split across two DTD entities: never expanded, so the verdict must be INCOMPLETE, not CLEAN.",
+      "valid_xlsx": false,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "INCOMPLETE",
+        "findings": []
+      },
+      "preserve": [],
+      "file": "M04_dtd_entity_split.xlsx",
+      "sha256": "39f0068df994d521073f133e9d66c873ce9fd7a7aa6ab57f0a1a0b5bfef5e81e"
+    },
+    {
+      "id": "M05_zip_bomb",
+      "category": "resource",
+      "description": "16 MiB of zeros deflated to a few KiB (compression ratio over the limit).",
+      "valid_xlsx": false,
+      "zip_stored": false,
+      "expected": {
+        "verdict": "INCOMPLETE",
+        "findings": []
+      },
+      "preserve": [],
+      "file": "M05_zip_bomb.xlsx",
+      "sha256": "9903562ea2f48e7f01bde9fd15941d2f654ad8ea9b42f5fe10ea6697c3681e45"
+    },
+    {
+      "id": "M06_ole_container",
+      "category": "unsupported",
+      "description": "OLE compound file signature (encrypted XLSX or legacy XLS).",
+      "valid_xlsx": false,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "UNSUPPORTED",
+        "findings": []
+      },
+      "preserve": [],
+      "file": "M06_ole_container.bin",
+      "sha256": "a899fb4496afa7230c378d5be03cf3461990994993110fd2dad3257111081275"
+    },
+    {
+      "id": "M07_xlsb",
+      "category": "unsupported",
+      "description": "Binary workbook (XLSB) package.",
+      "valid_xlsx": false,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "UNSUPPORTED",
+        "findings": []
+      },
+      "preserve": [],
+      "file": "M07_xlsb.xlsb",
+      "sha256": "66c679073647fab912528d468484d897029a16edd2fbe5247fd2bedd0fd47747"
+    },
+    {
+      "id": "M08_duplicate_member",
+      "category": "malformed",
+      "description": "Two ZIP members with the same name (ambiguous package).",
+      "valid_xlsx": false,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "MALFORMED",
+        "findings": []
+      },
+      "preserve": [],
+      "file": "M08_duplicate_member.xlsx",
+      "sha256": "1026658395d14d182c5beb4d0d554c8e74b881a4914fa6201079f9265f41e61e"
+    },
+    {
+      "id": "M09_traversal_name",
+      "category": "malformed",
+      "description": "Member name with a '..' segment (invalid OPC part name).",
+      "valid_xlsx": false,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "MALFORMED",
+        "findings": []
+      },
+      "preserve": [],
+      "file": "M09_traversal_name.xlsx",
+      "sha256": "d9cdea3b93fad0e90ce2bc3ebfdb3fe7428a648d18017ba83b46fed31ff492d9"
+    },
+    {
+      "id": "M10_unknown_binary",
+      "category": "coverage",
+      "description": "Embedded binary part without markers: cannot be proven clean.",
+      "valid_xlsx": true,
+      "zip_stored": true,
+      "expected": {
+        "verdict": "INCOMPLETE",
+        "findings": []
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Amount"
+        },
+        {
+          "id": "P2",
+          "value": "Widget-North"
+        }
+      ],
+      "file": "M10_unknown_binary.xlsx",
+      "sha256": "72ce44522fb1cf3b7988f03b620e5c591bc9d21ad537b2fa6c1a1c7b46a50e1a"
+    }
+  ]
+}

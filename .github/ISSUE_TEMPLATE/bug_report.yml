@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible correctness, compatibility, or performance issue using fictional data
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: "Use synthetic fixtures only. For security vulnerabilities, follow SECURITY.md. Do not attach private workbooks, secrets or raw logs."
+  - type: input
+    id: version
+    attributes:
+      label: LeakBench version, OS, and Python version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal synthetic reproduction and command
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result (redacted)
+    validations:
+      required: true

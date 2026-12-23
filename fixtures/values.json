@@ -1,0 +1,29 @@
+{
+  "values": [
+    {
+      "id": "V-TXT",
+      "value": "LKBMARK-TXT-7Q4Z",
+      "note": "plain text marker"
+    },
+    {
+      "id": "V-NUM",
+      "value": "042424242001",
+      "note": "12-digit marker with a leading zero (invented, not an ID format)"
+    },
+    {
+      "id": "V-DATE",
+      "value": "2087-06-05",
+      "note": "far-future invented date"
+    },
+    {
+      "id": "V-RICH",
+      "value": "LKBMARK-RICH-K2P8",
+      "note": "planted split across rich-text runs"
+    },
+    {
+      "id": "V-ESC",
+      "value": "LKB&MARK<ESC>9",
+      "note": "needs XML escaping when stored"
+    }
+  ]
+}

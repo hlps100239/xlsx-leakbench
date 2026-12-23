@@ -1,0 +1,24 @@
+{
+  "values": [
+    {
+      "id": "H-TXT",
+      "value": "HLDMARK-TXT-R5W1",
+      "note": "invented text marker (held-out set only)"
+    },
+    {
+      "id": "H-NUM",
+      "value": "071717171009",
+      "note": "invented 12-digit marker with a leading zero"
+    },
+    {
+      "id": "H-DATE",
+      "value": "2091-03-14",
+      "note": "invented far-future date"
+    },
+    {
+      "id": "H-UNI",
+      "value": "HLDMARK-ÜMLAUT-測試",
+      "note": "non-ASCII marker; one case stores it decomposed (NFD)"
+    }
+  ]
+}

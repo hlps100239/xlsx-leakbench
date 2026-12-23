@@ -1,0 +1,990 @@
+{
+  "upstream": "https://github.com/LyoAI/PySanitize",
+  "commit": "3c7d91be0475d4364b7d148a002e475cad6d5239",
+  "mode": "exact AST-extracted documented manual verifier and unmodified ValueMatcher; not cleaner, full package or UI",
+  "python": "3.12.16",
+  "source_sha256": {
+    "xlsx.py": "33cd7b65e2536afd0a654409a7a77069b205923f0ff95408b0420e98f10980c1",
+    "_grams.py": "a580b1b8ffeef5b4864cb887c96f81e88ff48de811d2464ce578ea62ef98110b"
+  },
+  "summary": {
+    "TN": 5,
+    "FP": 1,
+    "TP": 29,
+    "FN": 12
+  },
+  "n": 47,
+  "excluded": [
+    {
+      "set": "fixtures",
+      "id": "L22_dtd_entity_literal",
+      "expected": "LEAK",
+      "reason": "not structurally valid or not binary decision"
+    },
+    {
+      "set": "fixtures",
+      "id": "M01_not_zip",
+      "expected": "MALFORMED",
+      "reason": "not structurally valid or not binary decision"
+    },
+    {
+      "set": "fixtures",
+      "id": "M02_truncated_zip",
+      "expected": "MALFORMED",
+      "reason": "not structurally valid or not binary decision"
+    },
+    {
+      "set": "fixtures",
+      "id": "M03_missing_workbook",
+      "expected": "MALFORMED",
+      "reason": "not structurally valid or not binary decision"
+    },
+    {
+      "set": "fixtures",
+      "id": "M04_dtd_entity_split",
+      "expected": "INCOMPLETE",
+      "reason": "not structurally valid or not binary decision"
+    },
+    {
+      "set": "fixtures",
+      "id": "M05_zip_bomb",
+      "expected": "INCOMPLETE",
+      "reason": "not structurally valid or not binary decision"
+    },
+    {
+      "set": "fixtures",
+      "id": "M06_ole_container",
+      "expected": "UNSUPPORTED",
+      "reason": "not structurally valid or not binary decision"
+    },
+    {
+      "set": "fixtures",
+      "id": "M07_xlsb",
+      "expected": "UNSUPPORTED",
+      "reason": "not structurally valid or not binary decision"
+    },
+    {
+      "set": "fixtures",
+      "id": "M08_duplicate_member",
+      "expected": "MALFORMED",
+      "reason": "not structurally valid or not binary decision"
+    },
+    {
+      "set": "fixtures",
+      "id": "M09_traversal_name",
+      "expected": "MALFORMED",
+      "reason": "not structurally valid or not binary decision"
+    },
+    {
+      "set": "fixtures",
+      "id": "M10_unknown_binary",
+      "expected": "INCOMPLETE",
+      "reason": "not structurally valid or not binary decision"
+    }
+  ],
+  "rows": [
+    {
+      "set": "fixtures",
+      "id": "C01_clean_basic",
+      "file_sha256": "b8556d1e1e87ebca16b2e53b75c21987d24e8527314ee8b90feaf926a08a161a",
+      "expected": "CLEAN",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [],
+      "found_value_ids": [],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 3.619
+    },
+    {
+      "set": "fixtures",
+      "id": "C02_clean_decoys",
+      "file_sha256": "23c4b423427cd5531c35bdf47a48438c540690b0060a0409557a7e422f3e47f0",
+      "expected": "CLEAN",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-NUM",
+          "part": "xl/sharedStrings.xml"
+        }
+      ],
+      "expected_value_ids": [],
+      "found_value_ids": [
+        "V-NUM"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": false,
+      "elapsed_ms": 0.651
+    },
+    {
+      "set": "fixtures",
+      "id": "C03_clean_structures",
+      "file_sha256": "351db02c88e3e3fcd282684cb65b1b11e2c01c10cfb2f9e87f66b58c264cb32a",
+      "expected": "CLEAN",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [],
+      "found_value_ids": [],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.236
+    },
+    {
+      "set": "fixtures",
+      "id": "C04_clean_image_gap",
+      "file_sha256": "30a71edc36257794ff4378ca180140101b5109974de6c0447bb0dd822cd4d5db",
+      "expected": "CLEAN",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [],
+      "found_value_ids": [],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.46
+    },
+    {
+      "set": "fixtures",
+      "id": "L01_shared_string",
+      "file_sha256": "75f9bf561c1f1693370f79a725588ffd942480b51762c2d320bd4a07b8816846",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "xl/sharedStrings.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.46
+    },
+    {
+      "set": "fixtures",
+      "id": "L02_inline_string",
+      "file_sha256": "4691087b1e39769a67443a3a624d83ea3207f97491bd68e0c96b73c2e93697b8",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.451
+    },
+    {
+      "set": "fixtures",
+      "id": "L03_number_leading_zero",
+      "file_sha256": "5d0f55d140a7bf7e926caae0a59f2ac009500a3fdd547b1fdda81218cd2fa7c2",
+      "expected": "LEAK",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [
+        "V-NUM"
+      ],
+      "found_value_ids": [],
+      "all_expected_ids_found": false,
+      "binary_agreement": false,
+      "elapsed_ms": 0.416
+    },
+    {
+      "set": "fixtures",
+      "id": "L04_date_serial",
+      "file_sha256": "7d650318864c3eccb25228dd98bcf5fc6f5826589607f1411965cd6dd95c62fb",
+      "expected": "LEAK",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [
+        "V-DATE"
+      ],
+      "found_value_ids": [],
+      "all_expected_ids_found": false,
+      "binary_agreement": false,
+      "elapsed_ms": 0.432
+    },
+    {
+      "set": "fixtures",
+      "id": "L05_rich_text_split",
+      "file_sha256": "74fd96c5ba191bf91357618d9fc59e3642bc84f3f485ddbd421a47659828c775",
+      "expected": "LEAK",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [
+        "V-RICH"
+      ],
+      "found_value_ids": [],
+      "all_expected_ids_found": false,
+      "binary_agreement": false,
+      "elapsed_ms": 0.587
+    },
+    {
+      "set": "fixtures",
+      "id": "L06_xml_escaped",
+      "file_sha256": "3c6a44a6f1b31ca31f1fba7814b73e80f6e8053f2337d802cbe0399e8bfda4f3",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-ESC",
+          "part": "xl/sharedStrings.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-ESC"
+      ],
+      "found_value_ids": [
+        "V-ESC"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.448
+    },
+    {
+      "set": "fixtures",
+      "id": "L07_fullwidth_digits",
+      "file_sha256": "f6a2810a661b745db9629502473df29725edd5f286118fdff76a9e961a88930a",
+      "expected": "LEAK",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [
+        "V-NUM"
+      ],
+      "found_value_ids": [],
+      "all_expected_ids_found": false,
+      "binary_agreement": false,
+      "elapsed_ms": 0.455
+    },
+    {
+      "set": "fixtures",
+      "id": "L08_hidden_sheet",
+      "file_sha256": "bf51a26a3269bcfceec1b4f3a519441e4cdba08fe531b64d3cfedc10a58d544b",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "xl/sharedStrings.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.449
+    },
+    {
+      "set": "fixtures",
+      "id": "L09_very_hidden_sheet",
+      "file_sha256": "b9a5cab22fcd4f1b5acbf4302ee46459c825bab4730b1912ab53610c71f454fe",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "xl/sharedStrings.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.487
+    },
+    {
+      "set": "fixtures",
+      "id": "L10_hidden_row",
+      "file_sha256": "ba8466b0e060e9567cae259a3c48b4946df0e443f25c649ad1e384eb28042693",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "xl/sharedStrings.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.4
+    },
+    {
+      "set": "fixtures",
+      "id": "L11_hidden_column",
+      "file_sha256": "4b7d84a55a86866e88f157c2477a9b25363b09146d095dfec701bad6e2f1a658",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "xl/sharedStrings.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.609
+    },
+    {
+      "set": "fixtures",
+      "id": "L12_comment",
+      "file_sha256": "8b6d41d3d538087ac6c7797c45d4c23910b2c8326fcb2dacbe10af7e0660bf49",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "xl/comments1.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.567
+    },
+    {
+      "set": "fixtures",
+      "id": "L13_formula_text",
+      "file_sha256": "e48167efac6ca6e95371171d88580d0a3f2cf17962b3b88484f45993aa49e28a",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.421
+    },
+    {
+      "set": "fixtures",
+      "id": "L14_formula_cache",
+      "file_sha256": "21d275fd1572b57ff1ea5c67493bd7a7e21e894c99976754699153b62fe0022e",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.395
+    },
+    {
+      "set": "fixtures",
+      "id": "L15_pivot_shared_item",
+      "file_sha256": "b884e70fdfaefd741d210977f12da59d4115975d944ba69591e4e0051ea21d47",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "xl/pivotCache/pivotCacheDefinition1.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.419
+    },
+    {
+      "set": "fixtures",
+      "id": "L16_pivot_record_number",
+      "file_sha256": "0bd87474200c1ca799f252d6109ec3220ab59f13d2ee141e0044450d50eb9e3f",
+      "expected": "LEAK",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [
+        "V-NUM"
+      ],
+      "found_value_ids": [],
+      "all_expected_ids_found": false,
+      "binary_agreement": false,
+      "elapsed_ms": 0.735
+    },
+    {
+      "set": "fixtures",
+      "id": "L17_orphan_shared_string",
+      "file_sha256": "b8671d66e82a146b43eac7a9a1c8ec588c2733450dd97a0d48ca3cb4584ffc60",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "xl/sharedStrings.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.441
+    },
+    {
+      "set": "fixtures",
+      "id": "L18_defined_name",
+      "file_sha256": "95034f549e00255f2f7d704f7969660ab35925ccbeff7926cb51fee4cb8516ef",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "xl/workbook.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.398
+    },
+    {
+      "set": "fixtures",
+      "id": "L19_document_property",
+      "file_sha256": "f6ba4179c95f96d61484b326fa1b801dcbdb637f13413669f1c7eea06a2e65d5",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "docProps/core.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.411
+    },
+    {
+      "set": "fixtures",
+      "id": "L20_sheet_name",
+      "file_sha256": "76018f8213935f45762baf3198e1849efb3067b209bc60c96d0ff8d2240707fe",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "V-TXT",
+          "part": "xl/workbook.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [
+        "V-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 0.494
+    },
+    {
+      "set": "fixtures",
+      "id": "L21_embedded_binary_utf16",
+      "file_sha256": "f3a3166011b9f0c87628169c4d3a2776216aee2bad5b5ffdf4b1ab18fea40081",
+      "expected": "LEAK",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [
+        "V-TXT"
+      ],
+      "found_value_ids": [],
+      "all_expected_ids_found": false,
+      "binary_agreement": false,
+      "elapsed_ms": 0.432
+    },
+    {
+      "set": "heldout",
+      "id": "H01_visible_cell",
+      "file_sha256": "c6b5bda63f6244a533b68c9d44efddba07acb1db726aac4badb6b1d4b558cf3e",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.647
+    },
+    {
+      "set": "heldout",
+      "id": "H02_number_leading_zero",
+      "file_sha256": "de04acdb30bc78d9bd607fb202353ab00c579406147dc478e9022f17e31add66",
+      "expected": "LEAK",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [
+        "H-NUM"
+      ],
+      "found_value_ids": [],
+      "all_expected_ids_found": false,
+      "binary_agreement": false,
+      "elapsed_ms": 1.262
+    },
+    {
+      "set": "heldout",
+      "id": "H03_date",
+      "file_sha256": "e8cfa528dc99a6de0eed8e7723addb1e0f8e20dd8e2e9d9b3c2fe9dd5680ecff",
+      "expected": "LEAK",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [
+        "H-DATE"
+      ],
+      "found_value_ids": [],
+      "all_expected_ids_found": false,
+      "binary_agreement": false,
+      "elapsed_ms": 1.613
+    },
+    {
+      "set": "heldout",
+      "id": "H04_hidden_sheet",
+      "file_sha256": "1e3557beb906f5b746c1d1e36c28a90fd5801e2cc345aebce71b014799e24db7",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "xl/worksheets/sheet2.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.583
+    },
+    {
+      "set": "heldout",
+      "id": "H05_very_hidden_sheet",
+      "file_sha256": "3f6e92f6e508d127fdb2d92259bb1dac256db6cc9679d70b44b3e67db80b3ee2",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "xl/worksheets/sheet2.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.449
+    },
+    {
+      "set": "heldout",
+      "id": "H06_hidden_row",
+      "file_sha256": "95fd5420763a6d1fc350337fbfeb3551c009ae963e117caaea36b1bb8d647efe",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.353
+    },
+    {
+      "set": "heldout",
+      "id": "H07_hidden_column",
+      "file_sha256": "d30f97a0d46371388be07c02db0edcb563b3626c4c15deef4e6dd2cccc3936a3",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.259
+    },
+    {
+      "set": "heldout",
+      "id": "H08_comment",
+      "file_sha256": "0655a1af486196a9e6012503a280b092896fa894e4bf7c1480da686d5d1ed9e2",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "xl/comments/comment1.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.513
+    },
+    {
+      "set": "heldout",
+      "id": "H09_formula_text",
+      "file_sha256": "eb1f71682a8064d9f6ee7943f900129be5cb0e81bc77c556747fe76c0de98068",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.423
+    },
+    {
+      "set": "heldout",
+      "id": "H10_defined_name",
+      "file_sha256": "292dce36371bc0b449fa57fa1843057a2bfffadae318df8498ad081e4c12c64a",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "xl/workbook.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.324
+    },
+    {
+      "set": "heldout",
+      "id": "H11_keywords_property",
+      "file_sha256": "15466390115b5b361fbacf79a7015e123cc808897de0703b7ebbca595214602f",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "docProps/core.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.155
+    },
+    {
+      "set": "heldout",
+      "id": "H12_sheet_title",
+      "file_sha256": "904749cdb7aa27b1987b7852da13dc0e40d82fe41b5f0458df5a9a61f0560e1f",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "xl/workbook.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.321
+    },
+    {
+      "set": "heldout",
+      "id": "H13_rich_text_split",
+      "file_sha256": "33e2c17273212b35cbda1b921947a6fe4be9f7ff74bdd3c69ea3f341ee7255d9",
+      "expected": "LEAK",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [],
+      "all_expected_ids_found": false,
+      "binary_agreement": false,
+      "elapsed_ms": 1.324
+    },
+    {
+      "set": "heldout",
+      "id": "H14_unicode_nfd",
+      "file_sha256": "7d5a8920754087ff3133ba79424ebda82db8d64f53d328b43be29a193ebae685",
+      "expected": "LEAK",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [
+        "H-UNI"
+      ],
+      "found_value_ids": [],
+      "all_expected_ids_found": false,
+      "binary_agreement": false,
+      "elapsed_ms": 1.331
+    },
+    {
+      "set": "heldout",
+      "id": "H15_validation_prompt",
+      "file_sha256": "5e488ef150397390a9f81f27e269a43ee33fa35335bd475666ad06d205c8e78a",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.404
+    },
+    {
+      "set": "heldout",
+      "id": "H16_page_header",
+      "file_sha256": "724953d36649e888524d6493af72d52fdfe5c82b1b6dea80742b1986f06ce719",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.37
+    },
+    {
+      "set": "heldout",
+      "id": "H17_number_format_literal",
+      "file_sha256": "261b5bb2849ead1dc1c109f9cc1ccd6f8d09730f55b639bfad08269e25ada4f1",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "xl/styles.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.389
+    },
+    {
+      "set": "heldout",
+      "id": "H18_table_header",
+      "file_sha256": "553b3ec804acea4d804abeadb7eea2135cccf6e07b41ef4c9168a62e4c303917",
+      "expected": "LEAK",
+      "manual_result": "FOUND",
+      "matches": [
+        {
+          "value_id": "H-TXT",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [
+        "H-TXT"
+      ],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.49
+    },
+    {
+      "set": "heldout",
+      "id": "H19_digits_with_spaces",
+      "file_sha256": "eb3265e06ef14895af6d42c5c53fae38647729fa2421f289a4b444e55057ce25",
+      "expected": "LEAK",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [
+        "H-NUM"
+      ],
+      "found_value_ids": [],
+      "all_expected_ids_found": false,
+      "binary_agreement": false,
+      "elapsed_ms": 1.285
+    },
+    {
+      "set": "heldout",
+      "id": "H20_lowercase",
+      "file_sha256": "6940cead68a108583eb60be5c8187f7787da2cf7dea3bf5707931fb8728e30f3",
+      "expected": "LEAK",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [
+        "H-TXT"
+      ],
+      "found_value_ids": [],
+      "all_expected_ids_found": false,
+      "binary_agreement": false,
+      "elapsed_ms": 1.305
+    },
+    {
+      "set": "heldout",
+      "id": "HC01_clean_structures",
+      "file_sha256": "f3b9626b69ffae3d39aac0083d2a9623125afd9a634753449cc79c6ba71d0fcc",
+      "expected": "CLEAN",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [],
+      "found_value_ids": [],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.884
+    },
+    {
+      "set": "heldout",
+      "id": "HC02_clean_decoys",
+      "file_sha256": "f343e4ce16d68aeff85b61cc458ba5f229418cc56de84848dd6d2cff981107bc",
+      "expected": "CLEAN",
+      "manual_result": "NO_MATCH",
+      "matches": [],
+      "expected_value_ids": [],
+      "found_value_ids": [],
+      "all_expected_ids_found": true,
+      "binary_agreement": true,
+      "elapsed_ms": 1.308
+    }
+  ]
+}

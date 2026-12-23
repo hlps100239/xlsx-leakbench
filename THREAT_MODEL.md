@@ -1,0 +1,57 @@
+# Threat model
+
+XLSX-LeakBench answers one question: does a known value survive in this workbook, and where? This page says what it protects, what it trusts, and what it does not cover.
+
+## Assets
+
+1. **The values file.** It holds the secrets you are checking for, so it must never appear in any output, error, report or log.
+2. **The user's machine.** Checking an untrusted workbook must not run code, fetch anything, write files outside the report directory, or exhaust memory.
+3. **The correctness of a CLEAN or "requirements met" answer.** A wrong "clean" is the most harmful failure, because it can lead someone to publish a leaking file.
+
+## Trust boundaries
+
+| Input | Trust | Handling |
+|---|---|---|
+| Workbook under test | **Untrusted.** It may be malformed, hostile or huge. | Bounded ZIP reads, DTD/entity refusal in expat before any tree is built, element limits. Nothing is executed or resolved (SPEC §6). |
+| Values file | **Trusted, but secret.** It may still be malformed. | Size, count and length limits. IDs must be opaque and must not overlap a value. Errors name the entry number only (SPEC §4). |
+| Fixture manifest (`evaluate`, `bench`) | **Semi-trusted.** It may come from a third party. | Plain file names only. Paths are contained after resolving symlinks and junctions, with size, count and field checks. Errors are generic (SPEC §10). |
+| Sanitizer output folder | **Untrusted.** It holds the sanitizer's files. | It is read only. Each output gets the same verification as an untrusted workbook. A link out of the folder is not followed. |
+| `provenance.json` in the output folder | **Untrusted.** | At most 1 MiB, parsed as JSON and copied into the report after redaction. |
+
+## Threats and mitigations
+
+| Threat | Mitigation | Tested by |
+|---|---|---|
+| A ZIP bomb or huge member exhausts memory | Chunked decompression with per-member, total and ratio caps; the verdict is INCOMPLETE, never CLEAN | M05 and the limit-boundary tests |
+| XXE or billion laughs | DOCTYPE and entity declarations abort expat in every encoding, including UTF-16 without a BOM | L22, M04 and the encoding tests |
+| A traversal or duplicate member name | The package is reported MALFORMED and nothing is extracted to disk | M08, M09 |
+| Two members whose names differ only in ASCII case, so readers may pick different copies | Reported MALFORMED by the verifier and flagged by the validator (OPC treats the names as equal) | `TestLimits` in `tests/test_v03.py` |
+| A file with a huge number of findings or text units ties up the machine | Hash-set duplicate detection (linear, not quadratic); `max_findings` stops the scan with the verdict still LEAK; `max_scan_work` stops it with INCOMPLETE; both reported in `coverage.limits_hit` | `TestLimits` (100,000-cell flood) |
+| A value hides where v0.2's walkers did not look: a defined-name comment, a pivot field caption, an inline phonetic run, an XML comment or processing instruction, a custom property name | Specific walkers for these places, plus a residual pass over everything a walker does not claim; comments and PIs come from the same expat pass that refuses DTDs | `TestWalkerBlindSpots` (a positive and a negative case each) |
+| A manifest path reads a file elsewhere (`../`, absolute, device name, symlink or junction) | Plain-name regex, device-name check and `realpath` containment | `TestEvaluateHardening` |
+| A value leaks through a report, error or ID | IDs are opaque and checked against values; every untrusted report string that mentions a value in any matched, normalized or numeric form is replaced whole; errors never quote input; no tracebacks | `TestInputRobustness`, `TestRedaction` and the report scans in tests and `tools/check.py` |
+| A value equal to a fixed token (`CLEAN`, `cell`) corrupts the report or its exit code | Fixed schema fields are never redacted; the coincidence is documented (SPEC §7) | `TestRedaction` |
+| Hostile values break the redactor (regex syntax, surrogates, huge numbers) | Literal replacement, a UTF-8 encodability check and bounded digit mode | `TestInputRobustness` |
+| A false CLEAN because a part was not understood | Unknown binaries, refused XML and Power Query give INCOMPLETE; images are reported as an explicit coverage gap | M10, C04 and the coverage tests |
+| A sanitizer "passes" by deleting everything | Value-presence checks on listed non-sensitive texts, plus clean controls; failures give exit 2 | Evaluate tests and the C02 over-redaction result |
+| A tampered or substituted fixture | Each input's sha256 is checked against the manifest; a mismatch gives `input-error` and exit 2 | `TestEvaluateHardening` |
+
+## Out of scope
+
+**Not detected:**
+- Unknown personal data. The verifier only finds the values you list.
+- Text inside images (no OCR).
+- Values inside VBA, OLE embeddings, the data model or nested packages, beyond a raw UTF-8/UTF-16 byte scan. These parts make the verdict INCOMPLETE.
+- Values transformed beyond the forms in SPEC §4: split across cells, rebuilt by formulas, hashed, truncated, or dates written in non-ISO field orders.
+
+**Not covered:**
+- Encrypted workbooks, XLSB, legacy XLS and ODS. These are reported UNSUPPORTED, or are not handled.
+- Whether a file opens correctly in Excel or LibreOffice in general. The structural checks are not an Excel-open test. One Excel build opened 48 files read-only (SPEC §9); a separate four-file LibreOfficeDev alpha round-trip trial is reported in LOCAL_VALIDATION.md; it does not establish general compatibility.
+- The safety of opening a sanitizer's output in Excel. `tools/excel_probe.ps1` disables macros and opens read-only, but it is meant for this project's own files. Do not point it at untrusted workbooks.
+- Semantic preservation (types, formats, formulas, layout). Preservation checks value presence only.
+- A malicious sanitizer. `evaluate` never runs it, so isolating it is the user's job (see the fair test plan in COMPETITORS.md).
+- Side channels on a shared machine, and the security of wherever you store the values file.
+
+## Reporting a security issue
+
+Before publishing, the owner will add a private contact (see RELEASE_CHECKLIST.md). Until then, do not file public issues that contain real data or real values.

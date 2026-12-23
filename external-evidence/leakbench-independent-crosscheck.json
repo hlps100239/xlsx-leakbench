@@ -1,0 +1,242 @@
+[
+  {
+    "dataset": "original",
+    "fixture": "comment",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "original",
+    "fixture": "control",
+    "exact_marker_present": false,
+    "leakbench_verdict": "CLEAN",
+    "findings": 0,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "original",
+    "fixture": "defined_name",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "original",
+    "fixture": "formula",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "original",
+    "fixture": "hidden_row",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "original",
+    "fixture": "hidden_sheet",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "original",
+    "fixture": "metadata",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "original",
+    "fixture": "visible",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "latenspect-0.14.0",
+    "fixture": "comment",
+    "exact_marker_present": false,
+    "leakbench_verdict": "CLEAN",
+    "findings": 0,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "latenspect-0.14.0",
+    "fixture": "control",
+    "exact_marker_present": false,
+    "leakbench_verdict": "CLEAN",
+    "findings": 0,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "latenspect-0.14.0",
+    "fixture": "defined_name",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "latenspect-0.14.0",
+    "fixture": "formula",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "latenspect-0.14.0",
+    "fixture": "hidden_row",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "latenspect-0.14.0",
+    "fixture": "hidden_sheet",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "latenspect-0.14.0",
+    "fixture": "metadata",
+    "exact_marker_present": false,
+    "leakbench_verdict": "CLEAN",
+    "findings": 0,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "latenspect-0.14.0",
+    "fixture": "visible",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "data-deidentification",
+    "fixture": "comment",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "data-deidentification",
+    "fixture": "control",
+    "exact_marker_present": false,
+    "leakbench_verdict": "CLEAN",
+    "findings": 0,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "data-deidentification",
+    "fixture": "defined_name",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "data-deidentification",
+    "fixture": "formula",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "data-deidentification",
+    "fixture": "hidden_row",
+    "exact_marker_present": false,
+    "leakbench_verdict": "CLEAN",
+    "findings": 0,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "data-deidentification",
+    "fixture": "hidden_sheet",
+    "exact_marker_present": false,
+    "leakbench_verdict": "CLEAN",
+    "findings": 0,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "data-deidentification",
+    "fixture": "metadata",
+    "exact_marker_present": true,
+    "leakbench_verdict": "LEAK",
+    "findings": 1,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  },
+  {
+    "dataset": "data-deidentification",
+    "fixture": "visible",
+    "exact_marker_present": false,
+    "leakbench_verdict": "CLEAN",
+    "findings": 0,
+    "matches_independent_exact_check": true,
+    "coverage_gaps": 0,
+    "not_inspected": 0
+  }
+]

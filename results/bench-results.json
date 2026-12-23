@@ -1,0 +1,850 @@
+{
+  "tool_version": "0.3.0",
+  "fixture_set": "main",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "summary": {
+    "fixtures": 36,
+    "leakbench_verdicts_ok": 36,
+    "leakbench_locations_found": 23,
+    "locations_expected": 23,
+    "leakbench_unexpected_findings": 0,
+    "leakbench_attr_mismatches": 0,
+    "naive_grep_ok": 21,
+    "naive_grep_false_clean": 14,
+    "opc_pass": 26,
+    "opc_checked": 26,
+    "sha256_ok": 36,
+    "all_expected": true
+  },
+  "rows": [
+    {
+      "id": "C01_clean_basic",
+      "category": "control",
+      "expected": "CLEAN",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "CLEAN",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": true
+      }
+    },
+    {
+      "id": "C02_clean_decoys",
+      "category": "control",
+      "expected": "CLEAN",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "CLEAN",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": false
+      }
+    },
+    {
+      "id": "C03_clean_structures",
+      "category": "control",
+      "expected": "CLEAN",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "CLEAN",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": true
+      }
+    },
+    {
+      "id": "C04_clean_image_gap",
+      "category": "control",
+      "expected": "CLEAN",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "CLEAN",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 1
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": true
+      }
+    },
+    {
+      "id": "L01_shared_string",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L02_inline_string",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L03_number_leading_zero",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "L04_date_serial",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "L05_rich_text_split",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "L06_xml_escaped",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "L07_fullwidth_digits",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "L08_hidden_sheet",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L09_very_hidden_sheet",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L10_hidden_row",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L11_hidden_column",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L12_comment",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L13_formula_text",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L14_formula_cache",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L15_pivot_shared_item",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L16_pivot_record_number",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 2,
+        "expected": 2,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "L17_orphan_shared_string",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L18_defined_name",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L19_document_property",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L20_sheet_name",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "L21_embedded_binary_utf16",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 1,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "L22_dtd_entity_literal",
+      "category": "adversarial",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "n/a",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 1,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "M01_not_zip",
+      "category": "malformed",
+      "expected": "MALFORMED",
+      "sha256_ok": true,
+      "opc_check": "n/a",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "MALFORMED",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "ERROR",
+        "ok": true
+      }
+    },
+    {
+      "id": "M02_truncated_zip",
+      "category": "malformed",
+      "expected": "MALFORMED",
+      "sha256_ok": true,
+      "opc_check": "n/a",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "MALFORMED",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "ERROR",
+        "ok": true
+      }
+    },
+    {
+      "id": "M03_missing_workbook",
+      "category": "malformed",
+      "expected": "MALFORMED",
+      "sha256_ok": true,
+      "opc_check": "n/a",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "MALFORMED",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "M04_dtd_entity_split",
+      "category": "adversarial",
+      "expected": "INCOMPLETE",
+      "sha256_ok": true,
+      "opc_check": "n/a",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "INCOMPLETE",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 1,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "M05_zip_bomb",
+      "category": "resource",
+      "expected": "INCOMPLETE",
+      "sha256_ok": true,
+      "opc_check": "n/a",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "INCOMPLETE",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 1,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "M06_ole_container",
+      "category": "unsupported",
+      "expected": "UNSUPPORTED",
+      "sha256_ok": true,
+      "opc_check": "n/a",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "UNSUPPORTED",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "ERROR",
+        "ok": true
+      }
+    },
+    {
+      "id": "M07_xlsb",
+      "category": "unsupported",
+      "expected": "UNSUPPORTED",
+      "sha256_ok": true,
+      "opc_check": "n/a",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "UNSUPPORTED",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 1,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "M08_duplicate_member",
+      "category": "malformed",
+      "expected": "MALFORMED",
+      "sha256_ok": true,
+      "opc_check": "n/a",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "MALFORMED",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "M09_traversal_name",
+      "category": "malformed",
+      "expected": "MALFORMED",
+      "sha256_ok": true,
+      "opc_check": "n/a",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "MALFORMED",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "M10_unknown_binary",
+      "category": "coverage",
+      "expected": "INCOMPLETE",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "INCOMPLETE",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 1,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "tool_version": "0.2.0",
+  "fixture_set": "excel",
+  "python": "3.11.9",
+  "platform": "Windows-10",
+  "summary": {
+    "fixtures": 2,
+    "leakbench_verdicts_ok": 2,
+    "leakbench_locations_found": 0,
+    "locations_expected": 1,
+    "leakbench_unexpected_findings": 1,
+    "leakbench_attr_mismatches": 0,
+    "naive_grep_ok": 2,
+    "naive_grep_false_clean": 0,
+    "opc_pass": 2,
+    "opc_checked": 2,
+    "sha256_ok": 2,
+    "all_expected": false
+  },
+  "rows": [
+    {
+      "id": "E01_pivot_cache_marker",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 1,
+        "missing": [
+          [
+            "E-TXT",
+            "pivot-cache-shared-item",
+            "xl/pivotCache/pivotCacheDefinition1.xml",
+            "field2/item1"
+          ]
+        ],
+        "unexpected": [
+          [
+            "E-TXT",
+            "pivot-cache-record",
+            "xl/pivotCache/pivotCacheRecords1.xml",
+            "record1/field2"
+          ]
+        ],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "EC01_pivot_clean",
+      "category": "control",
+      "expected": "CLEAN",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "CLEAN",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": true
+      }
+    }
+  ]
+}

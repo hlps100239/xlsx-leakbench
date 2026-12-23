@@ -1,0 +1,365 @@
+{
+  "method": "same unchanged source function and matcher; independent exact ASCII byte membership oracle",
+  "results": [
+    {
+      "group": "input",
+      "file": "comment.xlsx",
+      "sha256": "e09e8ca1a990784add42576f69083f9eb36af689348da04a83461f1e04cd9e84",
+      "oracle": [
+        "comment"
+      ],
+      "found": [
+        "comment"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "comment",
+          "part": "xl/comments/comment1.xml"
+        }
+      ]
+    },
+    {
+      "group": "input",
+      "file": "control.xlsx",
+      "sha256": "401c588479b44fd71b8e14cd67d5c19fade1f5fa80edc0e3de9695b2c1d21bae",
+      "oracle": [],
+      "found": [],
+      "agreement": true,
+      "parts": []
+    },
+    {
+      "group": "input",
+      "file": "defined_name.xlsx",
+      "sha256": "28a85012e93c21546b5eabac64f44cc727703ebaae2b12eaea407699a5ebbaa8",
+      "oracle": [
+        "defined_name"
+      ],
+      "found": [
+        "defined_name"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "defined_name",
+          "part": "xl/workbook.xml"
+        }
+      ]
+    },
+    {
+      "group": "input",
+      "file": "formula.xlsx",
+      "sha256": "53845e700ea1b4a9a28ac7198437c371c3cc2199c0fbf3c7bf1475a3e4e1f224",
+      "oracle": [
+        "formula"
+      ],
+      "found": [
+        "formula"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "formula",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ]
+    },
+    {
+      "group": "input",
+      "file": "hidden_row.xlsx",
+      "sha256": "c1ddde73bcfa0f2c1e56d489bd7055deab938e9fcbf5f26ab182cc3fa8f4a98d",
+      "oracle": [
+        "hidden_row"
+      ],
+      "found": [
+        "hidden_row"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "hidden_row",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ]
+    },
+    {
+      "group": "input",
+      "file": "hidden_sheet.xlsx",
+      "sha256": "1ec52a1494382a4a9a5261c69759a2eb86c5ac0ac74312b9011e19efa6af12aa",
+      "oracle": [
+        "hidden_sheet"
+      ],
+      "found": [
+        "hidden_sheet"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "hidden_sheet",
+          "part": "xl/worksheets/sheet2.xml"
+        }
+      ]
+    },
+    {
+      "group": "input",
+      "file": "metadata.xlsx",
+      "sha256": "ff32afed6ea466cb8ddf121fbcb51ef4c71669525eddd8480d2ceb7b38bb176b",
+      "oracle": [
+        "metadata"
+      ],
+      "found": [
+        "metadata"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "metadata",
+          "part": "docProps/core.xml"
+        }
+      ]
+    },
+    {
+      "group": "input",
+      "file": "visible.xlsx",
+      "sha256": "03c18b1459e8f3b1394de6f4f9bd2fcfe65cdef3805fe518b4e83017a5ceb56b",
+      "oracle": [
+        "visible"
+      ],
+      "found": [
+        "visible"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "visible",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ]
+    },
+    {
+      "group": "latenspect",
+      "file": "comment.xlsx",
+      "sha256": "897ba1af74cb049f6374e2d8120bc1a93d0fb1afd3f352b26c332f414aea3ece",
+      "oracle": [],
+      "found": [],
+      "agreement": true,
+      "parts": []
+    },
+    {
+      "group": "latenspect",
+      "file": "control.xlsx",
+      "sha256": "26505c45d14daa48b32a381cfcd655df20a89d04671748c1b99bdc1955013a9f",
+      "oracle": [],
+      "found": [],
+      "agreement": true,
+      "parts": []
+    },
+    {
+      "group": "latenspect",
+      "file": "defined_name.xlsx",
+      "sha256": "3ff8b6f454ae6c95ffb94b38345958a408b89a2ba152caca22667c48c1d2ebd1",
+      "oracle": [
+        "defined_name"
+      ],
+      "found": [
+        "defined_name"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "defined_name",
+          "part": "xl/workbook.xml"
+        }
+      ]
+    },
+    {
+      "group": "latenspect",
+      "file": "formula.xlsx",
+      "sha256": "276c812bfee3d3a0717ea078d2a581391e70eec3c8080d6c822de24a326abdf2",
+      "oracle": [
+        "formula"
+      ],
+      "found": [
+        "formula"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "formula",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ]
+    },
+    {
+      "group": "latenspect",
+      "file": "hidden_row.xlsx",
+      "sha256": "5adb19108a546b11ca4dbb13d1eeacc0fcb84520c030cd3e303e3d1dbfd30fda",
+      "oracle": [
+        "hidden_row"
+      ],
+      "found": [
+        "hidden_row"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "hidden_row",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ]
+    },
+    {
+      "group": "latenspect",
+      "file": "hidden_sheet.xlsx",
+      "sha256": "eaa416c6c0e84c7e1fdeb82f30a3d6b0fe9eb0e7e220dc95f74691cc03072d56",
+      "oracle": [
+        "hidden_sheet"
+      ],
+      "found": [
+        "hidden_sheet"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "hidden_sheet",
+          "part": "xl/worksheets/sheet2.xml"
+        }
+      ]
+    },
+    {
+      "group": "latenspect",
+      "file": "metadata.xlsx",
+      "sha256": "8d847926386d833a2ab328e200c71759fb8854ef487d685a919e6126b3fca581",
+      "oracle": [],
+      "found": [],
+      "agreement": true,
+      "parts": []
+    },
+    {
+      "group": "latenspect",
+      "file": "visible.xlsx",
+      "sha256": "91c3baf7273f77e3f71e9bf3af2910e3f5316853e10642791d0c28671fe88fd6",
+      "oracle": [
+        "visible"
+      ],
+      "found": [
+        "visible"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "visible",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ]
+    },
+    {
+      "group": "deid",
+      "file": "comment.xlsx",
+      "sha256": "a5dad1787c407208f0a317e6e30f74bffc1330bd4785248d66bfd77ce8c2ec46",
+      "oracle": [
+        "comment"
+      ],
+      "found": [
+        "comment"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "comment",
+          "part": "xl/comments/comment1.xml"
+        }
+      ]
+    },
+    {
+      "group": "deid",
+      "file": "control.xlsx",
+      "sha256": "854d16b55ca9bf0c648ae5a1ae43c930ce5b9294a7ca5db372c3a3287be5e43c",
+      "oracle": [],
+      "found": [],
+      "agreement": true,
+      "parts": []
+    },
+    {
+      "group": "deid",
+      "file": "defined_name.xlsx",
+      "sha256": "cfdf0d0b497d2a59bf1478b90ac57809c72fda622d4467dfed0e6cd5a2a8596b",
+      "oracle": [
+        "defined_name"
+      ],
+      "found": [
+        "defined_name"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "defined_name",
+          "part": "xl/workbook.xml"
+        }
+      ]
+    },
+    {
+      "group": "deid",
+      "file": "formula.xlsx",
+      "sha256": "09cf09a748b8311e5bd60da69afd03646a87def6a1277f08282e1c02a82b2398",
+      "oracle": [
+        "formula"
+      ],
+      "found": [
+        "formula"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "formula",
+          "part": "xl/worksheets/sheet1.xml"
+        }
+      ]
+    },
+    {
+      "group": "deid",
+      "file": "hidden_row.xlsx",
+      "sha256": "f29f1fad507e5b94eb149adffafcbd3fcedcd7507b9cd979ab6987ed1c5f75b1",
+      "oracle": [],
+      "found": [],
+      "agreement": true,
+      "parts": []
+    },
+    {
+      "group": "deid",
+      "file": "hidden_sheet.xlsx",
+      "sha256": "35f9c1a60ef6b61eb185bbd3bd4caf4d318ae24c6ddda08492a265c4b57f338f",
+      "oracle": [],
+      "found": [],
+      "agreement": true,
+      "parts": []
+    },
+    {
+      "group": "deid",
+      "file": "metadata.xlsx",
+      "sha256": "99a73b4ab3ce523a98eeb775760c9e7b758e367ae922177bbaca8e31121cfa3b",
+      "oracle": [
+        "metadata"
+      ],
+      "found": [
+        "metadata"
+      ],
+      "agreement": true,
+      "parts": [
+        {
+          "id": "metadata",
+          "part": "docProps/core.xml"
+        }
+      ]
+    },
+    {
+      "group": "deid",
+      "file": "visible.xlsx",
+      "sha256": "7b0814e617396ac60ef22dae0d494b6fe9b3dbdf2b74ebe838b8765420557886",
+      "oracle": [],
+      "found": [],
+      "agreement": true,
+      "parts": []
+    }
+  ]
+}

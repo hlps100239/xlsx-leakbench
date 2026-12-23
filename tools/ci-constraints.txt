@@ -1,0 +1,6 @@
+# Superseded version reference. CI uses ci-build-requirements.txt and ci-dev-requirements.txt
+# with verified SHA-256 hashes. This file is kept for the previous build configuration.
+setuptools==80.9.0
+build==1.2.2.post1
+openpyxl==3.1.5
+et_xmlfile==2.0.0

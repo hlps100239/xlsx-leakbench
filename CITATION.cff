@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, please cite the specific version and fixture manifest hash."
+title: "XLSX-LeakBench"
+type: software
+authors:
+  - name: "XLSX-LeakBench contributors"
+version: 0.3.0
+license: MIT
+repository-code: "https://github.com/hlps100239/xlsx-leakbench"
+abstract: "A synthetic benchmark and known-value residual-data verifier for XLSX workbooks."
+keywords:
+  - privacy
+  - spreadsheets
+  - redaction verification
+  - benchmark

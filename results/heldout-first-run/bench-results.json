@@ -1,0 +1,668 @@
+{
+  "tool_version": "0.1.0",
+  "run_at": "2026-12-22T13:13:46+00:00",
+  "python": "3.11.9",
+  "platform": "Windows-10",
+  "summary": {
+    "fixtures": 22,
+    "leakbench_verdicts_ok": 22,
+    "leakbench_locations_found": 11,
+    "locations_expected": 21,
+    "leakbench_unexpected_findings": 10,
+    "leakbench_attr_mismatches": 0,
+    "naive_grep_ok": 16,
+    "naive_grep_false_clean": 6,
+    "opc_pass": 22,
+    "opc_checked": 22,
+    "sha256_ok": 22,
+    "all_expected": false
+  },
+  "rows": [
+    {
+      "id": "H01_shared_string",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 1,
+        "missing": [
+          [
+            "H-TXT",
+            "shared-string",
+            "xl/sharedStrings.xml",
+            "sheet1!A5"
+          ]
+        ],
+        "unexpected": [
+          [
+            "H-TXT",
+            "inline-string",
+            "xl/worksheets/sheet1.xml",
+            "A5"
+          ]
+        ],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H02_number_leading_zero",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "H03_date",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "H04_hidden_sheet",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 1,
+        "missing": [
+          [
+            "H-TXT",
+            "shared-string",
+            "xl/sharedStrings.xml",
+            "sheet2!A1"
+          ]
+        ],
+        "unexpected": [
+          [
+            "H-TXT",
+            "inline-string",
+            "xl/worksheets/sheet2.xml",
+            "A1"
+          ]
+        ],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H05_very_hidden_sheet",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 1,
+        "missing": [
+          [
+            "H-TXT",
+            "shared-string",
+            "xl/sharedStrings.xml",
+            "sheet2!A1"
+          ]
+        ],
+        "unexpected": [
+          [
+            "H-TXT",
+            "inline-string",
+            "xl/worksheets/sheet2.xml",
+            "A1"
+          ]
+        ],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H06_hidden_row",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 1,
+        "missing": [
+          [
+            "H-TXT",
+            "shared-string",
+            "xl/sharedStrings.xml",
+            "sheet1!A7"
+          ]
+        ],
+        "unexpected": [
+          [
+            "H-TXT",
+            "inline-string",
+            "xl/worksheets/sheet1.xml",
+            "A7"
+          ]
+        ],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H07_hidden_column",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 1,
+        "missing": [
+          [
+            "H-TXT",
+            "shared-string",
+            "xl/sharedStrings.xml",
+            "sheet1!D2"
+          ]
+        ],
+        "unexpected": [
+          [
+            "H-TXT",
+            "inline-string",
+            "xl/worksheets/sheet1.xml",
+            "D2"
+          ]
+        ],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H08_comment",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H09_formula_text",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H10_defined_name",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H11_keywords_property",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H12_sheet_title",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H13_rich_text_split",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 1,
+        "missing": [
+          [
+            "H-TXT",
+            "shared-string",
+            "xl/sharedStrings.xml",
+            "sheet1!A5"
+          ]
+        ],
+        "unexpected": [
+          [
+            "H-TXT",
+            "inline-string",
+            "xl/worksheets/sheet1.xml",
+            "A5"
+          ]
+        ],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "H14_unicode_nfd",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 1,
+        "missing": [
+          [
+            "H-UNI",
+            "shared-string",
+            "xl/sharedStrings.xml",
+            "sheet1!A5"
+          ]
+        ],
+        "unexpected": [
+          [
+            "H-UNI",
+            "inline-string",
+            "xl/worksheets/sheet1.xml",
+            "A5"
+          ]
+        ],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "H15_validation_prompt",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H16_page_header",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H17_number_format_literal",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H18_table_header",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 2,
+        "missing": [
+          [
+            "H-TXT",
+            "shared-string",
+            "xl/sharedStrings.xml",
+            "sheet1!C1"
+          ]
+        ],
+        "unexpected": [
+          [
+            "H-TXT",
+            "inline-string",
+            "xl/worksheets/sheet1.xml",
+            "C1"
+          ]
+        ],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "H19_digits_with_spaces",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 1,
+        "missing": [
+          [
+            "H-NUM",
+            "shared-string",
+            "xl/sharedStrings.xml",
+            "sheet1!A5"
+          ]
+        ],
+        "unexpected": [
+          [
+            "H-NUM",
+            "inline-string",
+            "xl/worksheets/sheet1.xml",
+            "A5"
+          ]
+        ],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "H20_lowercase",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 1,
+        "missing": [
+          [
+            "H-TXT",
+            "shared-string",
+            "xl/sharedStrings.xml",
+            "sheet1!A5"
+          ]
+        ],
+        "unexpected": [
+          [
+            "H-TXT",
+            "inline-string",
+            "xl/worksheets/sheet1.xml",
+            "A5"
+          ]
+        ],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": false
+      }
+    },
+    {
+      "id": "HC01_clean_structures",
+      "category": "control",
+      "expected": "CLEAN",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "CLEAN",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": true
+      }
+    },
+    {
+      "id": "HC02_clean_decoys",
+      "category": "control",
+      "expected": "CLEAN",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "CLEAN",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": true
+      }
+    }
+  ]
+}

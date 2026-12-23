@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-23",
+  "scope": "Archived project-owned Python package sources, tests, and developer tools only; SHA-256 of exact archive member bytes. This is not evidence of legal ownership by itself.",
+  "snapshots": [
+    {
+      "label": "0.1 initial snapshot",
+      "archive_basename": "v1-2026-12-22.zip",
+      "archive_sha256": "3a7dca9b1491888a38d08d1d34c4b7c99838e7e86bbc753576d6ef8887828011",
+      "source_files": {
+        "leakbench/__init__.py": "b15cb053f90a6a255ea2f50bf89218058d2d16123c19dd56c9468a752fcf203e",
+        "leakbench/__main__.py": "78c67a14ff0abcf1dc0460d14e2252fa2abb3b94dedf8c1be04c697bf0f3547a",
+        "leakbench/bench.py": "8481aaaa50dfa3d0651c0264c0e6c1672aa1427309f4939a8e4b64eae2327145",
+        "leakbench/fixtures.py": "46ef443a7fd9c47bf32f2dedb4bfb321fa18e27d9fe1c3e5c008d3b1f4a7b048",
+        "leakbench/verify.py": "b8cadddfe0735ea2797a2a9d3fac3bada25e914e9c76ea0a8825239b23abca5d",
+        "leakbench/xlsxpkg.py": "14f3d40f0e7e52ee0e410599a25278278a0d62fec7e1e7f8f8e1606cdfa3b3ee",
+        "tests/spec_check.py": "220a4f806201471db035c65abde5fbf7a113698cb7048990f45f42f180dfd5de",
+        "tests/test_leakbench.py": "dd40c42f0dd3d808b70d147c141824325019eb0adf68e6a72bf5aa6203e32c98"
+      },
+      "changed_from_previous": {
+        "added": [
+          "leakbench/__init__.py",
+          "leakbench/__main__.py",
+          "leakbench/bench.py",
+          "leakbench/fixtures.py",
+          "leakbench/verify.py",
+          "leakbench/xlsxpkg.py",
+          "tests/spec_check.py",
+          "tests/test_leakbench.py"
+        ],
+        "modified": [],
+        "removed": []
+      }
+    },
+    {
+      "label": "0.2 candidate",
+      "archive_basename": "XLSX-LeakBench-0.2.0-release-candidate.zip",
+      "archive_sha256": "2787642bf8529789c131f0b0c7895fd1bd16cc922f2e13457c2ed208c3a1dfbd",
+      "source_files": {
+        "leakbench/__init__.py": "42fb35e3afb8adfe279567f94e8c9a31cf6ce5d2605e6013f582583a19ef8603",
+        "leakbench/__main__.py": "d7e0ec00f5eb1e9effad08fe19eb6d25a966ecd9ff1cfb63decdbafb6b5c50de",
+        "leakbench/bench.py": "a8efdc7bd3ef70759ffd83d11136bec44778025522acba35eeba5eb5a44f08c2",
+        "leakbench/evaluate.py": "5d2c2ab42694d4a7d3425c8a4be97f219873af08f45754358dcc7258f24ebece",
+        "leakbench/fixtures.py": "e9df79e36e76992c6e1e4b95d7fec98cd29923c28016e7b6aa0d15f2f627de04",
+        "leakbench/verify.py": "5bf27a32bbb1c71e90133561f76d6454f5c1ea3e53a9bdacd8cc73df57c958e2",
+        "leakbench/xlsxpkg.py": "14f3d40f0e7e52ee0e410599a25278278a0d62fec7e1e7f8f8e1606cdfa3b3ee",
+        "tests/spec_check.py": "24c18854469f3443332b573087d9e458749cdbd45d1e4477b312b2c6f139b296",
+        "tests/test_leakbench.py": "dd40c42f0dd3d808b70d147c141824325019eb0adf68e6a72bf5aa6203e32c98",
+        "tests/test_phase2.py": "1595cedaed2b99df1ee56c5839d2b5f1c66e16213fba4d5b711a93262cd5e59c",
+        "tools/_repack.py": "4ad425b72edb0ca1cfc7c4d5fdfa85d6580f479c0657a517f3684dd24a7716da",
+        "tools/baselines.py": "621a70b015fc22478b0a03b18bc078c86237ab132b9109218fdcc1352d86d902",
+        "tools/check.py": "c829a6d82a08fdf336706984fc693891ef63b29b0835c799298417e263d3ff49",
+        "tools/make_heldout.py": "1f525305fc689e6645099d2bc0045246d7a7d704621bd65b38192b7d3dc1c48d"
+      },
+      "changed_from_previous": {
+        "added": [
+          "leakbench/evaluate.py",
+          "tests/test_phase2.py",
+          "tools/_repack.py",
+          "tools/baselines.py",
+          "tools/check.py",
+          "tools/make_heldout.py"
+        ],
+        "modified": [
+          "leakbench/__init__.py",
+          "leakbench/__main__.py",
+          "leakbench/bench.py",
+          "leakbench/fixtures.py",
+          "leakbench/verify.py",
+          "tests/spec_check.py"
+        ],
+        "removed": []
+      }
+    },
+    {
+      "label": "0.3 candidate",
+      "archive_basename": "XLSX-LeakBench-0.3.0-release-candidate.zip",
+      "archive_sha256": "1b755e9fed232ea9086a6845390e8be55c6733fe44d60ad3081e9854f0bf5fcc",
+      "source_files": {
+        "leakbench/__init__.py": "00e372fb23a2c10a0e164c3a929a38214c62f17c449d838fbbb7b5cc5dd5043e",
+        "leakbench/__main__.py": "75064f82d7dcc0deb3647ebb73ec8033864e2f75f2679754530538dd0b897991",
+        "leakbench/bench.py": "d3f028ab3588f51df25aed23d9cad7969caa02a07251e62370eb78ad64bcf247",
+        "leakbench/evaluate.py": "9e0653bbbb40f6c10188d61f016728e12af922d36b04d756086b96ed281cea78",
+        "leakbench/fixtures.py": "caf687aa59d24f9603857457000fccb9cc6c8053558c73d1498fdf7999d15339",
+        "leakbench/verify.py": "7a9767f1a7848a7b0000ebd47552080f2d296b03c25297b66b884cdf80a902f0",
+        "leakbench/xlsxpkg.py": "c89422c5227a7392d3b3dab1250f4a2388a5483c3e6e6fefa9e8a99c663a69d6",
+        "tests/spec_check.py": "ed4e86923583860ba461e7e19f9c0be0b7e4ee21d241379ddd2e96cb9c1060fa",
+        "tests/test_leakbench.py": "58adfccb4bd4d0159cd656333a645ceb071bc0c1591e33ea165ae5df391cde00",
+        "tests/test_phase2.py": "47c1949b0a3e312f5fd1b6187c65bc84fdfb6bfd58fbfde1ffbf701c6ce14ad2",
+        "tests/test_v03.py": "7a84692d00086bc8998e01d981100174c28941594349aa4c9fb9b6c9a86b0e2b",
+        "tools/_repack.py": "4ad425b72edb0ca1cfc7c4d5fdfa85d6580f479c0657a517f3684dd24a7716da",
+        "tools/baselines.py": "621a70b015fc22478b0a03b18bc078c86237ab132b9109218fdcc1352d86d902",
+        "tools/check.py": "fe69a6a38bb9c24783c9a788128d9c1254610e70c6599d1865a659139f11e6a1",
+        "tools/ci-build-requirements.txt": "492b49b2b77d41004e9f081c9ae84d9fcb0c097e6968dd1ff13dd714b9211a66",
+        "tools/ci-constraints.txt": "8f456e103b907c4d9af6d31bd2977659faeee65ba87d8002ca7f96b3b77adf5b",
+        "tools/ci-dev-requirements.txt": "986f13260dc05d8e491f2d66a746613d4369c799d4540f13cfaef639dc10b524",
+        "tools/excel_probe.ps1": "64c25ea56547802ab73d0b30042f8b9d55f0b631489b1b14987ffd4d348ef13f",
+        "tools/make_excel_set.py": "b2f0a524fb0b4f2f5f79121d861004d52c0a563464b2789789094eb7e5ad322c",
+        "tools/make_heldout.py": "b3abc116d6af15e1267b94a20a403ad49ef4c7aea6d71388796b8b8fb4816213"
+      },
+      "changed_from_previous": {
+        "added": [
+          "tests/test_v03.py",
+          "tools/ci-build-requirements.txt",
+          "tools/ci-constraints.txt",
+          "tools/ci-dev-requirements.txt",
+          "tools/excel_probe.ps1",
+          "tools/make_excel_set.py"
+        ],
+        "modified": [
+          "leakbench/__init__.py",
+          "leakbench/__main__.py",
+          "leakbench/bench.py",
+          "leakbench/evaluate.py",
+          "leakbench/fixtures.py",
+          "leakbench/verify.py",
+          "leakbench/xlsxpkg.py",
+          "tests/spec_check.py",
+          "tests/test_leakbench.py",
+          "tests/test_phase2.py",
+          "tools/check.py",
+          "tools/make_heldout.py"
+        ],
+        "removed": []
+      }
+    }
+  ]
+}

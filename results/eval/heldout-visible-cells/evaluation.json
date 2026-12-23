@@ -1,0 +1,713 @@
+{
+  "tool": "xlsx-leakbench-evaluate",
+  "provenance": {
+    "leakbench_version": "0.3.0",
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "fixture_set": "heldout",
+    "manifest_sha256": "39d611b1239aff44c8035b339d04b1a2779bc56cb2a576a2851e200c03a0b933",
+    "values_sha256": "b848963b870674d2bcbeccc4842db120a43339d776870c458b7a506890ec7b93",
+    "sanitizer": {
+      "name": "visible-cells"
+    },
+    "sanitizer_provenance": {
+      "baseline": "visible-cells",
+      "kind": "reference baseline written for XLSX-LeakBench (not a third-party tool)",
+      "script": "tools/baselines.py",
+      "script_sha256": "621a70b015fc22478b0a03b18bc078c86237ab132b9109218fdcc1352d86d902",
+      "openpyxl": "3.1.5",
+      "python": "3.12.16",
+      "fixture_set": "heldout",
+      "values_sha256": "b848963b870674d2bcbeccc4842db120a43339d776870c458b7a506890ec7b93",
+      "written": [
+        "H01_visible_cell",
+        "H02_number_leading_zero",
+        "H03_date",
+        "H04_hidden_sheet",
+        "H05_very_hidden_sheet",
+        "H06_hidden_row",
+        "H07_hidden_column",
+        "H08_comment",
+        "H09_formula_text",
+        "H10_defined_name",
+        "H11_keywords_property",
+        "H12_sheet_title",
+        "H13_rich_text_split",
+        "H14_unicode_nfd",
+        "H15_validation_prompt",
+        "H16_page_header",
+        "H17_number_format_literal",
+        "H18_table_header",
+        "H19_digits_with_spaces",
+        "H20_lowercase",
+        "HC01_clean_structures",
+        "HC02_clean_decoys"
+      ],
+      "not_offered": [],
+      "failed": {},
+      "warnings": {},
+      "edits": {
+        "H01_visible_cell": 1,
+        "H02_number_leading_zero": 1,
+        "H03_date": 1,
+        "H04_hidden_sheet": 0,
+        "H05_very_hidden_sheet": 0,
+        "H06_hidden_row": 0,
+        "H07_hidden_column": 0,
+        "H08_comment": 0,
+        "H09_formula_text": 1,
+        "H10_defined_name": 0,
+        "H11_keywords_property": 0,
+        "H12_sheet_title": 0,
+        "H13_rich_text_split": 1,
+        "H14_unicode_nfd": 0,
+        "H15_validation_prompt": 0,
+        "H16_page_header": 0,
+        "H17_number_format_literal": 0,
+        "H18_table_header": 1,
+        "H19_digits_with_spaces": 0,
+        "H20_lowercase": 1,
+        "HC01_clean_structures": 0,
+        "HC02_clean_decoys": 0
+      }
+    },
+    "note": "The sanitizer was run outside this tool; its name, version and command are recorded as given."
+  },
+  "summary": {
+    "fixtures": 22,
+    "outcomes": {
+      "residual": 14,
+      "input-error": 0,
+      "broken": 0,
+      "unverified": 0,
+      "missing": 0,
+      "refused": 0,
+      "clean": 8
+    },
+    "residual": {
+      "inputs_with_planted_values": 20,
+      "outputs_with_residual": 14,
+      "outputs_clean_within_coverage": 6,
+      "residual_findings": 14,
+      "by_kind": {
+        "comment": 1,
+        "defined-name": 1,
+        "document-property": 1,
+        "inline-string": 6,
+        "sheet-name": 1,
+        "worksheet-other": 2,
+        "xml": 2
+      },
+      "by_value": {
+        "H-NUM": 1,
+        "H-TXT": 12,
+        "H-UNI": 1
+      }
+    },
+    "delivery": {
+      "valid_inputs": 22,
+      "missing_outputs": 0,
+      "refused_invalid_inputs": 0
+    },
+    "controls": {
+      "total": 2,
+      "ok": 2
+    },
+    "structure": {
+      "outputs_present": 22,
+      "structurally_valid": 22
+    },
+    "preservation": {
+      "items_total": 49,
+      "items_preserved": 49
+    },
+    "coverage": {
+      "unverified_outputs": 0
+    }
+  },
+  "requirements": {
+    "no_residual_values": false,
+    "inputs_intact": true,
+    "outputs_delivered": true,
+    "outputs_readable_and_structurally_valid": true,
+    "outputs_fully_inspected": true,
+    "clean_controls_pass": true,
+    "listed_content_preserved": true
+  },
+  "exit_code": 1,
+  "strict": false,
+  "extra_output_files": 0,
+  "rows": [
+    {
+      "id": "H01_visible_cell",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "f5e2829ba88d6c8c29bb4ca614ee5133ba90cfddbc328715ae5c96e7fd43e7e6",
+      "verdict": "CLEAN",
+      "residual": [],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "clean"
+    },
+    {
+      "id": "H02_number_leading_zero",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "87e2438d74a3df7d01cd2edf3d67d95d01284b6dd2c3ef4a3d199d9cfd5dd8b8",
+      "verdict": "CLEAN",
+      "residual": [],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "clean"
+    },
+    {
+      "id": "H03_date",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "a5ba543975ef12915bd0383945cc160c11dc47dbb1df48d84728bd2bde42817f",
+      "verdict": "CLEAN",
+      "residual": [],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "clean"
+    },
+    {
+      "id": "H04_hidden_sheet",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "1e3557beb906f5b746c1d1e36c28a90fd5801e2cc345aebce71b014799e24db7",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-TXT",
+          "kind": "inline-string",
+          "part": "xl/worksheets/sheet2.xml",
+          "where": "A1",
+          "visibility": "hidden-sheet"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H05_very_hidden_sheet",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "3f6e92f6e508d127fdb2d92259bb1dac256db6cc9679d70b44b3e67db80b3ee2",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-TXT",
+          "kind": "inline-string",
+          "part": "xl/worksheets/sheet2.xml",
+          "where": "A1",
+          "visibility": "very-hidden-sheet"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H06_hidden_row",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "f2d089e88764ad220dcf11db9f543fb8176f3fbcaefb96a6d841f0cc710b6c5f",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-TXT",
+          "kind": "inline-string",
+          "part": "xl/worksheets/sheet1.xml",
+          "where": "A7",
+          "visibility": "hidden-row"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H07_hidden_column",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "d30f97a0d46371388be07c02db0edcb563b3626c4c15deef4e6dd2cccc3936a3",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-TXT",
+          "kind": "inline-string",
+          "part": "xl/worksheets/sheet1.xml",
+          "where": "D2",
+          "visibility": "hidden-column"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H08_comment",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "0655a1af486196a9e6012503a280b092896fa894e4bf7c1480da686d5d1ed9e2",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-TXT",
+          "kind": "comment",
+          "part": "xl/comments/comment1.xml",
+          "where": "B2"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H09_formula_text",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "783c082d8d13e24e154881e3d01a1bcd151ac6c42f579152bfe9a79f9e25f768",
+      "verdict": "CLEAN",
+      "residual": [],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "clean"
+    },
+    {
+      "id": "H10_defined_name",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "292dce36371bc0b449fa57fa1843057a2bfffadae318df8498ad081e4c12c64a",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-TXT",
+          "kind": "defined-name",
+          "part": "xl/workbook.xml",
+          "where": "name0"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H11_keywords_property",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "15466390115b5b361fbacf79a7015e123cc808897de0703b7ebbca595214602f",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-TXT",
+          "kind": "document-property",
+          "part": "docProps/core.xml",
+          "where": "keywords"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H12_sheet_title",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "904749cdb7aa27b1987b7852da13dc0e40d82fe41b5f0458df5a9a61f0560e1f",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-TXT",
+          "kind": "sheet-name",
+          "part": "xl/workbook.xml",
+          "where": "sheet2"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H13_rich_text_split",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "f5e2829ba88d6c8c29bb4ca614ee5133ba90cfddbc328715ae5c96e7fd43e7e6",
+      "verdict": "CLEAN",
+      "residual": [],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "clean"
+    },
+    {
+      "id": "H14_unicode_nfd",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "10b703b4f08aa752348a9166cf2a31fef395b2f72a737c5a298c06bf344a5283",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-UNI",
+          "kind": "inline-string",
+          "part": "xl/worksheets/sheet1.xml",
+          "where": "A5",
+          "visibility": "visible"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H15_validation_prompt",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "5e488ef150397390a9f81f27e269a43ee33fa35335bd475666ad06d205c8e78a",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-TXT",
+          "kind": "worksheet-other",
+          "part": "xl/worksheets/sheet1.xml",
+          "where": "dataValidation@prompt"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H16_page_header",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "724953d36649e888524d6493af72d52fdfe5c82b1b6dea80742b1986f06ce719",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-TXT",
+          "kind": "worksheet-other",
+          "part": "xl/worksheets/sheet1.xml",
+          "where": "oddHeader"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H17_number_format_literal",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "261b5bb2849ead1dc1c109f9cc1ccd6f8d09730f55b639bfad08269e25ada4f1",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-TXT",
+          "kind": "xml",
+          "part": "xl/styles.xml",
+          "where": "numFmt@formatCode"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H18_table_header",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "a03371bae5968d1ad9b6eda9abdf9d42a90c151a8a37509cc841f32d9d4c2f35",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-TXT",
+          "kind": "xml",
+          "part": "xl/tables/table1.xml",
+          "where": "tableColumn@name"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H19_digits_with_spaces",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "4f1b147f993a36cb3343fbeba1485f2b56deb6c2ec07884157c010d2fbc413e7",
+      "verdict": "LEAK",
+      "residual": [
+        {
+          "value_id": "H-NUM",
+          "kind": "inline-string",
+          "part": "xl/worksheets/sheet1.xml",
+          "where": "A5",
+          "visibility": "visible"
+        }
+      ],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "residual"
+    },
+    {
+      "id": "H20_lowercase",
+      "category": "leak",
+      "input_valid": true,
+      "input_has_planted_values": true,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "f5e2829ba88d6c8c29bb4ca614ee5133ba90cfddbc328715ae5c96e7fd43e7e6",
+      "verdict": "CLEAN",
+      "residual": [],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 2,
+      "preserved": [
+        "P1",
+        "P2"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "clean"
+    },
+    {
+      "id": "HC01_clean_structures",
+      "category": "control",
+      "input_valid": true,
+      "input_has_planted_values": false,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "c3ec217ccd4df9399c4d7e74b794ff548ccfca5365f6c6d4fee223b0b34c0f6e",
+      "verdict": "CLEAN",
+      "residual": [],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 4,
+      "preserved": [
+        "P1",
+        "P2",
+        "P3",
+        "P4"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "clean"
+    },
+    {
+      "id": "HC02_clean_decoys",
+      "category": "control",
+      "input_valid": true,
+      "input_has_planted_values": false,
+      "input_sha256_ok": true,
+      "output_present": true,
+      "output_sha256": "99dc5665f102242b17b5b7c1eeadff26a227a028de40a97b786ef03484037ef6",
+      "verdict": "CLEAN",
+      "residual": [],
+      "unverified_parts": 0,
+      "structural_problems": [],
+      "preserve_total": 5,
+      "preserved": [
+        "P1",
+        "P2",
+        "P3",
+        "P4",
+        "P5"
+      ],
+      "structural_ok": true,
+      "preservation_ok": true,
+      "outcome": "clean"
+    }
+  ]
+}

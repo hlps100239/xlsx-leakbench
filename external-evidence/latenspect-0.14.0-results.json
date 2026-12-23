@@ -1,0 +1,207 @@
+{
+  "tool": "latenspect",
+  "version": "0.14.0",
+  "reader": "openpyxl 3.1.5",
+  "command": "latenspect clean INPUT.xlsx -o OUTPUT.xlsx --strip-metadata --remove-comments --no-config --format json",
+  "environment": "Linux Python 3.12.16, isolated filesystem and cleared environment, official PyPI wheels, synthetic data only",
+  "wheels": [
+    {
+      "file": "annotated_doc-0.0.7-py3-none-any.whl",
+      "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6"
+    },
+    {
+      "file": "annotated_types-0.8.0-py3-none-any.whl",
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+    },
+    {
+      "file": "jinja2-3.1.6-py3-none-any.whl",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+    },
+    {
+      "file": "latenspect-0.14.0-py3-none-any.whl",
+      "sha256": "3442f4cdeccef027c28ebbdf9c369a01770145d0f49e5571edab66c3e7fdf3ac"
+    },
+    {
+      "file": "lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "0871dd64bfd2e230a8ed6d05edcd94add024f8449f973a19dfec53708917ffc8"
+    },
+    {
+      "file": "markdown_it_py-4.4.0-py3-none-any.whl",
+      "sha256": "54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad"
+    },
+    {
+      "file": "markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "8e124f974786f831d6043728e38296969d3579db8896fe004682f5758e613581"
+    },
+    {
+      "file": "mdurl-0.1.2-py3-none-any.whl",
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+    },
+    {
+      "file": "pillow-12.3.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "sha256": "78cb2c6865a35ab8ff8b75fd122f6033b92a62c82801110e48ddd6c936a45d91"
+    },
+    {
+      "file": "pydantic-2.14.4-py3-none-any.whl",
+      "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc"
+    },
+    {
+      "file": "pydantic_core-2.50.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "sha256": "470bbc2495367f60d3ca849a8039e4c164701d10637e7743f4427d92651bdb6d"
+    },
+    {
+      "file": "pygments-2.21.0-py3-none-any.whl",
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+    },
+    {
+      "file": "pypdf-6.21.4-py3-none-any.whl",
+      "sha256": "33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c"
+    },
+    {
+      "file": "pypdfium2-5.16.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "sha256": "0e3db86fab2a61f32fee081bad893fd7935bf2ff48f1dadd4d38d53d27058e75"
+    },
+    {
+      "file": "rich-15.0.0-py3-none-any.whl",
+      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb"
+    },
+    {
+      "file": "shellingham-1.5.4-py2.py3-none-any.whl",
+      "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686"
+    },
+    {
+      "file": "typer-0.27.3-py3-none-any.whl",
+      "sha256": "e50022f28b82a86313e54501317a1db64bf8f8d036ff8cfe5ca7e47675454aff"
+    },
+    {
+      "file": "typing_extensions-4.16.0-py3-none-any.whl",
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "file": "typing_inspection-0.4.5-py3-none-any.whl",
+      "sha256": "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39"
+    }
+  ],
+  "rows": [
+    {
+      "fixture": "comment",
+      "marker_placed": true,
+      "residual_exact_utf8": false,
+      "openpyxl_opens": true,
+      "benign_cells_preserved": true,
+      "original_unchanged": true,
+      "verification_complete": true,
+      "fix_ids": [
+        "ooxml.strip_properties",
+        "ooxml.remove_comments"
+      ],
+      "input_sha256": "e09e8ca1a990784add42576f69083f9eb36af689348da04a83461f1e04cd9e84",
+      "output_sha256": "897ba1af74cb049f6374e2d8120bc1a93d0fb1afd3f352b26c332f414aea3ece"
+    },
+    {
+      "fixture": "control",
+      "marker_placed": false,
+      "residual_exact_utf8": false,
+      "openpyxl_opens": true,
+      "benign_cells_preserved": true,
+      "original_unchanged": true,
+      "verification_complete": true,
+      "fix_ids": [
+        "ooxml.strip_properties",
+        "ooxml.remove_comments"
+      ],
+      "input_sha256": "401c588479b44fd71b8e14cd67d5c19fade1f5fa80edc0e3de9695b2c1d21bae",
+      "output_sha256": "26505c45d14daa48b32a381cfcd655df20a89d04671748c1b99bdc1955013a9f"
+    },
+    {
+      "fixture": "defined_name",
+      "marker_placed": true,
+      "residual_exact_utf8": true,
+      "openpyxl_opens": true,
+      "benign_cells_preserved": true,
+      "original_unchanged": true,
+      "verification_complete": true,
+      "fix_ids": [
+        "ooxml.strip_properties",
+        "ooxml.remove_comments"
+      ],
+      "input_sha256": "28a85012e93c21546b5eabac64f44cc727703ebaae2b12eaea407699a5ebbaa8",
+      "output_sha256": "3ff8b6f454ae6c95ffb94b38345958a408b89a2ba152caca22667c48c1d2ebd1"
+    },
+    {
+      "fixture": "formula",
+      "marker_placed": true,
+      "residual_exact_utf8": true,
+      "openpyxl_opens": true,
+      "benign_cells_preserved": true,
+      "original_unchanged": true,
+      "verification_complete": true,
+      "fix_ids": [
+        "ooxml.strip_properties",
+        "ooxml.remove_comments"
+      ],
+      "input_sha256": "53845e700ea1b4a9a28ac7198437c371c3cc2199c0fbf3c7bf1475a3e4e1f224",
+      "output_sha256": "276c812bfee3d3a0717ea078d2a581391e70eec3c8080d6c822de24a326abdf2"
+    },
+    {
+      "fixture": "hidden_row",
+      "marker_placed": true,
+      "residual_exact_utf8": true,
+      "openpyxl_opens": true,
+      "benign_cells_preserved": true,
+      "original_unchanged": true,
+      "verification_complete": true,
+      "fix_ids": [
+        "ooxml.strip_properties",
+        "ooxml.remove_comments"
+      ],
+      "input_sha256": "c1ddde73bcfa0f2c1e56d489bd7055deab938e9fcbf5f26ab182cc3fa8f4a98d",
+      "output_sha256": "5adb19108a546b11ca4dbb13d1eeacc0fcb84520c030cd3e303e3d1dbfd30fda"
+    },
+    {
+      "fixture": "hidden_sheet",
+      "marker_placed": true,
+      "residual_exact_utf8": true,
+      "openpyxl_opens": true,
+      "benign_cells_preserved": true,
+      "original_unchanged": true,
+      "verification_complete": true,
+      "fix_ids": [
+        "ooxml.strip_properties",
+        "ooxml.remove_comments"
+      ],
+      "input_sha256": "1ec52a1494382a4a9a5261c69759a2eb86c5ac0ac74312b9011e19efa6af12aa",
+      "output_sha256": "eaa416c6c0e84c7e1fdeb82f30a3d6b0fe9eb0e7e220dc95f74691cc03072d56"
+    },
+    {
+      "fixture": "metadata",
+      "marker_placed": true,
+      "residual_exact_utf8": false,
+      "openpyxl_opens": true,
+      "benign_cells_preserved": true,
+      "original_unchanged": true,
+      "verification_complete": true,
+      "fix_ids": [
+        "ooxml.strip_properties",
+        "ooxml.remove_comments"
+      ],
+      "input_sha256": "ff32afed6ea466cb8ddf121fbcb51ef4c71669525eddd8480d2ceb7b38bb176b",
+      "output_sha256": "8d847926386d833a2ab328e200c71759fb8854ef487d685a919e6126b3fca581"
+    },
+    {
+      "fixture": "visible",
+      "marker_placed": true,
+      "residual_exact_utf8": true,
+      "openpyxl_opens": true,
+      "benign_cells_preserved": true,
+      "original_unchanged": true,
+      "verification_complete": true,
+      "fix_ids": [
+        "ooxml.strip_properties",
+        "ooxml.remove_comments"
+      ],
+      "input_sha256": "03c18b1459e8f3b1394de6f4f9bd2fcfe65cdef3805fe518b4e83017a5ceb56b",
+      "output_sha256": "91c3baf7273f77e3f71e9bf3af2910e3f5316853e10642791d0c28671fe88fd6"
+    }
+  ]
+}

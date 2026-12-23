@@ -1,0 +1,150 @@
+"""Run the verifier and a naive baseline over the fixture set and score both against the manifest."""
+import hashlib
+import json
+import os
+import platform
+import zipfile
+
+from . import __version__
+from .evaluate import contained, load_manifest
+from .verify import load_values, verify
+from .xlsxpkg import validate_package
+
+ATTRS = ("visibility", "match", "sheet")
+
+
+def naive_grep(path, values, cap=64 * 2 ** 20):
+    """Baseline: unzip every member and search for the raw UTF-8 bytes of each value."""
+    try:
+        with zipfile.ZipFile(path) as z:
+            for info in z.infolist():
+                if info.file_size <= cap and any(v.encode("utf-8") in z.read(info) for _, v in values):
+                    return "LEAK"
+    except Exception:  # a baseline that errors is reported as ERROR, whatever the cause
+        return "ERROR"
+    return "CLEAN"
+
+
+def _key(f):
+    return (f["value_id"], f["kind"], f["part"], f["where"])
+
+
+def score(expected, report):
+    got = {_key(f): f for f in report["findings"]}
+    want = {_key(f): f for f in expected["findings"]}
+    return {
+        "verdict_ok": report["verdict"] == expected["verdict"],
+        "found": sum(1 for k in want if k in got),
+        "expected": len(want),
+        "missing": [list(k) for k in want if k not in got],
+        "unexpected": [list(k) for k in got if k not in want],
+        "attr_mismatch": [list(k) for k, f in want.items()
+                          if k in got and any(got[k].get(a) != f[a] for a in ATTRS if a in f)],
+    }
+
+
+def baseline_ok(expected_verdict, got):
+    if expected_verdict in ("LEAK", "CLEAN"):
+        return got == expected_verdict
+    return got != "CLEAN"  # for malformed/unsupported/incomplete files the dangerous answer is "clean"
+
+
+def run_bench(fixtures_dir, out_dir=None):
+    manifest, vpath = load_manifest(fixtures_dir)
+    values = load_values(vpath)
+    rows = []
+    for fx in manifest["fixtures"]:
+        path = contained(fixtures_dir, fx["file"])
+        with open(path, "rb") as f:
+            data = f.read()
+        report = verify(path, values)
+        s = score(fx["expected"], report)
+        opc = validate_package(data) if fx["valid_xlsx"] else None
+        base = naive_grep(path, values)
+        rows.append({
+            "id": fx["id"], "category": fx["category"], "expected": fx["expected"]["verdict"],
+            "sha256_ok": hashlib.sha256(data).hexdigest() == fx["sha256"],
+            "opc_check": "n/a" if opc is None else ("pass" if not opc else "fail"), "opc_problems": opc or [],
+            "leakbench": {"verdict": report["verdict"], **s,
+                          "not_inspected": len(report["coverage"]["not_inspected"]),
+                          "gaps": len(report["coverage"]["coverage_gaps"])},
+            "naive_grep": {"verdict": base, "ok": baseline_ok(fx["expected"]["verdict"], base)},
+        })
+    lb = [r["leakbench"] for r in rows]
+    summary = {
+        "fixtures": len(rows),
+        "leakbench_verdicts_ok": sum(r["verdict_ok"] for r in lb),
+        "leakbench_locations_found": sum(r["found"] for r in lb),
+        "locations_expected": sum(r["expected"] for r in lb),
+        "leakbench_unexpected_findings": sum(len(r["unexpected"]) for r in lb),
+        "leakbench_attr_mismatches": sum(len(r["attr_mismatch"]) for r in lb),
+        "naive_grep_ok": sum(r["naive_grep"]["ok"] for r in rows),
+        "naive_grep_false_clean": sum(1 for r in rows if r["naive_grep"]["verdict"] == "CLEAN" and r["expected"] != "CLEAN"),
+        "opc_pass": sum(r["opc_check"] == "pass" for r in rows),
+        "opc_checked": sum(r["opc_check"] != "n/a" for r in rows),
+        "sha256_ok": sum(r["sha256_ok"] for r in rows),
+    }
+    summary["all_expected"] = (summary["leakbench_verdicts_ok"] == len(rows)
+                               and summary["leakbench_locations_found"] == summary["locations_expected"]
+                               and summary["leakbench_unexpected_findings"] == 0
+                               and summary["leakbench_attr_mismatches"] == 0
+                               and summary["opc_pass"] == summary["opc_checked"])
+    result = {"tool_version": __version__, "fixture_set": manifest.get("set", "main"),
+              "python": platform.python_version(), "platform": platform.platform(terse=True),
+              "summary": summary, "rows": rows}
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
+        with open(os.path.join(out_dir, "bench-results.json"), "w", encoding="utf-8", newline="\n") as f:
+            json.dump(result, f, indent=2)
+            f.write("\n")
+        with open(os.path.join(out_dir, "MATRIX.md"), "w", encoding="utf-8", newline="\n") as f:
+            f.write(matrix_md(result))
+    return result
+
+
+def matrix_md(result):
+    s = result["summary"]
+    out = [
+        f"# Actual run: fixture matrix ({result['fixture_set']} set)",
+        "",
+        f"Generated by `python -m leakbench bench` "
+        f"(XLSX-LeakBench {result['tool_version']}, Python {result['python']}, {result['platform']}).",
+        "These numbers come from executing the two checkers below on this machine. Nothing here is copied from documentation.",
+        "",
+        "- **LeakBench**: `leakbench.verify` (this project).",
+        "- **Naive grep**: baseline in `leakbench/bench.py`: unzip every member and look for the raw UTF-8 bytes of each value. "
+        "It stands in for the simplest residue check; it is not a model of any named tool.",
+        "",
+        f"LeakBench verdicts matching ground truth: **{s['leakbench_verdicts_ok']}/{s['fixtures']}**; "
+        f"expected locations found: **{s['leakbench_locations_found']}/{s['locations_expected']}**; "
+        f"unexpected findings: **{s['leakbench_unexpected_findings']}**; attribute mismatches: **{s['leakbench_attr_mismatches']}**.  ",
+        f"Naive grep safe outcomes: **{s['naive_grep_ok']}/{s['fixtures']}**; files it called CLEAN that are not clean: "
+        f"**{s['naive_grep_false_clean']}**.  ",
+        f"Structural check (`python -m leakbench validate`) passed: **{s['opc_pass']}/{s['opc_checked']}** fixtures marked "
+        f"as valid XLSX. This is a structural check, not a desktop application open test. "
+        f"sha256 matching manifest: **{s['sha256_ok']}/{s['fixtures']}**.",
+        "",
+        "| Fixture | Category | Expected | LeakBench | Locations | Unexpected | Gaps | Naive grep | Structural check |",
+        "|---|---|---|---|---|---|---|---|---|",
+    ]
+    for r in result["rows"]:
+        lb, ng = r["leakbench"], r["naive_grep"]
+        mark = "" if lb["verdict_ok"] else " ✗"
+        nmark = "" if ng["ok"] else " ✗"
+        out.append(f"| {r['id']} | {r['category']} | {r['expected']} | {lb['verdict']}{mark} | "
+                   f"{lb['found']}/{lb['expected']} | {len(lb['unexpected'])} | {lb['gaps']} | {ng['verdict']}{nmark} | {r['opc_check']} |")
+    out += ["", "✗ = differs from ground truth (for the baseline: a malformed/unsupported/incomplete file reported CLEAN, "
+            "or a LEAK/CLEAN file misjudged). Gaps = parts only partly checkable (images: no OCR); they are listed in the "
+            "report but do not turn CLEAN into INCOMPLETE. Structural check n/a = fixture is deliberately not a valid "
+            "package, or (M05) is refused by the validator's resource limits.", ""]
+    return "\n".join(out)
+
+
+def summary_text(result):
+    s = result["summary"]
+    return (f"fixtures: {s['fixtures']}\n"
+            f"LeakBench verdicts ok: {s['leakbench_verdicts_ok']}/{s['fixtures']}, locations {s['leakbench_locations_found']}/"
+            f"{s['locations_expected']}, unexpected {s['leakbench_unexpected_findings']}, attr mismatches {s['leakbench_attr_mismatches']}\n"
+            f"naive grep ok: {s['naive_grep_ok']}/{s['fixtures']}, false CLEAN: {s['naive_grep_false_clean']}\n"
+            f"structural check (not Excel-open): {s['opc_pass']}/{s['opc_checked']}, sha256 ok: {s['sha256_ok']}/{s['fixtures']}\n"
+            f"all expected: {s['all_expected']}")

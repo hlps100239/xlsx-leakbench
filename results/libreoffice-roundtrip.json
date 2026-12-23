@@ -1,0 +1,48 @@
+{
+  "version": "LibreOfficeDev 26.8.0.0.alpha0 2c87e51eeaa2b413ff4ae097b2705eea1995d8e5",
+  "mode": "fresh-profile headless import/export XLSX; four synthetic files only; not a stable release or a sanitizer benchmark",
+  "rows": [
+    {
+      "file": "C01_clean_basic.xlsx",
+      "input_sha256": "b8556d1e1e87ebca16b2e53b75c21987d24e8527314ee8b90feaf926a08a161a",
+      "output_sha256": "79fe172f368211cf1c9d30abe13e0547a4987fd0296eb62186f8792c39586c8e",
+      "input_verdict": "CLEAN",
+      "output_verdict": "CLEAN",
+      "output_openpyxl_readable": true,
+      "output_pivots": 0,
+      "output_findings": 0
+    },
+    {
+      "file": "H01_visible_cell.xlsx",
+      "input_sha256": "c6b5bda63f6244a533b68c9d44efddba07acb1db726aac4badb6b1d4b558cf3e",
+      "output_sha256": "4ad54883af7e0af6420780201351d721065f60d118de6e49d2dbb2f7afbc8346",
+      "input_verdict": "LEAK",
+      "output_verdict": "LEAK",
+      "output_openpyxl_readable": true,
+      "output_pivots": 0,
+      "output_findings": 1
+    },
+    {
+      "file": "E01_pivot_cache_marker.xlsx",
+      "input_sha256": "4231837bc2535b54079e04237834b21a7f6b716d9a939ec15e1f21ea07c2370e",
+      "output_sha256": "8b92745cf4f214b29ed897182841d643e4ad8cd0a019053d7c5cffc097331d20",
+      "input_verdict": "LEAK",
+      "output_verdict": "CLEAN",
+      "output_openpyxl_readable": true,
+      "output_pivots": 1,
+      "output_findings": 0,
+      "output_total_107_present": true
+    },
+    {
+      "file": "EC01_pivot_clean.xlsx",
+      "input_sha256": "1662cafa8c0d9524bd4db0e56dcde053a97e0b4787d05521eaaf385a91ab2cb2",
+      "output_sha256": "1b311604788e348b9a706222ef6feee64e823ecfc84966e2ba9301e523c28f75",
+      "input_verdict": "CLEAN",
+      "output_verdict": "CLEAN",
+      "output_openpyxl_readable": true,
+      "output_pivots": 1,
+      "output_findings": 0,
+      "output_total_107_present": true
+    }
+  ]
+}

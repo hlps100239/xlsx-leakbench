@@ -1,0 +1,78 @@
+{
+  "schema": "xlsx-leakbench-manifest/1",
+  "set": "excel",
+  "generator": "tools/excel_probe.ps1 + tools/make_excel_set.py",
+  "writer": {
+    "name": "Microsoft Excel",
+    "version": "16.0",
+    "build": 20625,
+    "file_version": "16.0.20625.20254"
+  },
+  "values_file": "values.json",
+  "normalization": "Excel wrote every byte except: personal metadata listed per fixture under 'normalized_fields' (cleared or replaced), ZIP member timestamps and docProps/core.xml dcterms:modified (tools/_repack.py). The normalized files were reopened in Excel (results/excel/).",
+  "expectations": "Expected findings were written before Excel built the files and before the verifier first ran. That run (results/excel-first-run/) expected E01's marker as a shared item of the pivot cache definition (field2/item1). Excel 16.0 build 20625 instead stores the strings of a field that is not in the pivot layout inline in pivotCacheRecords1.xml, which the raw bytes confirm is the only copy. The expectation was corrected to record1/field2; the verifier was not changed.",
+  "validation": "Opened in desktop Excel read-only, with macros disabled; see results/excel/EXCEL-RUN.md.",
+  "fixtures": [
+    {
+      "id": "E01_pivot_cache_marker",
+      "category": "leak",
+      "description": "Working PivotTable written by Excel. The marker was typed in the source data, the pivot was built, then the source cell was overwritten without refreshing, so the marker survives only in the saved pivot cache (Note field, not in the pivot layout).",
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "E-TXT",
+            "kind": "pivot-cache-record",
+            "part": "xl/pivotCache/pivotCacheRecords1.xml",
+            "where": "record1/field2"
+          }
+        ]
+      },
+      "file": "E01_pivot_cache_marker.xlsx",
+      "valid_xlsx": true,
+      "zip_stored": false,
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Routine check"
+        },
+        {
+          "id": "P2",
+          "value": "Follow-up call"
+        }
+      ],
+      "sha256": "4231837bc2535b54079e04237834b21a7f6b716d9a939ec15e1f21ea07c2370e",
+      "content_sha256": "54211182f63f19dcbe51d0f2b5bddeaccfc569c2b2cf367cdcdfc8018e1be4e1",
+      "normalized_fields": [
+        "pivotCacheDefinition@refreshedBy"
+      ]
+    },
+    {
+      "id": "EC01_pivot_clean",
+      "category": "control",
+      "description": "The same PivotTable workbook written by Excel with the same final cell values; the marker was never typed.",
+      "expected": {
+        "verdict": "CLEAN",
+        "findings": []
+      },
+      "file": "EC01_pivot_clean.xlsx",
+      "valid_xlsx": true,
+      "zip_stored": false,
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Routine check"
+        },
+        {
+          "id": "P2",
+          "value": "Follow-up call"
+        }
+      ],
+      "sha256": "1662cafa8c0d9524bd4db0e56dcde053a97e0b4787d05521eaaf385a91ab2cb2",
+      "content_sha256": "79f2fc9fcc311e694efc66ac94bceced0b16a50065100405bd3f5d127f7e670c",
+      "normalized_fields": [
+        "pivotCacheDefinition@refreshedBy"
+      ]
+    }
+  ]
+}

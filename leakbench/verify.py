@@ -1,0 +1,833 @@
+"""Known-value residue verifier for XLSX packages.
+
+Reads a workbook without executing or resolving anything, inside fixed
+resource bounds, and reports *where* known values survive. Reports carry
+value IDs and locations only, never the values themselves.
+"""
+import datetime
+import hashlib
+import json
+import os
+import re
+import unicodedata
+import zipfile
+import zlib
+import xml.etree.ElementTree as ET
+import xml.parsers.expat as expat
+from decimal import Decimal, InvalidOperation
+
+from . import __version__
+from .xlsxpkg import local, rel_type, resolve_target, source_for_rels, split_ref
+
+EXIT_CODES = {"CLEAN": 0, "LEAK": 1, "INCOMPLETE": 2, "UNSUPPORTED": 2, "MALFORMED": 2}
+EXIT_USAGE = 3
+DEFAULT_LIMITS = {
+    "max_file_bytes": 200 * 2 ** 20,
+    "max_members": 10_000,
+    "max_member_bytes": 64 * 2 ** 20,
+    "max_total_bytes": 512 * 2 ** 20,
+    "max_ratio": 200,             # uncompressed/compressed, checked for members above ratio_floor_bytes
+    "ratio_floor_bytes": 2 ** 20,
+    "max_xml_elements": 2_000_000,
+    "max_findings": 1000,         # LEAK is certain after the first finding; past this the scan stops early
+    "max_scan_work": 2_000_000_000,   # values x text units (per 4 KiB); past this the scan stops (INCOMPLETE)
+}
+OLE_MAGIC = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
+SEP = r"[\s\-./()]"
+DATE_FMT_IDS = set(range(14, 23)) | set(range(27, 37)) | set(range(45, 48)) | set(range(50, 59))
+IMAGE_MAGIC = {"png": (b"\x89PNG\r\n\x1a\n",), "jpg": (b"\xff\xd8\xff",), "jpeg": (b"\xff\xd8\xff",),
+               "gif": (b"GIF87a", b"GIF89a"), "bmp": (b"BM",), "tif": (b"II*\x00", b"MM\x00*"),
+               "tiff": (b"II*\x00", b"MM\x00*"), "wmf": (b"\xd7\xcd\xc6\x9a", b"\x01\x00\x09\x00", b"\x02\x00\x09\x00")}
+IMAGE_GAP = "image: pixels not OCR'd and compressed metadata not decoded; raw bytes scanned only"
+CHECKED_KINDS = [
+    "cell", "inline-string", "inline-string-phonetic", "shared-string", "shared-string-phonetic", "formula-text",
+    "formula-cache", "comment", "sheet-name", "defined-name", "document-property", "pivot-cache-field-name",
+    "pivot-cache-shared-item", "pivot-cache-field-stats", "pivot-cache-record", "worksheet-other",
+    "xml", "xml-comment", "xml-processing-instruction", "part-name", "binary-bytes", "unparsed-xml-bytes",
+]
+# Attributes that only hold indexes, counts, ids or GUIDs. The generic pass skips them so a digit value
+# cannot "match" a structural number; every other attribute is checked.
+STRUCTURAL_ATTRS = frozenset({
+    "fmtid", "pid", "sheetId", "localSheetId", "numFmtId", "xfId", "fontId", "fillId", "borderId", "dxfId",
+    "count", "uniqueCount", "cacheId", "fld", "sqlType", "hierarchy", "level", "mappingCount", "uid",
+    "documentId", "rupBuild", "lastEdited", "lowestEdited", "authorId",
+})
+# definedName attributes that hold free text
+DEFINED_NAME_TEXT = ("name", "comment", "description", "help", "statusBar", "customMenu", "shortcutKey")
+# Report fields that only ever hold fixed tokens (enums, tool metadata, fixed notes). redact() never touches
+# them, so a known value that happens to equal a token such as "CLEAN" cannot corrupt the report schema.
+STATIC_FIELDS = frozenset({
+    "tool", "version", "verdict", "exit_code", "kind", "match", "visibility", "reason", "notes", "checked_kinds",
+    "values_checked", "ocr_performed", "limits_hit", "complete", "findings_truncated", "strict", "outcome",
+    "note", "sha256", "output_sha256", "manifest_sha256", "values_sha256",   # fixed text and computed digests
+})
+# Subtrees copied from third-party JSON: their keys are data too.
+OPAQUE_FIELDS = frozenset({"sanitizer", "sanitizer_provenance"})
+
+
+class UsageError(Exception):
+    pass
+
+
+class UnsafeXML(Exception):
+    pass
+
+
+VALUES_LIMITS = {"max_file_bytes": 1 << 20, "max_values": 1000, "max_value_chars": 256}
+ID_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,63}")
+ID_RULE = "id must be 1-64 characters from A-Z a-z 0-9 . _ - and start with a letter or digit"
+
+
+def load_values(path):
+    """Load {"values": [{"id": ..., "value": ...}, ...]}. Errors never echo a value or an id."""
+    try:
+        if os.path.getsize(path) > VALUES_LIMITS["max_file_bytes"]:
+            raise UsageError(f"values file larger than {VALUES_LIMITS['max_file_bytes']} bytes")
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError, RecursionError) as e:
+        raise UsageError(f"cannot read values file: {type(e).__name__}") from None
+    items = data.get("values") if isinstance(data, dict) else data
+    if not isinstance(items, list) or not items:
+        raise UsageError("values file must contain a non-empty 'values' list")
+    return check_values((it.get("id"), it.get("value")) if isinstance(it, dict) else (f"value-{i}", it)
+                        for i, it in enumerate(items, 1))
+
+
+def check_values(pairs):
+    """Validate (id, value) pairs from any caller (file, API, manifest). Raises UsageError with generic text."""
+    out, ids = [], set()
+    for i, (vid, val) in enumerate(pairs, 1):
+        where = f"values entry {i}"
+        if i > VALUES_LIMITS["max_values"]:
+            raise UsageError(f"more than {VALUES_LIMITS['max_values']} values")
+        if not isinstance(vid, str) or not ID_RE.fullmatch(vid):
+            raise UsageError(f"{where}: {ID_RULE}")
+        if isinstance(val, bool) or not isinstance(val, (str, int)):
+            raise UsageError(f"{where}: value must be a string")
+        try:
+            val = val if isinstance(val, str) else str(val)
+        except ValueError:  # int too large to convert
+            raise UsageError(f"{where}: value longer than {VALUES_LIMITS['max_value_chars']} characters") from None
+        if len(val) > VALUES_LIMITS["max_value_chars"]:
+            raise UsageError(f"{where}: value longer than {VALUES_LIMITS['max_value_chars']} characters")
+        try:
+            val.encode("utf-8")
+        except UnicodeEncodeError:
+            raise UsageError(f"{where}: value is not valid Unicode text (unpaired surrogate)") from None
+        if len(_nfkc(val).strip()) < 3:
+            raise UsageError(f"{where}: value shorter than 3 characters (too ambiguous to check)")
+        if vid in ids:
+            raise UsageError(f"{where}: duplicate id")
+        ids.add(vid)
+        out.append((vid, val))
+    if not out:
+        raise UsageError("values list is empty")
+    vals = [Value(i, v) for i, v in out]
+    for i, (vid, _) in enumerate(out, 1):  # ids are printed in reports, so an id must not reveal a value
+        f = _nfkc(vid).casefold()
+        if any(v.match(vid) or v.norm in f or (len(f) >= 4 and f in v.norm) for v in vals):
+            raise UsageError(f"values entry {i}: id overlaps a known value; use an opaque id")
+    return out
+
+
+def _nfkc(s):
+    return unicodedata.normalize("NFKC", s)
+
+
+def _as_decimal(text):
+    try:
+        d = Decimal(text.strip())
+    except (InvalidOperation, ValueError):
+        return None
+    return d if d.is_finite() and -40 < d.adjusted() < 40 else None
+
+
+def excel_serials(d):
+    """(1900-system serial, 1904-system serial) for a date; None where that system cannot represent it.
+
+    The 1900 system counts 1900-01-01 as 1 and keeps Lotus 1-2-3's fictitious 1900-02-29 as serial 60, so
+    dates from 1900-03-01 on are one day later than a plain day count. The 1904 system counts 1904-01-01 as 0.
+    """
+    s1900 = None
+    if d >= datetime.date(1900, 3, 1):
+        s1900 = (d - datetime.date(1899, 12, 30)).days
+    elif d >= datetime.date(1900, 1, 1):
+        s1900 = (d - datetime.date(1899, 12, 31)).days
+    s1904 = (d - datetime.date(1904, 1, 1)).days if d >= datetime.date(1904, 1, 1) else None
+    return s1900, s1904
+
+
+class _Text:
+    """One text unit with its normalized forms computed once, not once per value."""
+    __slots__ = ("raw", "fold", "nfkc", "norm", "_dec", "_ndigits")
+
+    def __init__(self, text):
+        self.raw = text
+        self.fold = text.casefold()
+        ascii_only = text.isascii()   # NFKC leaves ASCII unchanged
+        self.nfkc = text if ascii_only else _nfkc(text)
+        self.norm = self.fold if ascii_only else self.nfkc.casefold()
+        self._dec = self._ndigits = None
+
+    @property
+    def dec(self):
+        if self._dec is None:
+            self._dec = (_as_decimal(self.raw),)
+        return self._dec[0]
+
+    @property
+    def ndigits(self):
+        if self._ndigits is None:
+            self._ndigits = sum(ch.isdigit() for ch in self.nfkc)
+        return self._ndigits
+
+
+class Value:
+    def __init__(self, vid, raw):
+        self.id, self.raw = vid, raw
+        self.fold, self.norm = raw.casefold(), _nfkc(raw).casefold()
+        self.esc = raw.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").casefold()
+        digits = re.sub(r"\D", "", _nfkc(raw))
+        self.digit_re = self.number = None
+        self.ndigits = len(digits)
+        if 8 <= len(digits) <= 64 and re.fullmatch(rf"(\d|{SEP})+", _nfkc(raw).strip()):
+            self.digit_re = re.compile(r"(?<!\d)" + f"{SEP}?".join(digits) + r"(?!\d)")
+            self.number, self.leading_zero = int(digits), digits.startswith("0")
+        self.serials = None
+        m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", raw.strip())
+        if m:
+            try:
+                s = excel_serials(datetime.date(*map(int, m.groups())))
+                self.serials = s if s != (None, None) else None
+            except ValueError:  # not a real calendar date: matched as text/digits only
+                pass
+        self.byte_forms = {}
+        for s in {raw, _nfkc(raw)}:
+            for enc in ("utf-8", "utf-16-le", "utf-16-be"):
+                self.byte_forms.setdefault(s.encode(enc, "surrogatepass"), enc)
+
+    def match(self, text, date_style=False, date1904=False):
+        t = text if isinstance(text, _Text) else _Text(text)
+        # digit-only values skip substring matching: a longer digit run is a different number
+        if self.digit_re is None:
+            if self.fold in t.fold:
+                return "text"
+            if self.norm in t.norm:
+                return "text-normalized"
+        else:
+            if t.ndigits >= self.ndigits and self.digit_re.search(t.nfkc):
+                return "digits"
+            d = t.dec
+            if d is not None and d == d.to_integral_value() and int(d) == self.number:
+                return "number-leading-zero-dropped" if self.leading_zero else "number"
+        if date_style and self.serials:
+            d, serial = t.dec, self.serials[1 if date1904 else 0]
+            # int() keeps the day of a date-time serial such as 45000.75
+            if d is not None and serial is not None and int(d) == serial:
+                return "date-serial"
+        return None
+
+    def mentioned_in(self, text):
+        """Broader than match(), for redaction: also the XML-escaped form and the integer inside longer text."""
+        t = text if isinstance(text, _Text) else _Text(text)
+        return bool(self.match(t)) or self.esc in t.fold or (self.number is not None and str(self.number) in t.nfkc)
+
+
+class _Stop(Exception):
+    """A scan limit was reached; the scan ends and the report says which limit."""
+
+
+class Scan:
+    def __init__(self, values, limits):
+        self.values = [Value(i, v) for i, v in values]
+        self.limits = limits
+        self.findings, self.problems, self.limits_hit = [], [], []
+        self.parsed, self.gaps, self.not_inspected = [], [], []
+        self.fatal = None  # (verdict, reason)
+        self.date1904 = False
+        self._seen, self.work, self.strict = set(), 0, False
+
+    def _spend(self, n):
+        # one work unit ~ one value checked against up to 4 KiB of text
+        self.work += len(self.values) * (1 + n // 4096)
+        if self.work > self.limits["max_scan_work"]:
+            self.limits_hit.append("max_scan_work")
+            self.problems.append("scan work budget (max_scan_work) reached: the rest of the package was not checked")
+            raise _Stop
+
+    def _add(self, f):
+        key = frozenset(f.items())
+        if key in self._seen:
+            return
+        if len(self.findings) >= self.limits["max_findings"]:
+            self.limits_hit.append("max_findings")
+            raise _Stop
+        self._seen.add(key)
+        self.findings.append(f)
+
+    def unit(self, text, loc, date_style=False):
+        if not text:
+            return
+        self._spend(len(text))
+        t = _Text(text)
+        for v in self.values:
+            how = v.match(t, date_style, self.date1904)
+            if how:
+                self._add({"value_id": v.id, "match": how, **loc})
+
+    def bytes_unit(self, data, loc):
+        self._spend(len(data) // 16)   # bytes.__contains__ is a C scan, far cheaper per byte than match()
+        for v in self.values:
+            for form, enc in v.byte_forms.items():
+                if form in data:
+                    self._add({"value_id": v.id, "match": "raw-bytes", **loc, "where": enc})
+                    break
+
+
+# ------------------------------------------------------------ safe reading
+
+def _read_member(z, info, lim, budget):
+    """Bounded read. Returns (bytes, None) or (None, reason)."""
+    if info.flag_bits & 0x1:
+        return None, "encrypted ZIP member"
+    if info.file_size > lim["max_member_bytes"]:
+        return None, "declared size over max_member_bytes"
+    if info.file_size > lim["ratio_floor_bytes"] and info.file_size > lim["max_ratio"] * max(info.compress_size, 1):
+        return None, "compression ratio over max_ratio (possible ZIP bomb)"
+    cap = min(lim["max_member_bytes"], lim["max_total_bytes"] - budget[0])
+    out = bytearray()
+    try:
+        with z.open(info) as f:
+            while True:
+                chunk = f.read(1 << 16)
+                if not chunk:
+                    break
+                out += chunk
+                if len(out) > cap:
+                    return None, "decompressed size over limit"
+    except (zipfile.BadZipFile, NotImplementedError, zlib.error, EOFError, RuntimeError, OSError) as e:
+        return None, f"unreadable member ({type(e).__name__})"
+    budget[0] += len(out)
+    return bytes(out), None
+
+
+def safe_parse(data, max_elements, extras=None):
+    """Parse XML with no DTD, no entities, no external resolution, bounded element count.
+
+    The checks run inside expat on a first pass, so they see the document in whatever
+    encoding expat itself detects (UTF-8, UTF-16LE/BE with or without BOM, declared
+    8-bit encodings); nothing is built until that pass succeeds. ElementTree drops
+    comments and processing instructions, so a caller that passes a list as extras gets
+    them from that same pass as ("comment", text) and ("pi", "target data") pairs.
+    """
+    p = expat.ParserCreate()
+    count = [0]
+
+    def refuse(*_):
+        raise UnsafeXML("DTD/entity declaration rejected (not parsed, not expanded)")
+
+    def start(*_):
+        count[0] += 1
+        if count[0] > max_elements:
+            raise UnsafeXML("element count over max_xml_elements")
+
+    p.StartDoctypeDeclHandler = p.EntityDeclHandler = refuse
+    p.StartElementHandler = start
+    if extras is not None:
+        def comment(text):
+            start()   # comments and PIs count toward the same element bound
+            extras.append(("comment", text))
+
+        def pi(target, body):
+            start()
+            extras.append(("pi", f"{target} {body}"))
+        p.CommentHandler, p.ProcessingInstructionHandler = comment, pi
+    try:
+        p.Parse(data, True)
+        return ET.fromstring(data)
+    except (expat.ExpatError, ET.ParseError) as e:
+        raise UnsafeXML(f"not well-formed XML ({type(e).__name__})") from None
+
+
+# ------------------------------------------------------------ main entry
+
+def verify(path, values, limits=None, strict=False):
+    """strict=True also makes coverage gaps (images not OCR'd) a reason for INCOMPLETE."""
+    lim = {**DEFAULT_LIMITS, **(limits or {})}
+    scan = Scan(check_values(values), lim)
+    scan.strict = bool(strict)
+    report = {"tool": "xlsx-leakbench-verify", "version": __version__, "file": os.path.basename(path)}
+    try:
+        size = os.path.getsize(path)
+        with open(path, "rb") as fh:
+            head = fh.read(8)
+            report["sha256"] = _sha256(fh) if size <= lim["max_file_bytes"] else None
+    except OSError as e:
+        raise UsageError(f"cannot read input file: {type(e).__name__}") from None
+    if size > lim["max_file_bytes"]:
+        scan.fatal = ("INCOMPLETE", "file larger than max_file_bytes")
+    elif head == OLE_MAGIC:
+        scan.fatal = ("UNSUPPORTED", "OLE compound file (encrypted XLSX or legacy XLS); not inspected")
+    else:
+        try:
+            with zipfile.ZipFile(path) as z:
+                _scan_zip(z, scan)
+        except zipfile.BadZipFile:
+            scan.fatal = ("MALFORMED", "not a readable ZIP/OPC package")
+        except _Stop:
+            pass  # the limit is recorded in scan.limits_hit
+    return _finish(report, scan)
+
+
+def _opc_key(name):
+    """OPC compares part names as case-insensitive ASCII (ECMA-376 Part 2); bytes.lower() folds ASCII only."""
+    return name.encode("utf-8", "surrogatepass").lower()
+
+
+def _sha256(fh):
+    fh.seek(0)
+    h = hashlib.sha256()
+    for chunk in iter(lambda: fh.read(1 << 20), b""):
+        h.update(chunk)
+    return h.hexdigest()
+
+
+def _scan_zip(z, scan):
+    lim = scan.limits
+    infos = [i for i in z.infolist() if not i.is_dir()]
+    if len(infos) > lim["max_members"]:
+        scan.fatal = ("INCOMPLETE", "member count over max_members")
+        return
+    names = [i.filename for i in infos]
+    if len(names) != len(set(names)):
+        scan.fatal = ("MALFORMED", "duplicate ZIP member names (ambiguous package)")
+        return
+    if len(names) != len({_opc_key(n) for n in names}):
+        scan.fatal = ("MALFORMED", "ZIP member names that differ only in ASCII case (equivalent OPC part names)")
+        return
+    bad = [n for n in names if n.startswith("/") or "\\" in n or ":" in n or ".." in n.split("/")]
+    if bad:
+        scan.fatal = ("MALFORMED", f"{len(bad)} member name(s) are not valid OPC part names")
+        return
+    budget, raw = [0], {}
+    for info in infos:
+        scan.unit(info.filename, {"kind": "part-name", "part": info.filename, "where": ""})
+        data, why = _read_member(z, info, lim, budget)
+        if why:
+            scan.not_inspected.append({"part": info.filename, "reason": why})
+        else:
+            raw[info.filename] = data
+    if "[Content_Types].xml" not in raw:
+        if not any(n["part"] == "[Content_Types].xml" for n in scan.not_inspected):
+            scan.fatal = ("MALFORMED", "missing [Content_Types].xml (not an OPC package)")
+        return
+    roots = {}
+    for name, data in raw.items():
+        ext = name.rsplit(".", 1)[-1].lower()
+        if ext in ("xml", "rels", "vml", "svg"):
+            extras = []
+            try:
+                roots[name] = safe_parse(data, lim["max_xml_elements"], extras)
+                scan.parsed.append(name)
+                for i, (what, text) in enumerate(extras):
+                    kind = "xml-comment" if what == "comment" else "xml-processing-instruction"
+                    scan.unit(text, {"kind": kind, "part": name, "where": f"{what}{i}"})
+                if ext == "svg":
+                    scan.gaps.append({"part": name, "reason": "svg: text checked as XML; embedded raster images not OCR'd"})
+            except UnsafeXML as e:
+                scan.not_inspected.append({"part": name, "reason": str(e)})
+                scan.bytes_unit(data, {"kind": "unparsed-xml-bytes", "part": name})
+        else:
+            scan.bytes_unit(data, {"kind": "binary-bytes", "part": name})
+            if _is_image(ext, data):
+                scan.gaps.append({"part": name, "reason": IMAGE_GAP})
+            else:  # includes printer settings: DEVMODE driver-private data is opaque
+                why = "image extension without a matching image signature" if ext in IMAGE_MAGIC or ext == "emf" else "binary part"
+                scan.not_inspected.append({"part": name, "reason": why + ": byte-scanned (utf-8/utf-16) only"})
+    ct = roots.get("[Content_Types].xml")
+    defaults = {e.get("Extension", "").lower(): e.get("ContentType", "") for e in ct if local(e.tag) == "Default"} if ct is not None else {}
+    overrides = {e.get("PartName", ""): e.get("ContentType", "") for e in ct if local(e.tag) == "Override"} if ct is not None else {}
+
+    def ctype(n):
+        return overrides.get("/" + n) or defaults.get(n.rsplit(".", 1)[-1].lower(), "")
+
+    rels = _all_rels(roots)
+    office = [t for t in rels.get("", {}).values() if t[0] == "officeDocument"]
+    wb = office[0][1] if office else "xl/workbook.xml"
+    if wb.endswith(".bin") or "binary" in ctype(wb):
+        scan.fatal = ("UNSUPPORTED", "binary workbook (XLSB) is not supported")
+        return
+    if wb not in roots:
+        if wb in raw or any(n["part"] == wb for n in scan.not_inspected):
+            scan.problems.append("workbook part could not be parsed")
+        else:
+            scan.fatal = ("MALFORMED", "workbook part missing")
+        _generic_all(scan, roots, set())
+        return
+    model = _model(roots, rels, wb, scan)
+    done = set()
+    _walk_workbook(scan, wb, roots[wb]); done.add(wb)
+    sst_refs = {}
+    for idx, (part, state) in model["sheets"].items():
+        if part in roots:
+            _walk_sheet(scan, part, roots[part], idx, state, model["date_xfs"], sst_refs)
+            done.add(part)
+    if model["sst"] in roots:
+        _walk_sst(scan, model["sst"], roots[model["sst"]], sst_refs)
+        done.add(model["sst"])
+    for part, root in roots.items():
+        tag = local(root.tag)
+        if tag == "comments":
+            _walk_comments(scan, part, root, model["comment_sheet"].get(part))
+        elif tag == "pivotCacheDefinition":
+            _walk_pivot_def(scan, part, root)
+        elif tag == "pivotCacheRecords":
+            _walk_pivot_records(scan, part, root)
+        elif tag == "DataMashup":  # Power Query: a base64 ZIP inside XML; text scan cannot see into it
+            scan.not_inspected.append({"part": part, "reason": "Power Query mashup: base64 package not decoded"})
+            continue
+        elif part.startswith("docProps/"):  # text and attributes, e.g. a custom property's name
+            _generic(scan, part, root, set(), "document-property")
+        else:
+            continue
+        done.add(part)
+    _generic_all(scan, roots, done)
+
+
+def _is_image(ext, data):
+    if ext == "emf":
+        return data[:4] == b"\x01\x00\x00\x00" and data[40:44] == b" EMF"
+    return any(data.startswith(m) for m in IMAGE_MAGIC.get(ext, ()))
+
+
+def _all_rels(roots):
+    """{source_part: {rId: (type_local, target_part_or_None)}}"""
+    out = {}
+    for name, root in roots.items():
+        if not name.endswith(".rels"):
+            continue
+        m = out.setdefault(source_for_rels(name), {})
+        for r in root:
+            external = r.get("TargetMode") == "External"
+            m[r.get("Id")] = (rel_type(r.get("Type")), None if external else resolve_target(name, r.get("Target", "")))
+    return out
+
+
+def _rid(el):
+    return next((v for k, v in el.attrib.items() if k.startswith("{") and local(k) == "id"), None)
+
+
+def _model(roots, rels, wb, scan):
+    root = roots[wb]
+    wb_rels = rels.get(wb, {})
+    for el in root:
+        if local(el.tag) == "workbookPr" and el.get("date1904") in ("1", "true"):
+            scan.date1904 = True
+    sheets = {}
+    for idx, s in enumerate((e for e in root.iter() if local(e.tag) == "sheet"), 1):
+        ty, part = wb_rels.get(_rid(s), (None, None))
+        sheets[idx] = (part, s.get("state", "visible"))
+    sst = next((t for ty, t in wb_rels.values() if ty == "sharedStrings"), None)
+    styles = next((t for ty, t in wb_rels.values() if ty == "styles"), None)
+    date_xfs = set()
+    if styles in roots:
+        custom = {}
+        for el in roots[styles].iter():
+            if local(el.tag) == "numFmt":
+                code = re.sub(r'"[^"]*"|\\.|\[[^\]]*\]', "", el.get("formatCode", ""))
+                custom[el.get("numFmtId")] = bool(re.search(r"[dmy]", code, re.I))
+        xfs = next((e for e in roots[styles] if local(e.tag) == "cellXfs"), [])
+        for i, xf in enumerate(xf for xf in xfs if local(xf.tag) == "xf"):
+            fid = xf.get("numFmtId", "0")
+            if (fid.isdigit() and int(fid) in DATE_FMT_IDS) or custom.get(fid):
+                date_xfs.add(i)
+    comment_sheet = {}
+    for idx, (part, _) in sheets.items():
+        for ty, t in rels.get(part, {}).values():
+            if ty == "comments":
+                comment_sheet[t] = idx
+    return {"sheets": sheets, "sst": sst, "date_xfs": date_xfs, "comment_sheet": comment_sheet}
+
+
+def _kids(el, name):
+    return [e for e in el if local(e.tag) == name]
+
+
+def _text(el, skip=("rPh",)):
+    """Concatenated <t> text under el, ignoring phonetic runs."""
+    out, stack = [], [el]
+    while stack:
+        e = stack.pop()
+        if local(e.tag) in skip:
+            continue
+        if local(e.tag) == "t" and e.text:
+            out.append(e.text)
+        stack.extend(reversed(list(e)))
+    return "".join(out)
+
+
+def _t_texts(root):
+    """Claims the text of every <t> under root (already reported as part of a joined string)."""
+    return {t: {"#text"} for t in root.iter() if local(t.tag) == "t"}
+
+
+def _walk_workbook(scan, part, root):
+    claimed = {}
+    for i, s in enumerate((e for e in root.iter() if local(e.tag) == "sheet"), 1):
+        scan.unit(s.get("name"), {"kind": "sheet-name", "part": part, "where": f"sheet{i}"})
+        claimed[s] = {"name"}
+    for i, d in enumerate(e for e in root.iter() if local(e.tag) == "definedName"):
+        scan.unit(d.text, {"kind": "defined-name", "part": part, "where": f"name{i}"})
+        for a in DEFINED_NAME_TEXT:
+            scan.unit(d.get(a), {"kind": "defined-name", "part": part, "where": f"name{i}@{a}"})
+        claimed[d] = {"#text", *DEFINED_NAME_TEXT}
+    _generic(scan, part, root, set(), "xml", claimed)
+
+
+def _visibility(state, row_hidden, col_hidden):
+    if state == "veryHidden":
+        return "very-hidden-sheet"
+    if state == "hidden":
+        return "hidden-sheet"
+    if row_hidden:
+        return "hidden-row"
+    return "hidden-column" if col_hidden else "visible"
+
+
+def _walk_sheet(scan, part, root, idx, state, date_xfs, sst_refs):
+    hidden_cols = []
+    for cols in _kids(root, "cols"):
+        for c in _kids(cols, "col"):
+            if c.get("hidden") in ("1", "true"):
+                hidden_cols.append((int(c.get("min", 0)), int(c.get("max", 0))))
+    handled = set()
+    for sd in _kids(root, "sheetData"):
+        handled.add(sd)
+        row_no = 0
+        for row in _kids(sd, "row"):
+            row_no = int(row.get("r") or row_no + 1)
+            row_hidden = row.get("hidden") in ("1", "true")
+            col_no = 0
+            for c in _kids(row, "c"):
+                parsed = split_ref(c.get("r", ""))
+                col_no = parsed[0] if parsed else col_no + 1
+                ref = c.get("r") or f"{_col(col_no)}{row_no}"
+                vis = _visibility(state, row_hidden, any(a <= col_no <= b for a, b in hidden_cols))
+                t = c.get("t", "n")
+                f, v, inl = (next(iter(_kids(c, k)), None) for k in ("f", "v", "is"))
+                loc = {"part": part, "sheet": idx, "where": ref, "visibility": vis}
+                if f is not None:
+                    scan.unit(f.text, {"kind": "formula-text", **loc})
+                vtext = v.text if v is not None else None
+                if inl is not None:
+                    scan.unit(_text(inl), {"kind": "inline-string", **loc})
+                    for ph in _kids(inl, "rPh"):
+                        scan.unit(_text(ph, skip=()), {"kind": "inline-string-phonetic", **loc})
+                    _generic(scan, part, inl, set(), "worksheet-other", _t_texts(inl))  # e.g. run font names
+                if t == "s":
+                    if vtext and vtext.strip().isdigit():
+                        sst_refs.setdefault(int(vtext), []).append((f"sheet{idx}!{ref}", vis))
+                else:  # any other type, including b and e, whose <v> should hold no text but may
+                    s = c.get("s", "0")
+                    scan.unit(vtext, {"kind": "formula-cache" if f is not None else "cell", **loc},
+                              date_style=t == "n" and s.isdigit() and int(s) in date_xfs)
+    _generic(scan, part, root, handled, "worksheet-other")
+
+
+def _col(n):
+    s = ""
+    while n:
+        n, r = divmod(n - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+def _walk_sst(scan, part, root, sst_refs):
+    for i, si in enumerate(_kids(root, "si")):
+        refs = sst_refs.get(i, [])
+        vis = "unreferenced" if not refs else ("visible" if any(v == "visible" for _, v in refs) else refs[0][1])
+        where = ",".join(r for r, _ in refs) or "unreferenced"
+        scan.unit(_text(si), {"kind": "shared-string", "part": part, "where": where, "index": i, "visibility": vis})
+        for ph in _kids(si, "rPh"):
+            scan.unit(_text(ph, skip=()), {"kind": "shared-string-phonetic", "part": part, "where": where, "index": i})
+    _generic(scan, part, root, set(), "xml", _t_texts(root))  # run properties such as font names
+
+
+def _walk_comments(scan, part, root, sheet_idx):
+    claimed = {}
+    for cl in _kids(root, "commentList"):
+        for c in _kids(cl, "comment"):
+            loc = {"kind": "comment", "part": part, "where": c.get("ref", "")}
+            if sheet_idx:
+                loc["sheet"] = sheet_idx
+            scan.unit(_text(c), loc)
+            claimed.update(_t_texts(c))
+    _generic(scan, part, root, set(), "xml", claimed)
+
+
+def _walk_pivot_def(scan, part, root):
+    claimed = {}
+    for fi, cf in enumerate(e for e in root.iter() if local(e.tag) == "cacheField"):
+        loc = {"kind": "pivot-cache-field-name", "part": part}
+        scan.unit(cf.get("name"), {**loc, "where": f"field{fi}"})
+        scan.unit(cf.get("caption"), {**loc, "where": f"field{fi}@caption"})
+        claimed[cf] = {"name", "caption"}
+        for si in _kids(cf, "sharedItems"):
+            for attr in ("minValue", "maxValue", "minDate", "maxDate"):
+                scan.unit(si.get(attr), {"kind": "pivot-cache-field-stats", "part": part, "where": f"field{fi}/{attr}"})
+            claimed[si] = {"minValue", "maxValue", "minDate", "maxDate"}
+            for ii, item in enumerate(si):
+                loc = {"kind": "pivot-cache-shared-item", "part": part}
+                scan.unit(item.get("v"), {**loc, "where": f"field{fi}/item{ii}"})
+                scan.unit(item.get("c"), {**loc, "where": f"field{fi}/item{ii}@c"})   # item caption
+                claimed[item] = {"v", "c"}
+    # the rest (calculated-field formulas, group items, refreshedBy, source names) is checked generically
+    _generic(scan, part, root, set(), "xml", claimed)
+
+
+def _walk_pivot_records(scan, part, root):
+    claimed = {}
+    for ri, r in enumerate(_kids(root, "r")):
+        for fi, item in enumerate(r):
+            if local(item.tag) != "x":
+                scan.unit(item.get("v"), {"kind": "pivot-cache-record", "part": part, "where": f"record{ri}/field{fi}"})
+                claimed[item] = {"v"}
+    _generic(scan, part, root, set(), "xml", claimed)
+
+
+def _generic(scan, part, root, skip, kind, claimed=None):
+    """Every text node, tail and attribute value outside the skipped subtrees.
+
+    claimed maps an element to what a specialized walker already reported for it (attribute local names,
+    "#text"), so nothing is reported twice. Index, count and id attributes (STRUCTURAL_ATTRS, and v on a
+    pivot <x> index) are skipped: a structural number is not a known value even when the digits agree.
+    """
+    claimed = claimed or {}
+    stack = [root]
+    while stack:
+        el = stack.pop()
+        if el in skip:
+            continue
+        name, done = local(el.tag), claimed.get(el, ())
+        if "#text" not in done:
+            scan.unit(el.text, {"kind": kind, "part": part, "where": name})
+        scan.unit(el.tail, {"kind": kind, "part": part, "where": name + "+tail"})
+        for k, v in el.attrib.items():
+            a = local(k)
+            if a not in done and a not in STRUCTURAL_ATTRS and not (name == "x" and a == "v"):
+                scan.unit(v, {"kind": kind, "part": part, "where": f"{name}@{a}"})
+        stack.extend(el)
+
+
+def _generic_all(scan, roots, done):
+    for part, root in roots.items():
+        if part not in done:
+            _generic(scan, part, root, set(), "xml")
+
+
+# ------------------------------------------------------------ verdict and output
+
+def _finish(report, scan):
+    strict = scan.strict
+    if scan.fatal:
+        scan.problems.insert(0, scan.fatal[1])
+    complete = not (scan.fatal or scan.not_inspected or scan.problems or scan.limits_hit or (strict and scan.gaps))
+    if scan.findings:
+        verdict = "LEAK"   # a finding is certain whatever else was or was not inspected
+    elif scan.fatal:
+        verdict = scan.fatal[0]
+    else:
+        verdict = "CLEAN" if complete else "INCOMPLETE"
+    truncated = "max_findings" in scan.limits_hit
+    notes = []
+    if truncated:
+        notes.append(f"findings stopped at max_findings ({scan.limits['max_findings']}); the scan ended there, "
+                     "so later parts were not checked")
+    if scan.gaps:
+        notes.append(f"{len(scan.gaps)} image part(s) not OCR'd: text drawn inside images was not checked"
+                     + (" (strict mode: counted as incomplete)" if strict else ""))
+    if verdict == "CLEAN":
+        notes.append("CLEAN means no listed value in the inspected content listed under coverage")
+    report.update({
+        "verdict": verdict,
+        "exit_code": EXIT_CODES[verdict],
+        "strict": strict,
+        "notes": notes,
+        "values_checked": [v.id for v in scan.values],
+        "findings": scan.findings,
+        "findings_truncated": truncated,
+        "coverage": {
+            "complete": complete,
+            "parts_parsed": len(scan.parsed),
+            "ocr_performed": False,
+            "coverage_gaps": scan.gaps,
+            "not_inspected": scan.not_inspected,
+            "limits_hit": scan.limits_hit,
+            "checked_kinds": CHECKED_KINDS,
+        },
+        "problems": scan.problems,
+    })
+    return redact(report, scan.values)
+
+
+def redact(report, values):
+    """Last-line guard: no known value, or a normalized or numeric form of one, may appear in a report.
+
+    Any untrusted string (file and part names, locations, problems) that mentions a value through any form
+    match() accepts, the XML-escaped form, or the integer inside longer text is replaced *as a whole* by
+    [REDACTED:<ids>], so no partial or normalized form survives beside the token. Fields in STATIC_FIELDS
+    hold only fixed tokens and are never changed; a value that equals such a fixed string (say "CLEAN")
+    therefore stays visible there, which reveals nothing the tool's own schema does not already contain.
+    Inside OPAQUE_FIELDS (JSON supplied by a third party) keys and numbers are checked as well.
+    values: Value objects or (id, value) pairs.
+    """
+    vals = [v if isinstance(v, Value) else Value(*v) for v in values]
+
+    def token(s):
+        t = _Text(s)
+        ids = [v.id for v in vals if v.mentioned_in(t)]
+        return f"[REDACTED:{','.join(ids)}]" if ids else None
+
+    def clean(x, opaque):
+        if isinstance(x, str):
+            return token(x) or x
+        if opaque and isinstance(x, (int, float)) and not isinstance(x, bool):
+            return token(str(x)) or x
+        if isinstance(x, list):
+            return [clean(i, opaque) for i in x]
+        if isinstance(x, dict):
+            out = {}
+            for k, i in x.items():
+                if not opaque and k in STATIC_FIELDS:
+                    out[k] = i
+                    continue
+                nk = (token(k) or k) if opaque and isinstance(k, str) else k
+                while nk in out:   # two keys redacted to the same token
+                    nk += "+"
+                out[nk] = clean(i, opaque or k in OPAQUE_FIELDS)
+            return out
+        return x
+    return clean(report, False)
+
+
+def format_text(report):
+    lines = [f"XLSX-LeakBench verify {report['version']}",
+             f"file: {report['file']}  sha256: {(report.get('sha256') or 'n/a')[:16]}",
+             f"verdict: {report['verdict']} (exit {report['exit_code']})"]
+    lines += [f"note: {n}" for n in report["notes"]]
+    lines.append(f"findings: {len(report['findings'])}" + (" (truncated)" if report.get("findings_truncated") else ""))
+    for f in report["findings"]:
+        extra = "".join(f"  {k}={f[k]}" for k in ("sheet", "visibility") if k in f)
+        lines.append(f"  [{f['value_id']}] {f['kind']} in {f['part']} at {f['where'] or '-'}  match={f['match']}{extra}")
+    cov = report["coverage"]
+    lines.append(f"coverage: {cov['parts_parsed']} XML parts parsed, {len(cov['coverage_gaps'])} gap(s), "
+                 f"{len(cov['not_inspected'])} not fully inspected, OCR: no"
+                 + (f", limits hit: {', '.join(cov['limits_hit'])}" if cov.get("limits_hit") else ""))
+    for g in cov["coverage_gaps"]:
+        lines.append(f"  gap: {g['part']}: {g['reason']}")
+    for n in cov["not_inspected"]:
+        lines.append(f"  not inspected: {n['part']}: {n['reason']}")
+    for p in report["problems"]:
+        lines.append(f"problem: {p}")
+    return "\n".join(lines)

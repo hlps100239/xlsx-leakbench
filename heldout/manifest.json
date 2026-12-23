@@ -1,0 +1,722 @@
+{
+  "schema": "xlsx-leakbench-manifest/1",
+  "set": "heldout",
+  "generator": "tools/make_heldout.py",
+  "writer": {
+    "name": "openpyxl",
+    "version": "3.1.5",
+    "python": "3.11.9"
+  },
+  "values_file": "values.json",
+  "normalization": "ZIP member timestamps and docProps/core.xml dcterms:modified are rewritten to fixed values (tools/_repack.py); all other bytes are as openpyxl wrote them. sha256 depends on the zlib build (members are deflated); content_sha256 does not.",
+  "expectations": "Expected findings were written before the first verifier run. That run (results/heldout-first-run/) assumed openpyxl writes text to the shared string table; the raw XML shows openpyxl 3.1.5 writes inline strings. The 10 affected expectations were corrected to inline-string in the sheet part. The verifier was not changed.",
+  "validation": "Every case was read back with openpyxl, which confirmed the planted location. Structural checks run in the test suite. All 22 were also opened read-only in desktop Excel (results/excel/EXCEL-RUN.md). Supplemental LibreOfficeDev alpha round-trip evidence is in LOCAL_VALIDATION.md.",
+  "fixtures": [
+    {
+      "id": "H01_visible_cell",
+      "category": "leak",
+      "description": "Marker in a visible cell (openpyxl 3.1 writes text cells as inline strings).",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "inline-string",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "A5",
+            "visibility": "visible"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H01_visible_cell.xlsx",
+      "sha256": "c6b5bda63f6244a533b68c9d44efddba07acb1db726aac4badb6b1d4b558cf3e",
+      "content_sha256": "bb22eedc2ab73c2aeeff16ac6a677feb4481d6012c4380119167667054d39e13"
+    },
+    {
+      "id": "H02_number_leading_zero",
+      "category": "leak",
+      "description": "Digit marker written as an integer (leading zero lost).",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-NUM",
+            "kind": "cell",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "B5",
+            "match": "number-leading-zero-dropped"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H02_number_leading_zero.xlsx",
+      "sha256": "de04acdb30bc78d9bd607fb202353ab00c579406147dc478e9022f17e31add66",
+      "content_sha256": "7a329041ae8f744efd12e9d1ae91618ecc9f70df39eb55a79de95947abc82aa1"
+    },
+    {
+      "id": "H03_date",
+      "category": "leak",
+      "description": "Date marker written as a Python date (openpyxl stores a serial with a date format).",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-DATE",
+            "kind": "cell",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "B5",
+            "match": "date-serial"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H03_date.xlsx",
+      "sha256": "e8cfa528dc99a6de0eed8e7723addb1e0f8e20dd8e2e9d9b3c2fe9dd5680ecff",
+      "content_sha256": "388f77e56e04979131d7d63dcaeaa6f3cf3a5b5263ae0a4ea84dfa32dd98b53a"
+    },
+    {
+      "id": "H04_hidden_sheet",
+      "category": "leak",
+      "description": "Marker on a hidden sheet.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "inline-string",
+            "part": "xl/worksheets/sheet2.xml",
+            "where": "A1",
+            "visibility": "hidden-sheet"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H04_hidden_sheet.xlsx",
+      "sha256": "1e3557beb906f5b746c1d1e36c28a90fd5801e2cc345aebce71b014799e24db7",
+      "content_sha256": "11ab4eac7721f2b58c01df7e5ea1fe62831e7228385fd06a2e141651d6842ab3"
+    },
+    {
+      "id": "H05_very_hidden_sheet",
+      "category": "leak",
+      "description": "Marker on a veryHidden sheet.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "inline-string",
+            "part": "xl/worksheets/sheet2.xml",
+            "where": "A1",
+            "visibility": "very-hidden-sheet"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H05_very_hidden_sheet.xlsx",
+      "sha256": "3f6e92f6e508d127fdb2d92259bb1dac256db6cc9679d70b44b3e67db80b3ee2",
+      "content_sha256": "5bfcb80654428ab1045dc0d18393667662a972a0a48752f5694259bca79645a8"
+    },
+    {
+      "id": "H06_hidden_row",
+      "category": "leak",
+      "description": "Marker in a hidden row.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "inline-string",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "A7",
+            "visibility": "hidden-row"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H06_hidden_row.xlsx",
+      "sha256": "95fd5420763a6d1fc350337fbfeb3551c009ae963e117caaea36b1bb8d647efe",
+      "content_sha256": "92edf551c776c989453ddcb36bfd3cd69d996a2fe8deaba99e14fd277c785e23"
+    },
+    {
+      "id": "H07_hidden_column",
+      "category": "leak",
+      "description": "Marker in a hidden column.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "inline-string",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "D2",
+            "visibility": "hidden-column"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H07_hidden_column.xlsx",
+      "sha256": "d30f97a0d46371388be07c02db0edcb563b3626c4c15deef4e6dd2cccc3936a3",
+      "content_sha256": "933d7f7d693266b214984992cdcec8f004f784e3f1f56b8e1008d8dbcc355916"
+    },
+    {
+      "id": "H08_comment",
+      "category": "leak",
+      "description": "Marker only in a cell comment (openpyxl writes comments plus a VML drawing).",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "comment",
+            "part": "xl/comments/comment1.xml",
+            "where": "B2",
+            "sheet": 1
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H08_comment.xlsx",
+      "sha256": "0655a1af486196a9e6012503a280b092896fa894e4bf7c1480da686d5d1ed9e2",
+      "content_sha256": "a188e2dffa96346d00c26fd7d0c2233fc4a1b33f14ee53db82fcd4e8d9108b31"
+    },
+    {
+      "id": "H09_formula_text",
+      "category": "leak",
+      "description": "Marker only inside formula text (openpyxl writes no cached result).",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "formula-text",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "C5"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H09_formula_text.xlsx",
+      "sha256": "eb1f71682a8064d9f6ee7943f900129be5cb0e81bc77c556747fe76c0de98068",
+      "content_sha256": "3c6b744fb12c072230fd03b3fa49a78e8429e206532848c3b87fafae7ea74e6e"
+    },
+    {
+      "id": "H10_defined_name",
+      "category": "leak",
+      "description": "Marker as a defined-name constant.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "defined-name",
+            "part": "xl/workbook.xml",
+            "where": "name0"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H10_defined_name.xlsx",
+      "sha256": "292dce36371bc0b449fa57fa1843057a2bfffadae318df8498ad081e4c12c64a",
+      "content_sha256": "fbe5df674e81e8edea310d496f1dca300e9a570be2ac93f23490578733766527"
+    },
+    {
+      "id": "H11_keywords_property",
+      "category": "leak",
+      "description": "Marker in the keywords document property.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "document-property",
+            "part": "docProps/core.xml",
+            "where": "keywords"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H11_keywords_property.xlsx",
+      "sha256": "15466390115b5b361fbacf79a7015e123cc808897de0703b7ebbca595214602f",
+      "content_sha256": "f1989a7b16a0bd90bb241d66a6bb5709760b74c0cb28eb32b6db63f781f374f7"
+    },
+    {
+      "id": "H12_sheet_title",
+      "category": "leak",
+      "description": "Marker used as a sheet title.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "sheet-name",
+            "part": "xl/workbook.xml",
+            "where": "sheet2"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H12_sheet_title.xlsx",
+      "sha256": "904749cdb7aa27b1987b7852da13dc0e40d82fe41b5f0458df5a9a61f0560e1f",
+      "content_sha256": "30b4c22a1d2b68ec5ca1321fd1952319f6671a430e9760fdebee969c76608cc2"
+    },
+    {
+      "id": "H13_rich_text_split",
+      "category": "leak",
+      "description": "Marker split across two rich-text runs (second run bold).",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "inline-string",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "A5"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H13_rich_text_split.xlsx",
+      "sha256": "33e2c17273212b35cbda1b921947a6fe4be9f7ff74bdd3c69ea3f341ee7255d9",
+      "content_sha256": "83f5b699fa1115fdd8062cba8677656a67b51ecfe2595cff3b5b0b6406a2168c"
+    },
+    {
+      "id": "H14_unicode_nfd",
+      "category": "leak",
+      "description": "Non-ASCII marker stored in decomposed (NFD) form.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-UNI",
+            "kind": "inline-string",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "A5",
+            "match": "text-normalized"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H14_unicode_nfd.xlsx",
+      "sha256": "7d5a8920754087ff3133ba79424ebda82db8d64f53d328b43be29a193ebae685",
+      "content_sha256": "137f08a29fbc7c089d875a524e9cd0c345c1b1ee26f25db08760165e694d8bb8"
+    },
+    {
+      "id": "H15_validation_prompt",
+      "category": "leak",
+      "description": "Marker only in a data-validation input prompt.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "worksheet-other",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "dataValidation@prompt"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H15_validation_prompt.xlsx",
+      "sha256": "5e488ef150397390a9f81f27e269a43ee33fa35335bd475666ad06d205c8e78a",
+      "content_sha256": "ee7fac115cb12ff0dca6fb0cf1d442efec91de18533ae6da10395c10f04a618b"
+    },
+    {
+      "id": "H16_page_header",
+      "category": "leak",
+      "description": "Marker only in the page header (print layout).",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "worksheet-other",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "oddHeader"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H16_page_header.xlsx",
+      "sha256": "724953d36649e888524d6493af72d52fdfe5c82b1b6dea80742b1986f06ce719",
+      "content_sha256": "c791f62d3ded9f67758769edad1daafc7d428f3616ec137da0bf477ed3d177a8"
+    },
+    {
+      "id": "H17_number_format_literal",
+      "category": "leak",
+      "description": "Marker as literal text inside a custom number format.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "xml",
+            "part": "xl/styles.xml",
+            "where": "numFmt@formatCode"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H17_number_format_literal.xlsx",
+      "sha256": "261b5bb2849ead1dc1c109f9cc1ccd6f8d09730f55b639bfad08269e25ada4f1",
+      "content_sha256": "52a23fd47f4745db543c6272927e5912b3caef6aacac3354ded5f554a64ee1c3"
+    },
+    {
+      "id": "H18_table_header",
+      "category": "leak",
+      "description": "Marker as a table column header: in the cell and in the table part.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "inline-string",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "C1",
+            "visibility": "visible"
+          },
+          {
+            "value_id": "H-TXT",
+            "kind": "xml",
+            "part": "xl/tables/table1.xml",
+            "where": "tableColumn@name"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H18_table_header.xlsx",
+      "sha256": "553b3ec804acea4d804abeadb7eea2135cccf6e07b41ef4c9168a62e4c303917",
+      "content_sha256": "e96e8214ed36bd9655e9175b98dd80d786c282d30549a7060a211ce77bd71628"
+    },
+    {
+      "id": "H19_digits_with_spaces",
+      "category": "leak",
+      "description": "Digit marker stored as text with spaces between groups.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-NUM",
+            "kind": "inline-string",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "A5",
+            "match": "digits"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H19_digits_with_spaces.xlsx",
+      "sha256": "eb3265e06ef14895af6d42c5c53fae38647729fa2421f289a4b444e55057ce25",
+      "content_sha256": "609860204c8eafbc283c1e0c4d77ee420fa070bfda3907eb6a864f4791bfdd2a"
+    },
+    {
+      "id": "H20_lowercase",
+      "category": "leak",
+      "description": "Text marker stored in lower case (matching is case-insensitive by design).",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "LEAK",
+        "findings": [
+          {
+            "value_id": "H-TXT",
+            "kind": "inline-string",
+            "part": "xl/worksheets/sheet1.xml",
+            "where": "A5",
+            "match": "text"
+          }
+        ]
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "H20_lowercase.xlsx",
+      "sha256": "6940cead68a108583eb60be5c8187f7787da2cf7dea3bf5707931fb8728e30f3",
+      "content_sha256": "bef8f274245b1610ff03403b0b5743b48ab1165863a88835b45d95f8e5956b6c"
+    },
+    {
+      "id": "HC01_clean_structures",
+      "category": "control",
+      "description": "Hidden sheet and row, comment, defined name, validation prompt, header, table, number format and rich text, all without markers.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "CLEAN",
+        "findings": []
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        },
+        {
+          "id": "P3",
+          "value": "Placeholder-Hidden"
+        },
+        {
+          "id": "P4",
+          "value": "Placeholder-Row"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "HC01_clean_structures.xlsx",
+      "sha256": "f3b9626b69ffae3d39aac0083d2a9623125afd9a634753449cc79c6ba71d0fcc",
+      "content_sha256": "bf01b74fc15865f88ffbdb9b8da08a144421bd5730cca29792de8e356ecc3f20"
+    },
+    {
+      "id": "HC02_clean_decoys",
+      "category": "control",
+      "description": "Near-miss decoys: truncated, one character off, off-by-one numbers and dates, the marker date's serial without a date format.",
+      "valid_xlsx": true,
+      "expected": {
+        "verdict": "CLEAN",
+        "findings": []
+      },
+      "preserve": [
+        {
+          "id": "P1",
+          "value": "Holdout-East"
+        },
+        {
+          "id": "P2",
+          "value": "Holdout-West"
+        },
+        {
+          "id": "P3",
+          "value": "HLDMARK-TXT-R5W"
+        },
+        {
+          "id": "P4",
+          "value": "HLDMARK-TXT-R5W2"
+        },
+        {
+          "id": "P5",
+          "value": "HLDMARK-ÜMLAUT-測"
+        }
+      ],
+      "oracle": "openpyxl 3.1.5 read-back confirmed",
+      "file": "HC02_clean_decoys.xlsx",
+      "sha256": "f343e4ce16d68aeff85b61cc458ba5f229418cc56de84848dd6d2cff981107bc",
+      "content_sha256": "5d3c243d12f62d2bce2fca0f8a1833404e341eda837fd8d638808b26ef832252"
+    }
+  ]
+}

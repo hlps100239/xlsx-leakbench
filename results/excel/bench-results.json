@@ -1,0 +1,68 @@
+{
+  "tool_version": "0.3.0",
+  "fixture_set": "excel",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "summary": {
+    "fixtures": 2,
+    "leakbench_verdicts_ok": 2,
+    "leakbench_locations_found": 1,
+    "locations_expected": 1,
+    "leakbench_unexpected_findings": 0,
+    "leakbench_attr_mismatches": 0,
+    "naive_grep_ok": 2,
+    "naive_grep_false_clean": 0,
+    "opc_pass": 2,
+    "opc_checked": 2,
+    "sha256_ok": 2,
+    "all_expected": true
+  },
+  "rows": [
+    {
+      "id": "E01_pivot_cache_marker",
+      "category": "leak",
+      "expected": "LEAK",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "LEAK",
+        "verdict_ok": true,
+        "found": 1,
+        "expected": 1,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "LEAK",
+        "ok": true
+      }
+    },
+    {
+      "id": "EC01_pivot_clean",
+      "category": "control",
+      "expected": "CLEAN",
+      "sha256_ok": true,
+      "opc_check": "pass",
+      "opc_problems": [],
+      "leakbench": {
+        "verdict": "CLEAN",
+        "verdict_ok": true,
+        "found": 0,
+        "expected": 0,
+        "missing": [],
+        "unexpected": [],
+        "attr_mismatch": [],
+        "not_inspected": 0,
+        "gaps": 0
+      },
+      "naive_grep": {
+        "verdict": "CLEAN",
+        "ok": true
+      }
+    }
+  ]
+}
