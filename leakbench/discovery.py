@@ -42,10 +42,39 @@ _SECRET_PATTERNS = (
     ("google_api_key", re.compile(r"(?<![A-Za-z0-9_-])AIza[A-Za-z0-9_-]{35}(?![A-Za-z0-9_-])")),
     ("slack_token", re.compile(r"(?<![A-Za-z0-9_-])xox[baprs]-[A-Za-z0-9-]{10,240}(?![A-Za-z0-9-])")),
     ("stripe_key", re.compile(r"(?<![A-Za-z0-9_])(?:sk|rk)_(?:live|test)_[A-Za-z0-9]{12,240}(?![A-Za-z0-9])")),
-    ("jwt", re.compile(r"(?<![A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{4,80}\.[A-Za-z0-9_-]{4,80}\.[A-Za-z0-9_-]{4,90}(?![A-Za-z0-9_\-])")),
+    ("jwt", re.compile(r"(?<![A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{4,2048}\.[A-Za-z0-9_-]{4,2048}\.[A-Za-z0-9_-]{4,2048}(?![A-Za-z0-9_\-])")),
 )
-_ASSIGNMENT = re.compile(r'(?i)(?:password|passwd|pwd|api[_ -]?key|secret[_ -]?key|access[_ -]?token|client[_ -]?secret|密碼|金鑰)\s*[:=：]\s*["\']?([^\s"\';,<>]{3,256})')
-_BEARER = re.compile(r"(?i)\bBearer[ \t]+([A-Za-z0-9._~+/=-]{10,256})(?![A-Za-z0-9._~+/=-])")
+_ASSIGNMENT = re.compile(r'(?i)(?<![A-Za-z0-9_])(?:password|passwd|pwd|api[_ -]?key|secret[_ -]?key|access[_ -]?token|client[_ -]?secret|密碼|金鑰)["\']?\s*[:=：]\s*')
+_UNQUOTED_CREDENTIAL = re.compile(r'[^\s"\';,<>]{1,257}')
+_LONG_JWT_PREFIX = re.compile(r"(?<![A-Za-z0-9_-])eyJ[A-Za-z0-9_-]{257}")
+
+def assignment_values(text):
+    """Capture complete bounded quoted values; flag uncertain or oversized syntax."""
+    for m in _ASSIGNMENT.finditer(text):
+        pos = m.end()
+        if pos == len(text):
+            continue  # label at end of cell, no value
+        if text[pos] in ('"', "'"):
+            quote = text[pos]
+            start = pos + 1
+            i = start
+            while i < len(text) and i - start <= 256:
+                if text[i] == quote:
+                    value = text[start:i]
+                    if value:
+                        yield "credential", value
+                    break
+                if text[i] == "\\":
+                    i += 1
+                i += 1
+            else:
+                yield "credential_incomplete", "incomplete-quoted-assignment"
+        else:
+            value = _UNQUOTED_CREDENTIAL.match(text, pos)
+            if value:
+                yield "credential", value.group()
+
+_BEARER = re.compile(r"(?i)\bBearer[ \t]+([A-Za-z0-9._~+/=-]{10,257})")
 _URL_AUTH = re.compile(r"(?i)\b[a-z][a-z0-9+.-]{1,15}://[^\s/@:]{1,128}:([^\s/@]{3,128})@")
 _PRIVATE_KEY = re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----")
 # The header classifier is intentionally narrow; it only examines a first populated header row.
@@ -182,13 +211,18 @@ def recognize(text):
             if any(prefix in t for prefix in _SECRET_PREFIXES[kind]):
                 for m in rx.finditer(t):
                     yield kind, m.group()
-        for active, rx in ((labeled, _ASSIGNMENT),
-                           ("bearer" in t.casefold(), _BEARER),
+        if labeled:
+            for kind, value in assignment_values(t):
+                if value != "REDACTED":
+                    yield kind, value
+        if "eyJ" in t and _LONG_JWT_PREFIX.search(t):
+            yield "credential_incomplete", "oversized-jwt-prefix"
+        for active, rx in (("bearer" in t.casefold(), _BEARER),
                            ("://" in t and "@" in t, _URL_AUTH)):
             if active:
                 for m in rx.finditer(t):
                     v = m.group(1)
-                    if not v.upper().startswith(("REDACTED", "MASKED")):
+                    if v != "REDACTED":
                         yield "credential", v
         if labeled:
             for kind, rx in (("person_name_context", _NAME), ("address_context", _ADDRESS)):
@@ -239,6 +273,9 @@ class Discovery(Scan):
             raise _Stop
 
     def add_candidate(self, kind, val, loc):
+        if kind == "credential_incomplete":
+            self.limits_hit.append("unsupported_credential_syntax")
+            return
         if len(val) == 2 and kind.startswith("person_name"):
             # A two-character name is a valid contextual candidate but cannot be safely reused
             # as an unconstrained known-value replacement across the workbook.
@@ -332,7 +369,7 @@ class Discovery(Scan):
                         else:
                             continue
                         v = normalized(value).strip()
-                        if v.startswith("REDACTED") or v.upper() in {"N/A", "NONE", "NULL", "-", "UNKNOWN"}:
+                        if v == "REDACTED" or (category != "credential_column_candidate" and category != "selected_column_candidate" and v.upper() in {"N/A", "NONE", "NULL", "-", "UNKNOWN"}):
                             continue
                         self._bounded(len(v))
                         if len(v) > 256 or len(v) < 3 and not (len(v) == 2 and category.startswith("person_name")):

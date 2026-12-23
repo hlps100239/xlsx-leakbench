@@ -1,5 +1,5 @@
 # Runs the same checks as `python tools/check.py` locally.
-# Not yet run on GitHub: the repository has not been published (see RELEASE_CHECKLIST.md).
+# Version-controlled template for the read-only hosted CI workflow.
 name: ci
 
 on:
@@ -26,6 +26,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python tools/check.py
+      - run: python tools/demo.py
 
   package:
     # Builds the sdist, then the wheel from that sdist, installs the wheel offline into a fresh venv

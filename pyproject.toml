@@ -34,6 +34,7 @@ xlsx-leakbench-gui = "leakbench.gui:main"
 xlsx-leakbench-guard = "leakbench.guard:main"
 xlsx-leakbench-opaque = "leakbench.opaque:main"
 xlsx-leakbench-data-only = "leakbench.data_only:main"
+xlsx-leakbench-ner-review = "leakbench.ner_review:main"
 
 [tool.setuptools]
 packages = ["leakbench"]

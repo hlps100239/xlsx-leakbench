@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [繁體中文](README.zh-TW.md)
 
-**Status:** v0.4 alpha; local development and verification are reproducible. The [CI workflow template](docs/ci/ci.yml) is ready, but hosted workflow activation awaits the repository credential's workflow-file permission.
+**Status:** v0.4.1 alpha; local development and verification are reproducible. The [CI workflow template](docs/ci/ci.yml) is ready, but hosted workflow activation awaits the repository credential's workflow-file permission.
 
 A local-first Excel privacy tool and synthetic benchmark for **residual data in .xlsx files**. v0.4 adds automatic candidate discovery and conservative, independently verified copy sanitization while preserving the original known-value verifier and evaluation workflow. See [privacy commands and coverage](docs/PRIVACY_V04.md).
 
@@ -23,7 +23,29 @@ This repository publishes shared, reproducible test sets to make coverage and li
 
 The package is Python 3.11+ standard library only. It has no runtime dependencies, makes no network access and uses no real data. openpyxl is used only by two optional developer tools in `tools/`.
 
+## Try it in 30 seconds
+
+No account, API key, real spreadsheet or package installation is needed to try the project. Install Python 3.11+ and clone the repository:
+
+```sh
+git clone https://github.com/hlps100239/xlsx-leakbench.git
+cd xlsx-leakbench
+python tools/demo.py
+```
+
+The demo uses two included **synthetic** workbooks: a hidden worksheet and a real desktop Excel-authored PivotTable cache. It verifies the known marker, makes a separate sanitized copy, verifies that copy again, checks the input hash, and removes the temporary copy. It deliberately does not use your documents.
+
+```text
+Hidden worksheet: LEAK -> SANITIZED -> CLEAN (strict known-value scope)
+Excel-authored pivot cache: LEAK -> SANITIZED -> CLEAN (strict known-value scope)
+PASS | original fixture bytes unchanged; temporary copies removed.
+```
+
+On macOS/Linux, use `python3` if needed. See [what a clean verdict actually means](#verifier-exit-codes-and-verdicts) before treating any result as safe to share.
+
 ## What makes this project useful
+
+- **v0.4.1 hardening:** more complete bounded credential recognition, expanded opaque text recovery with fail-closed gaps, and [optional local English NER review](docs/NER_REVIEW.md) for names and locations (never automatic clearance). See [opaque forensic coverage](OPAQUE_FORENSIC_V05.md) and [changelog](CHANGELOG.md).
 
 - **Inspect first:** the local `guard` command combines schema-aware discovery, optional strict known-value verification and opaque/embedded risk inspection.
 - **Choose how to share:** create a conservatively sanitized copy with independent post-checks, or explicitly choose a lossy data-only reconstruction when preserving the original workbook is unsafe.
@@ -239,6 +261,8 @@ external-evidence/      owner-provided reports from isolated third-party trials 
 Independent release preflight: [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md). Contributing: [CONTRIBUTING.md](CONTRIBUTING.md). Changes: [CHANGELOG.md](CHANGELOG.md). Release steps: [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md). Specification: [SPEC.md](SPEC.md).
 
 ## Project and contribution records
+
+- [Acknowledgements and third-party software](docs/ACKNOWLEDGEMENTS.md)
 
 - [Contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md)
 - [Security policy](SECURITY.md) and [threat model](THREAT_MODEL.md)

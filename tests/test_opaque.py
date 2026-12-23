@@ -61,6 +61,49 @@ class OpaqueTests(unittest.TestCase):
         self.assertTrue(r["scope_incomplete"])
         self.assertTrue(r["release_blocked"])
 
+    def test_opaque_unknown_binary_strings(self):
+        from leakbench.opaque import local_auto_detector
+        address="fake-private-asset@example.invalid"
+        for enc in ("utf-8","utf-16-le","utf-16-be"):
+            blob=bytes.fromhex("d0cf11e0a1b11ae1")+b"\xff"+address.encode(enc)+b"\xff"
+            r=self.check(pkg({"xl/embeddings/object.bin":blob}),values=[],
+                         detector=local_auto_detector,detector_scope="nested-and-opaque")
+            self.assertTrue(kind(r,"AUTO_CANDIDATE_BINARY_STRINGS"),enc)
+            self.assertTrue(kind(r,"OLE_STREAMS_NOT_DECODED"))
+            self.assertTrue(r["scope_incomplete"])
+            self.assertNotIn(address,json.dumps(r))
+
+    def test_encoded_payload_known_and_unknown(self):
+        import base64
+        from leakbench.opaque import local_auto_detector
+        address="fake-private-payload@example.invalid"
+        b64=base64.b64encode((address+" "+MARK).encode()).decode()
+        data=pkg({"customXml/item1.xml":("<DataMashup>"+b64+"</DataMashup>").encode()})
+        r=self.check(data,detector=local_auto_detector,detector_scope="nested-and-opaque")
+        self.assertTrue(kind(r,"KNOWN_VALUE_DECODED_PAYLOAD_RAW"))
+        self.assertTrue(kind(r,"AUTO_CANDIDATE_DECODED_PAYLOAD_STRINGS"))
+        self.assertTrue(kind(r,"ENCODED_XML_PAYLOAD_SEMANTICS_UNCHECKED"))
+        self.assertTrue(r["release_blocked"])
+        self.assertNotIn(address,json.dumps(r))
+        self.assertNotIn(b64,json.dumps(r))
+
+    def test_forensic_unsupported_and_bounds(self):
+        from leakbench.opaque import local_auto_detector
+        r=self.check(pkg({"customXml/item1.xml":b"<DataMashup>!!notbase64</DataMashup>"}))
+        self.assertTrue(kind(r,"ENCODED_PAYLOAD_INVALID_OR_UNSUPPORTED"))
+        r=self.check(pkg({"x.bin":b"x"*100}),limits={"forensic_part_bytes":10})
+        self.assertTrue(kind(r,"FORENSIC_PART_SIZE_LIMIT"))
+        r=self.check(pkg({"a.bin":b"x"*9,"b.bin":b"y"*9}),limits={"forensic_total_bytes":10})
+        self.assertTrue(kind(r,"FORENSIC_TOTAL_SIZE_LIMIT"))
+        r=self.check(pkg({"x.bin":b"x"*100}),limits={"forensic_run_chars":10})
+        self.assertTrue(kind(r,"FORENSIC_RUN_SIZE_LIMIT"))
+        r=self.check(pkg({"x.xml":b"<DataMashup>AAAA</DataMashup>"}),limits={"encoded_chars":3})
+        self.assertTrue(kind(r,"ENCODED_PAYLOAD_SIZE_LIMIT"))
+        r=self.check(pkg({"x.xml":b"<broken>fake-xml@example.invalid"}),values=[],
+                     detector=local_auto_detector,detector_scope="nested-and-opaque")
+        self.assertTrue(kind(r,"AUTO_CANDIDATE_BINARY_STRINGS"))
+        self.assertTrue(kind(r,"XML_REJECTED_OR_LIMIT"))
+
     def test_nested_zip_xml(self):
         embedded=zipped({"[Content_Types].xml":b"<Types/>","word/document.xml":
                          ("<doc><p><t>"+MARK[:10]+"</t><t>"+MARK[10:]+"</t></p></doc>").encode()})

@@ -1,7 +1,7 @@
 {
   "schema": "xlsx-leakbench-manifest/1",
   "set": "main",
-  "generator_version": "0.4.0",
+  "generator_version": "0.4.1",
   "values_file": "values.json",
   "validation": "valid_xlsx = passes structural checks only (python -m leakbench validate, plus the independent spec checker in tests/). 24 of the 26 valid fixtures were also opened read-only in desktop Excel; L21 and M10, which carry opaque binary parts, were not offered (results/excel/EXCEL-RUN.md). Supplemental LibreOfficeDev alpha round-trip evidence is in LOCAL_VALIDATION.md.",
   "preserve": "Per fixture: non-sensitive cell texts a sanitizer should keep (used by `evaluate`). They are placeholders, not planted values.",

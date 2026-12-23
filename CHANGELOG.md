@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.1 (alpha)
+
+- Extend bounded opaque review to recover printable binary/UTF-16 and explicit Base64 text while retaining fail-closed coverage gaps.
+- Add optional separately installed pinned spaCy English NER review; aggregate counts only, independent of automatic clearance.
+- Add a synthetic two-case quick-start demo and upstream acknowledgements.
+
+- Harden local credential discovery: capture complete bounded quoted password/secret values (including whitespace and quoted JSON keys), detect redaction-prefixed values rather than ignoring arbitrary prefixes, and recognize longer JWT-shaped values.
+- Refuse release when malformed or oversized credential syntax cannot be safely verified, including oversized bearer tokens and ambiguous short credentials; extend the explicit data-only fallback with the same uncertain-credential refusal.
+- Add synthetic credential regression tests. No cloud request or additional runtime dependency.
+
 ## 0.4.0 (2026-12-23; alpha)
 
 - Add local deterministic and contextual PII/credential discovery, explicit sensitive-column selection, opt-in ambiguous header handling, and conservative safe-copy redaction with independent verification. See [privacy coverage](docs/PRIVACY_V04.md).

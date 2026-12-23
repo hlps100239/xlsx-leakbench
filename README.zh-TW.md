@@ -4,6 +4,18 @@
 
 [English README](README.md) · [安全政策](SECURITY.md) · [技術規格](SPEC.md) · [測試與競品證據](external-evidence/competitor-audit-2026-12-23/README.md)
 
+## 30 秒體驗（不用提供真實 Excel）
+
+只需 Python 3.11 以上，無須安裝其他套件或提供 API Key。
+
+```sh
+git clone https://github.com/hlps100239/xlsx-leakbench.git
+cd xlsx-leakbench
+python tools/demo.py
+```
+
+這個示範會使用專案附帶的兩個虛構測試檔（隱藏工作表、真正由桌面 Excel 產出的樞紐分析快取），先找出已知殘留值，再建立清理副本，最後重新驗證、核對原檔雜湊並清除暫存副本。預期輸出為兩組 `LEAK -> SANITIZED -> CLEAN`，僅限已知值的嚴格驗證範圍，不代表任意個資都已去除。
+
 ## 快速開始
 
 在專案根目錄，用 Python 3.11 以上執行，不需要先安裝其他套件：

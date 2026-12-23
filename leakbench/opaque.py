@@ -6,6 +6,8 @@ Positive detections are evidence. Absence is only a scoped observation.
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 import collections
 import io
 import itertools
@@ -29,7 +31,9 @@ LIMITS = dict(file_bytes=64 << 20, member_bytes=16 << 20,
               ratio=200, ratio_floor=1 << 20, xml_elements=250000,
               units=500000, text_work=256 << 20, seconds=30,
               events=2000, images=8, image_bytes=4 << 20,
-              image_pixels=16000000, ocr_seconds=8)
+              image_pixels=16000000, ocr_seconds=8,
+              forensic_part_bytes=2 << 20, forensic_total_bytes=16 << 20,
+              forensic_run_chars=65536, encoded_chars=1 << 20)
 OLE = bytes.fromhex("d0cf11e0a1b11ae1")
 ZIP = (b"PK\x03\x04", b"PK\x05\x06")
 XML_EXT = {"xml", "rels", "vml", "svg"}
@@ -237,7 +241,8 @@ class Inspector:
         if self.vals and any(v.match(text) for v in self.vals):
             self.event("match","KNOWN_VALUE_"+surface,loc)
         eligible = (self.detector_scope == "all" or loc.count(".") >= 2 or
-                    surface in {"IMAGE_METADATA", "OCR_TEXT", "ZIP_COMMENT", "PART_NAME", "TEXT"})
+                    surface in {"IMAGE_METADATA", "OCR_TEXT", "ZIP_COMMENT", "PART_NAME", "TEXT",
+                                "BINARY_STRINGS", "DECODED_PAYLOAD_STRINGS"})
         if self.detector is not None and eligible:
             try:
                 match=bool(self.detector(text))
@@ -257,12 +262,65 @@ class Inspector:
         if self.vals and any(any(f in data for f in v.byte_forms) for v in self.vals):
             self.event("match","KNOWN_VALUE_"+surface,loc)
 
+    def forensic_strings(self,data,loc,surface="BINARY_STRINGS"):
+        """Recover bounded contiguous UTF-8 and ASCII-range UTF-16LE/BE text.
+
+        This is heuristic positive evidence, NOT a binary-format parser. All
+        callers retain the original opaque/unparseable gap regardless of result.
+        """
+        if not (self.vals or self.detector):
+            return
+        self.check()
+        if len(data)>self.lim["forensic_part_bytes"]:
+            self.event("gap","FORENSIC_PART_SIZE_LIMIT",loc); return
+        if self.counts["forensic_bytes"]+len(data)>self.lim["forensic_total_bytes"]:
+            self.event("gap","FORENSIC_TOTAL_SIZE_LIMIT",loc); return
+        self.counts["forensic_bytes"]+=len(data)
+        self.counts["forensic_members"]+=1
+        def scan(value):
+            self.check()
+            if len(value)>self.lim["forensic_run_chars"]:
+                self.event("gap","FORENSIC_RUN_SIZE_LIMIT",loc);return
+            self.counts["forensic_strings"]+=1
+            self.unit(value,loc,surface,True)
+        # Replacement characters and controls delimit runs. UTF-8 supports
+        # ordinary non-ASCII text without treating invalid byte sequences as text.
+        for m in re.finditer(r"[^\x00-\x08\x0a-\x1f\x7f-\x9f\ufffd]{4,}",data.decode("utf-8","replace")):
+            scan(m.group())
+        # Search both alignments; a binary header may be odd-length.
+        for pattern,codec in ((rb"(?:[\x20-\x7e\x09]\x00){4,}","utf-16-le"),
+                              (rb"(?:\x00[\x20-\x7e\x09]){4,}","utf-16-be")):
+            for m in re.finditer(pattern,data):
+                scan(m.group().decode(codec))
+
+    def encoded_payload(self,text,loc):
+        """Inspect explicitly labelled standard Base64, without interpreting content."""
+        self.check()
+        if len(text)>self.lim["encoded_chars"]:
+            self.event("gap","ENCODED_PAYLOAD_SIZE_LIMIT",loc);return
+        compact=re.sub(r"[ \t\r\n]","",text)
+        if not compact:
+            return
+        try:
+            raw=base64.b64decode(compact,validate=True)
+            if base64.b64encode(raw).decode("ascii")!=compact:
+                raise ValueError()
+        except (ValueError,binascii.Error):
+            self.event("gap","ENCODED_PAYLOAD_INVALID_OR_UNSUPPORTED",loc);return
+        if self.counts["decompressed_bytes"]+len(raw)>self.lim["total_bytes"]:
+            raise _Stop("GLOBAL_DECOMPRESSED_LIMIT")
+        self.counts["decompressed_bytes"]+=len(raw)
+        self.counts["decoded_payloads"]+=1
+        self.raw(raw,loc,"DECODED_PAYLOAD_RAW")
+        self.forensic_strings(raw,loc,"DECODED_PAYLOAD_STRINGS")
+
     def xml(self,data,loc,as_nested,n):
         extras=[]
         try:
             root=safe_parse(data,int(self.lim["xml_elements"])-self.counts["xml_elements"],extras)
         except (UnsafeXML,ValueError,RecursionError,LookupError):
             self.raw(data,loc,"XML_RAW")
+            self.forensic_strings(data,loc)
             self.event("gap","XML_REJECTED_OR_LIMIT",loc)
             return
         if n.endswith(".svg"):
@@ -285,7 +343,8 @@ class Inspector:
                     self.event("risk","EXTERNAL_RELATIONSHIP",loc)
             if kind in {"datamashup","binarydata","bindata"}:
                 self.event("risk","ENCODED_XML_PAYLOAD",loc)
-                self.event("gap","ENCODED_XML_PAYLOAD_NOT_DECODED",loc)
+                self.event("gap","ENCODED_XML_PAYLOAD_SEMANTICS_UNCHECKED",loc)
+                self.encoded_payload(x.text or "",loc)
             if kind=="relationship":
                 attrs={_local(k):v for k,v in x.attrib.items()}
                 typ=attrs.get("type","").lower()
@@ -449,9 +508,11 @@ class Inspector:
                             self.event("gap","NESTED_SPREADSHEET_SEMANTIC_RULES_NOT_APPLIED",part)
                     elif ext in ZIP_EXT:
                         self.raw(data,part,"OPAQUE_RAW")
+                        self.forensic_strings(data,part)
                         self.event("gap","NESTED_CONTAINER_NOT_READABLE_ZIP",part)
                     elif data.startswith(OLE):
                         self.raw(data,part,"OLE_RAW")
+                        self.forensic_strings(data,part)
                         self.event("risk","OLE_COMPOUND_FILE",part)
                         self.event("gap","OLE_STREAMS_NOT_DECODED",part)
                     elif ext in XML_EXT:
@@ -462,12 +523,14 @@ class Inspector:
                             txt=data.decode("utf-16" if data.startswith((b"\xff\xfe",b"\xfe\xff")) else "utf-8-sig")
                         except UnicodeError:
                             self.raw(data,part,"OPAQUE_RAW")
+                            self.forensic_strings(data,part)
                             self.event("gap","TEXT_DECODING_UNSUPPORTED",part)
                         else:
                             if "\x00" in txt:self.event("gap","TEXT_CONTAINER_AMBIGUOUS",part)
                             self.unit(txt,part,"TEXT",True)
                     elif ext in IMAGE_EXT or _image_kind(data):
                         self.raw(data,part,"IMAGE_RAW")
+                        self.forensic_strings(data,part)
                         if _image_kind(data)=="PNG":self.png_metadata(data,part)
                         self.event("gap","IMAGE_METADATA_OR_OCR_CANNOT_PROVE_ABSENCE",part)
                         if self.ocr:
@@ -486,6 +549,7 @@ class Inspector:
                         else:self.event("gap","OCR_NOT_REQUESTED",part)
                     else:
                         self.raw(data,part,"OPAQUE_RAW")
+                        self.forensic_strings(data,part)
                         self.event("gap","BINARY_FORMAT_NOT_SEMANTICALLY_DECODED",part)
         except (zipfile.BadZipFile,NotImplementedError,RuntimeError,OSError,UnicodeError,ValueError):
             self.event("gap","ZIP_UNREADABLE",loc)
@@ -525,7 +589,7 @@ class Inspector:
                 "match_locations":len(self.match_parts),"gap_count":self.gap_count,
                 "risk_count":self.risk_count,"statistics":dict(sorted(self.counts.items())),
                 "events":self.events,
-                "scope":"structural inventory + generic known-value/callback text and raw-byte checks; no semantic proof of absence",
+                "scope":"structural inventory + generic known-value/callback text, raw-byte and bounded forensic string checks; no semantic proof of absence",
                 "ocr_language":"eng" if self.ocr else None}
 
 def inspect_opaque(path, values=(), detector=None, *, ocr=False, limits=None, detector_scope="all"):

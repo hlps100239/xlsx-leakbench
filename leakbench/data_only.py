@@ -614,7 +614,9 @@ def _detect(extractor, explicit, columns, output_name, counter):
             extractor.tick()
             if x in sensitive:
                 add(t)
-            for _,v in recognize(t):add(v)
+            for kind,v in recognize(t):
+                if kind == "credential_incomplete":fail("unsupported_credential_syntax")
+                add(v)
         chosen.append((grid,sensitive))
         counter["sensitive_columns_omitted"]+=len(sensitive)
     pairs=_pairs(sorted(long))
