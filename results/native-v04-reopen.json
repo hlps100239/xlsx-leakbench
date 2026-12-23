@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-23",
+  "scope": "Desktop Excel compatibility of three synthetic sanitized outputs on one Windows machine. Not a general Excel guarantee.",
+  "method": "Inline read-only PowerShell COM commands, two runs, each in a new invisible Excel instance. tools/excel_probe.ps1 was not run because its check mode also saves refreshed copies and runs Document Inspector.",
+  "marker_reference": "excel/values.json id E-TXT; compared in memory as a case-insensitive substring; value not stored",
+  "excel": {
+    "version": "16.0",
+    "build": 20625,
+    "file_version": "16.0.20625.20254",
+    "ui_language_id": 1028
+  },
+  "instance_safety": [
+    {
+      "run": 1,
+      "new_process_distinct_from_existing": true,
+      "preexisting_excel_processes": 0,
+      "automation_security_force_disable": true,
+      "enable_events": false,
+      "visible": false,
+      "only_started_process_closed": true,
+      "force_stopped": false
+    },
+    {
+      "run": 2,
+      "new_process_distinct_from_existing": true,
+      "preexisting_excel_processes": 0,
+      "automation_security_force_disable": true,
+      "enable_events": false,
+      "visible": false,
+      "only_started_process_closed": true,
+      "force_stopped": false
+    }
+  ],
+  "open_arguments": {
+    "update_links": 0,
+    "read_only": true,
+    "editable": false,
+    "notify": false,
+    "add_to_recent_files": false,
+    "display_alerts": false,
+    "ask_to_update_links": false
+  },
+  "nothing_saved": true,
+  "files": [
+    {
+      "file": "sanitized-E01_pivot_cache_marker.xlsx",
+      "sha256_matches_preopen_before_open": true,
+      "sha256_unchanged_after_both_runs": true,
+      "opened": true,
+      "open_error": null,
+      "read_only": true,
+      "file_format": 51,
+      "sheets": 2,
+      "repair_signals": {
+        "title_bar_shows_read_only_label": true,
+        "title_bar_shows_repair_label": false,
+        "window_caption_shows_repair_label": false,
+        "saved_flag_true_after_open": true,
+        "new_excel_repair_logs_in_temp": 0
+      },
+      "marker_in_cells": false,
+      "pivot_tables": 1,
+      "open_ms": 729,
+      "pivot": {
+        "expected_total": 107,
+        "total_before_refresh": 107,
+        "displayed_total_before_refresh": "107",
+        "total_after_refresh": 107,
+        "displayed_total_after_refresh": "107",
+        "total_after_refresh_missing_items_none": 107,
+        "displayed_total_after_refresh_missing_items_none": "107",
+        "total_matches_expected_in_all_three_states": true,
+        "item_counts_per_field_before_refresh": [
+          3,
+          3,
+          2
+        ],
+        "item_counts_per_field_after_refresh": [
+          3,
+          3,
+          2
+        ],
+        "marker_in_pivot_items_before_refresh": false,
+        "marker_in_pivot_items_after_refresh": false,
+        "marker_in_pivot_items_after_refresh_missing_items_none": false,
+        "marker_in_cells_after_refresh": false,
+        "saved_after_refresh": false
+      }
+    },
+    {
+      "file": "sanitized-L01_shared_string.xlsx",
+      "sha256_matches_preopen_before_open": true,
+      "sha256_unchanged_after_both_runs": true,
+      "opened": true,
+      "open_error": null,
+      "read_only": true,
+      "file_format": 51,
+      "sheets": 1,
+      "repair_signals": {
+        "title_bar_shows_read_only_label": true,
+        "title_bar_shows_repair_label": false,
+        "window_caption_shows_repair_label": false,
+        "saved_flag_true_after_open": true,
+        "new_excel_repair_logs_in_temp": 0
+      },
+      "marker_in_cells": false,
+      "pivot_tables": 0,
+      "open_ms": 70
+    },
+    {
+      "file": "sanitized-H15_validation_prompt.xlsx",
+      "sha256_matches_preopen_before_open": true,
+      "sha256_unchanged_after_both_runs": true,
+      "opened": true,
+      "open_error": null,
+      "read_only": true,
+      "file_format": 51,
+      "sheets": 1,
+      "repair_signals": {
+        "title_bar_shows_read_only_label": true,
+        "title_bar_shows_repair_label": false,
+        "window_caption_shows_repair_label": false,
+        "saved_flag_true_after_open": true,
+        "new_excel_repair_logs_in_temp": 0
+      },
+      "marker_in_cells": false,
+      "pivot_tables": 0,
+      "open_ms": 90
+    }
+  ],
+  "not_tested": [
+    "sanitized-H18_table_header.xlsx: not created by the sanitizer (preopen.json result INCOMPLETE)",
+    "positive repair control: not run, because opening malformed files was excluded; the repair label check is supported indirectly by the read-only label appearing in the same title bar",
+    "Document Inspector, LibreOffice, other Excel builds, Excel for Mac and Excel for the web"
+  ]
+}

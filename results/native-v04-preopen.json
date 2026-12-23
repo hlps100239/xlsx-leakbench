@@ -1,0 +1,32 @@
+[
+  {
+    "file": "sanitized-E01_pivot_cache_marker.xlsx",
+    "result": "SANITIZED",
+    "created": true,
+    "original_unchanged": true,
+    "strict": "CLEAN",
+    "sha256": "42fbef003429141e71be35526e3c4cac7bff0d896aa6c64deb895273b7f9f635"
+  },
+  {
+    "file": "sanitized-L01_shared_string.xlsx",
+    "result": "SANITIZED",
+    "created": true,
+    "original_unchanged": true,
+    "strict": "CLEAN",
+    "sha256": "66c02b60f9dc1832f5ce6242f6f67e017e93f4ba28c85c5bb6a0073f0afb036f"
+  },
+  {
+    "file": "sanitized-H15_validation_prompt.xlsx",
+    "result": "SANITIZED",
+    "created": true,
+    "original_unchanged": true,
+    "strict": "CLEAN",
+    "sha256": "7ec41cf3efeb0357b164d06789d9b24aaa26307a9ad97d74201a48caffa8a6a1"
+  },
+  {
+    "file": "sanitized-H18_table_header.xlsx",
+    "result": "INCOMPLETE",
+    "created": false,
+    "original_unchanged": true
+  }
+]
