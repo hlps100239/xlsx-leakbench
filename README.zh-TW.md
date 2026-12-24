@@ -94,6 +94,16 @@ python -m leakbench.data_only sample.xlsx data-view.xlsx --values private-values
 
 此模式重建新的最小 XLSX，只保留可確認的可見普通資料；隱藏工作表／列欄、公式和快取、圖表、附件、巨集、中繼資料與無法確認可見性的格子都不複製，工作表名稱重新泛化。這不是完整格式保留，亦不代表所有未知個資已不存在。GUI 提供獨立選項並要求確認有損輸出。詳見 [Data-only 技術說明](DATA_ONLY.md)。
 
-## 個資風險分級（v0.5.1）
+## 個資風險分級（v0.6.0）
 
 `python -m leakbench risk workbook.xlsx --json` 整合已知值、規則候選、隱藏／不透明內容，另可選用本機 OCR 或英文 NER。輸出群組計數、0–100 證據強度（不是機率）、可能影響及獨立覆蓋狀態，不會顯示原始敏感資料。未知或未檢查內容阻擋釋出；弱證據先人工確認，強證據需處理後再分享。加密僅限制存取，不能消除資料。此功能不會自動修改或批准任何檔案。詳見 [分級規則](docs/RISK_GRADING.md)。
+
+## 三步完成個資遮蔽
+
+1. 開啟 `python -m leakbench.gui` 並選取 Excel 檔案，立即在本機分析。
+2. 檢查風險分級、類別、影響與部分儲存格位置（不是個資機率）。
+3. 按 **Mask ALL detected (including weak)**，一次同意遮蔽所有已偵測項目，包括低分及模糊候選。通過重新驗證後，在原始檔案旁建立中性檔名的副本；不覆蓋、不上傳、不自動分享。可能誤遮蔽符合規則的普通資料，原檔不受影響。
+
+若完整格式副本被拒絕，另有明確的 **Export visible data only (lossy)** 選項，會捨棄公式、版面、隱藏資料及物件。無法檢查或仍有殘留風險時不會產生一個聲稱安全的檔案。進階模式 `python -m leakbench.gui --advanced` 保留個別已知值與欄位控制。
+
+CLI：`python -m leakbench quick workbook.xlsx --mask-all`；不加 `--mask-all` 或 `--visible-data-only` 只分析，不修改資料。

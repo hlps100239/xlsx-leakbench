@@ -1,8 +1,8 @@
 # XLSX-LeakBench
 
-[![CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml/badge.svg)](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) | [v0.5.1 alpha download](https://github.com/hlps100239/xlsx-leakbench/releases/tag/v0.5.1) | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [繁體中文](README.zh-TW.md)
+[![CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml/badge.svg)](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) | [v0.6.0 alpha download](https://github.com/hlps100239/xlsx-leakbench/releases/tag/v0.6.0) | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [繁體中文](README.zh-TW.md)
 
-**Status:** v0.5.1 alpha (risk grading); see Releases for available packages. [Hosted CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) runs the reproducible synthetic test suite; the [release workflow](.github/workflows/release.yml) builds and publishes tagged prereleases with checksums. See [Releases](https://github.com/hlps100239/xlsx-leakbench/releases) for installation packages.
+**Status:** v0.6.0 alpha (three-step privacy review); see Releases for available packages. [Hosted CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) runs the reproducible synthetic test suite; the [release workflow](.github/workflows/release.yml) builds and publishes tagged prereleases with checksums. See [Releases](https://github.com/hlps100239/xlsx-leakbench/releases) for installation packages.
 
 A local-first Excel privacy tool and synthetic benchmark for **residual data in .xlsx files**. v0.4 adds automatic candidate discovery and conservative, independently verified copy sanitization while preserving the original known-value verifier and evaluation workflow. See [privacy commands and coverage](docs/PRIVACY_V04.md).
 
@@ -43,7 +43,7 @@ Excel-authored pivot cache: LEAK -> SANITIZED -> CLEAN (strict known-value scope
 PASS | original fixture bytes unchanged; temporary copies removed.
 ```
 
-For a packaged installation, download the wheel from [Releases](https://github.com/hlps100239/xlsx-leakbench/releases), compare its SHA-256 with the published checksum file, then run `python -m pip install --no-index --no-deps xlsx_leakbench-0.5.1-py3-none-any.whl` (Python 3.11+).
+For a packaged installation, download the wheel from [Releases](https://github.com/hlps100239/xlsx-leakbench/releases), compare its SHA-256 with the published checksum file, then run `python -m pip install --no-index --no-deps xlsx_leakbench-0.6.0-py3-none-any.whl` (Python 3.11+).
 
 On macOS/Linux, use `python3` if needed. See [what a clean verdict actually means](#verifier-exit-codes-and-verdicts) before treating any result as safe to share.
 
@@ -67,7 +67,10 @@ New local privacy commands (v0.4):
     python -m leakbench verify reviewed.xlsx --values private-values.json --strict
     python -m leakbench.opaque workbook.xlsx --auto --ocr
     python -m leakbench.data_only workbook.xlsx data-view.xlsx --values private-values.json
-    python -m leakbench.gui
+    python -m leakbench.gui               # default quick desktop mode
+    python -m leakbench.gui --advanced    # former expert tools
+    python -m leakbench quick workbook.xlsx              # preview only
+    python -m leakbench quick workbook.xlsx --mask-all   # explicit all detected
 
 No output is created on a blocked or incomplete full-fidelity sanitization. For a deliberately **lossy** alternative when original structures cannot be rewritten safely, `data_only` rebuilds a fresh workbook from structurally visible ordinary cells; it never copies original OOXML parts, formulas/caches, hidden data, objects or metadata. Read [data-only limits](DATA_ONLY.md). Review [privacy coverage](docs/PRIVACY_V04.md) and [opaque inspection limits](OPAQUE_INSPECTION.md) before distributing a workbook. `guard` combines candidate discovery, optional strict known-value verification, and structural/opaque preflight (risk flags are not confirmed leaks). `gui` is an optional desktop front-end for Python with Tk support. OCR is optional, local and requires an isolated Linux sandbox; it does not erase images. The core still has zero runtime dependencies and zero LLM calls.
 
@@ -283,3 +286,11 @@ Independent release preflight: [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md). Contr
 `python -m leakbench risk workbook.xlsx --json` produces grouped ordinal evidence scores and separate impact/coverage blockers, with optional known values, OCR and local English NER. It never grants automatic release or modifies data. See [risk grading](docs/RISK_GRADING.md).
 
 Independent synthetic risk-grading evidence: [audit and reproducible probes](external-evidence/risk-grading-audit-2026-12-24/README.md).
+
+### Three-step privacy workflow
+
+1. Select an `.xlsx` workbook. Risk analysis starts locally immediately.
+2. Review 0–100 ordinal evidence scores, categories, potential impact and partial numeric cell samples. An unknown/opaque condition is never rated as low risk.
+3. Click **Mask ALL detected (including weak)** once. The click explicitly authorizes masking all detected candidates, including ambiguous suggestions and legitimate values that match a rule. Independent post-checks must pass before a new neutral-named `protected-….xlsx` is installed beside the original. No original edit, overwrite, transmission or automatic release. Unknown PII may remain.
+
+If full-format protection is refused, **Export visible data only (lossy)** is a separate explicit action; it discards formulas, layout, hidden content and objects. No silent fallback. For fine-grained known values/column policy use the existing advanced tools; quick mode intentionally masks all candidates instead of claiming that unchecked or retained matches are safe. `quick FILE --mask-all` performs the same explicit flow in one CLI command; `quick FILE` alone is read-only. Optional `--values` accepts private known values JSON. To exercise the actual GUI buttons using synthetic data, run `python tools/quick_gui_smoke.py` on a machine with Tk.

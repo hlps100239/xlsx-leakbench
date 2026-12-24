@@ -1,0 +1,51 @@
+"""Optional real Tk interaction smoke (synthetic; requires usable local Tk)."""
+import sys,time,tempfile
+from pathlib import Path
+from unittest.mock import patch
+ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
+from leakbench.xlsxpkg import build_parts,zip_bytes
+from leakbench.verify import verify
+from leakbench.quickgui import main
+
+def run():
+    import tkinter as tk
+    from tkinter import ttk,filedialog
+    with tempfile.TemporaryDirectory(prefix="leakbench-gui-test-") as td:
+        src=Path(td)/"input.xlsx"
+        targets=[("opaque-target-one","Synthetic Person"),("opaque-target-two","fictional@example.invalid"),("opaque-target-three","ghp_"+"Z"*36)]
+        rows=[("A1","name"),("A2",targets[0][1]),("B2",targets[1][1]),("C2",targets[2][1]),("D2","ordinary control")]
+        src.write_bytes(zip_bytes(build_parts({"sheets":[{"name":"Sheet1","cells":[(r,("inline",v)) for r,v in rows]}]})))
+        original=src.read_bytes();root=tk.Tk();root.withdraw();state={"phase":0,"done":False};deadline=time.monotonic()+20
+        def widgets(w):
+            yield w
+            for child in w.winfo_children():yield from widgets(child)
+        def tick():
+            try:
+                if time.monotonic()>deadline:raise TimeoutError("GUI smoke timed out")
+                buttons=[w for w in widgets(root) if isinstance(w,ttk.Button)]
+                if len(buttons)!=3:root.after(60,tick);return
+                choose,protect,_=buttons
+                if state["phase"]==0:
+                    choose.invoke();state["phase"]=1
+                elif state["phase"]==1 and not protect.instate(["disabled"]):
+                    tables=[w for w in widgets(root) if isinstance(w,ttk.Treeview)]
+                    assert len(tables)==1
+                    table=tables[0];scores={str(table.item(i,"values")[0]) for i in table.get_children()}
+                    assert {"49","80","90"}.issubset(scores)
+                    assert list(src.parent.iterdir())==[src]
+                    protect.invoke();state["phase"]=2
+                elif state["phase"]==2 and not protect.instate(["disabled"]):
+                    outputs=list(src.parent.glob("protected-*.xlsx"));assert len(outputs)==1
+                    assert src.read_bytes()==original
+                    assert verify(outputs[0],targets,strict=True)["verdict"]=="CLEAN"
+                    assert verify(outputs[0],[("opaque-control","ordinary control")],strict=True)["verdict"]=="LEAK"
+                    state["done"]=True;root.destroy();return
+                root.after(60,tick)
+            except Exception as exc:
+                state["error"]=type(exc).__name__;root.destroy()
+        root.after(100,tick)
+        with patch("tkinter.Tk",return_value=root),patch.object(filedialog,"askopenfilename",return_value=str(src)):
+            main()
+        assert state["done"],state
+        print("PASS: real Tk Select -> automatic graded preview -> Mask ALL -> verified copy; mixed scores and ordinary control checked.")
+if __name__=="__main__":run()

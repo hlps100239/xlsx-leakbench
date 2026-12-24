@@ -91,7 +91,7 @@ def run_action(operation, source, *, values_file=None, output=None, known_only=F
                 "scope": "No result available. Check the file, mode, values list, and new output location."}
 
 
-def main():
+def advanced_main():
     try:
         import tkinter as tk
         from tkinter import ttk, filedialog
@@ -163,5 +163,12 @@ def main():
     launch=ttk.Button(controls,text="Run local check",command=start);launch.pack(side="right")
     ttk.Button(controls,text="Clear known values selection",command=lambda: values.set("")).pack(side="left")
     root.mainloop(); return 0
+
+def main():
+    import sys
+    if "--advanced" in sys.argv[1:]:
+        return advanced_main()
+    from .quickgui import main as quick_main
+    return quick_main()
 
 if __name__ == "__main__": raise SystemExit(main())

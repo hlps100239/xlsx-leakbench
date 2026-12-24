@@ -73,6 +73,12 @@ def main(argv=None):
     r.add_argument("--no-inferred-columns", action="store_true")
     r.add_argument("--json", action="store_true")
     r.add_argument("--locations", action="store_true", help="partial numeric cell coordinate samples only")
+    q = sub.add_parser("quick", help="review or explicitly mask all detections into a verified local copy")
+    q.add_argument("file")
+    q.add_argument("--values", help="optional private values JSON")
+    action = q.add_mutually_exclusive_group()
+    action.add_argument("--mask-all", action="store_true", help="explicitly mask ALL detected candidates, including weak and ambiguous")
+    action.add_argument("--visible-data-only", action="store_true", help="explicit lossy export: discard layout, formulas, hidden data and objects")
     t = sub.add_parser("sanitize", help="create and independently verify a safe sanitized copy; refuse when coverage is incomplete")
     t.add_argument("file")
     t.add_argument("--out", required=True, help="new .xlsx file; never overwrites an existing file")
@@ -130,6 +136,13 @@ def main(argv=None):
                 raise UsageError("invalid risk configuration") from None
             report = grade(a.file, values, ocr=a.ocr, columns=columns, inferred_columns=not a.no_inferred_columns, ner=a.ner, locations=a.locations)
             print(json.dumps(report, indent=2) if a.json else format_risk(report))
+            return report["exit_code"]
+        if a.cmd == "quick":
+            from .quick import scan, protect_all
+            preview = scan(a.file, load_values(a.values) if a.values else None)
+            report = (protect_all(preview, lossy=a.visible_data_only)
+                      if a.mask_all or a.visible_data_only else preview.report)
+            print(json.dumps(report, indent=2, ensure_ascii=False))
             return report["exit_code"]
         if a.cmd == "sanitize":
             try:

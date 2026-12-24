@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0 (alpha)
+
+- Default desktop mode is a three-step workflow: select a workbook (automatic risk scan), review categorized scores and partial numeric locations, then explicitly mask all candidates including uncertain/weak and create a newly named verified copy. No raw values shown or automatically released. The original stays unchanged. Separate explicit lossy visible-data export remains available; unsupported or residual risk fails closed.
+- Add `quick` CLI with read-only default and explicit `--mask-all` / `--visible-data-only`. The previous desktop tools remain under `--advanced`. Verified output is staged, risk-checked and atomically installed without overwriting. Test mixed evidence grades, unchanged controls, source changes, collision, refusal and lossy consent.
+
 ## 0.5.1 (alpha)
 
 - Fix intermittent Windows/Python 3.13 conservative false blocks caused by path-stat and handle-fstat ctime disagreement. Preserve both independent full timestamp snapshots, cross-method file identity checks and bounded byte hashing; all existing fail-closed behavior and evidence grades remain. Add repeated and simulated cross-method metadata regression tests.
