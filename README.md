@@ -1,8 +1,8 @@
 # XLSX-LeakBench
 
-[![CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml/badge.svg)](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) | [v0.4.1 alpha download](https://github.com/hlps100239/xlsx-leakbench/releases/tag/v0.4.1) | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [繁體中文](README.zh-TW.md)
+[![CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml/badge.svg)](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) | [v0.5.0 alpha download](https://github.com/hlps100239/xlsx-leakbench/releases/tag/v0.5.0) | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [繁體中文](README.zh-TW.md)
 
-**Status:** v0.4.1 alpha. [Hosted CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) runs the reproducible synthetic test suite; the [release workflow](.github/workflows/release.yml) builds and publishes tagged prereleases with checksums. See [Releases](https://github.com/hlps100239/xlsx-leakbench/releases) for installation packages.
+**Status:** v0.5.0 alpha (risk grading); see Releases for available packages. [Hosted CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) runs the reproducible synthetic test suite; the [release workflow](.github/workflows/release.yml) builds and publishes tagged prereleases with checksums. See [Releases](https://github.com/hlps100239/xlsx-leakbench/releases) for installation packages.
 
 A local-first Excel privacy tool and synthetic benchmark for **residual data in .xlsx files**. v0.4 adds automatic candidate discovery and conservative, independently verified copy sanitization while preserving the original known-value verifier and evaluation workflow. See [privacy commands and coverage](docs/PRIVACY_V04.md).
 
@@ -43,7 +43,7 @@ Excel-authored pivot cache: LEAK -> SANITIZED -> CLEAN (strict known-value scope
 PASS | original fixture bytes unchanged; temporary copies removed.
 ```
 
-For a packaged installation, download the wheel from [Releases](https://github.com/hlps100239/xlsx-leakbench/releases), compare its SHA-256 with the published checksum file, then run `python -m pip install --no-index --no-deps xlsx_leakbench-0.4.1-py3-none-any.whl` (Python 3.11+).
+For a packaged installation, download the wheel from [Releases](https://github.com/hlps100239/xlsx-leakbench/releases), compare its SHA-256 with the published checksum file, then run `python -m pip install --no-index --no-deps xlsx_leakbench-0.5.0-py3-none-any.whl` (Python 3.11+).
 
 On macOS/Linux, use `python3` if needed. See [what a clean verdict actually means](#verifier-exit-codes-and-verdicts) before treating any result as safe to share.
 
@@ -277,3 +277,9 @@ Independent release preflight: [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md). Contr
 - [Paired performance optimization](docs/OPTIMIZATION_V04.md) and [independent regression equivalence](external-evidence/optimization-qa-2026-12-23/README.md)
 - [Data-only fallback](DATA_ONLY.md), [initial independent findings](external-evidence/data-only-qa-initial-2026-12-23/README.md) and [corrected rerun](external-evidence/data-only-qa-final-2026-12-23/README.md)
 - [Roadmap](docs/ROADMAP.md), [earlier local validation](LOCAL_VALIDATION.md) and [citation](CITATION.cff)
+
+### Privacy evidence triage
+
+`python -m leakbench risk workbook.xlsx --json` produces grouped ordinal evidence scores and separate impact/coverage blockers, with optional known values, OCR and local English NER. It never grants automatic release or modifies data. See [risk grading](docs/RISK_GRADING.md).
+
+Independent synthetic risk-grading evidence: [audit and reproducible probes](external-evidence/risk-grading-audit-2026-12-24/README.md).

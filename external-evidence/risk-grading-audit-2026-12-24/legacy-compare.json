@@ -1,0 +1,302 @@
+[
+  {
+    "case": "R01",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R01",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R01",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R02",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R02",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R02",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R03",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R03",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R03",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R04",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R04",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R04",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R05",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R05",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R05",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R06",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R06",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R06",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R07",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R07",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R07",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R08",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R08",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R08",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R09",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R09",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R09",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R10",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R10",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R10",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R11",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R11",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R11",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R12",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R12",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R12",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R13",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R13",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R13",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R14",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R14",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R14",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  },
+  {
+    "case": "R15",
+    "operation": "discover",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R15",
+    "operation": "guard",
+    "same_exit": true,
+    "changed_fields": []
+  },
+  {
+    "case": "R15",
+    "operation": "verify",
+    "same_exit": true,
+    "changed_fields": [
+      "version"
+    ]
+  }
+]

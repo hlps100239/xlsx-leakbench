@@ -471,12 +471,12 @@ def _check_sheet(part, root, sst_count):
     last_row = 0
     for row in sheet_data:
         r = int(row.get("r", last_row + 1))
-        if r <= last_row:
-            problems.append(f"{part}: rows not ascending at {r}")
+        if r <= last_row or r > 1048576:
+            problems.append(f"{part}: rows not ascending or outside worksheet bounds")
         last_row, last_col = r, 0
         for c in row:
             parsed = split_ref(c.get("r", ""))
-            if not parsed or parsed[1] != r or parsed[0] <= last_col:
+            if not parsed or parsed[1] != r or parsed[0] <= last_col or parsed[0] > 16384:
                 problems.append(f"{part}: bad or unordered cell ref in row {r}")
                 continue
             last_col = parsed[0]

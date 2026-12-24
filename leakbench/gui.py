@@ -63,6 +63,9 @@ def run_action(operation, source, *, values_file=None, output=None, known_only=F
         from .data_only import export_data_only
         values = load_values(values_file) if values_file else None
         selected_columns = parse_columns(columns.split(",")) if columns and columns.strip() else None
+        if operation == "risk":
+            from .risk import grade
+            return grade(source, values, ocr=ocr, columns=selected_columns, inferred_columns=inferred_columns, locations=True)
         if operation == "guard": r = guard(source,values,ocr=ocr,columns=selected_columns,inferred_columns=inferred_columns)
         elif operation == "discover": r = discover(source, columns=selected_columns, inferred_columns=inferred_columns)
         elif operation == "verify":
@@ -83,7 +86,7 @@ def run_action(operation, source, *, values_file=None, output=None, known_only=F
         else: raise ValueError("invalid operation")
         return _summary(operation, r)
     except Exception:
-        return {"operation": operation if operation in {"guard", "discover", "verify", "sanitize", "opaque", "data-only"} else "unknown",
+        return {"operation": operation if operation in {"guard", "discover", "verify", "sanitize", "opaque", "data-only", "risk"} else "unknown",
                 "status": "INPUT_ERROR", "exit_code": 3,
                 "scope": "No result available. Check the file, mode, values list, and new output location."}
 
@@ -122,7 +125,7 @@ def main():
     field(0,"Workbook",source,choose_source); field(1,"Known values (optional)",values,choose_values); field(2,"New output",output,choose_output)
     options = ttk.Frame(frame); options.pack(fill="x",pady=12)
     ttk.Label(options,text="Mode:").pack(side="left",padx=(0,6))
-    ttk.Combobox(options,textvariable=mode,values=("guard","discover","verify","sanitize","opaque","data-only"),state="readonly",width=18).pack(side="left")
+    ttk.Combobox(options,textvariable=mode,values=("guard","risk","discover","verify","sanitize","opaque","data-only"),state="readonly",width=18).pack(side="left")
     ttk.Label(options,text="guard = combined pre-share check").pack(side="left",padx=10)
     check = ttk.Frame(frame); check.pack(fill="x")
     ttk.Checkbutton(check,text="Known-only (sanitize/opaque)",variable=known_only).pack(side="left",padx=(0,10))

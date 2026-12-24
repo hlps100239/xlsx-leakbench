@@ -1,0 +1,1109 @@
+{
+  "candidate_source": {
+    "risk.py": "dea702fa95694b23bd40c678cc8ee4c6e4440e2cb2146e74f83c5c03c657e862",
+    "__main__.py": "0e27d26232ff04957a9cfe8fea1508fa7843ae8f2a772c38fc47eedac8ea9390",
+    "gui.py": "bfa6ac3b6771edc6e0cd9a0e9ce14dda4c1046990d226fea0f37bfed6c1f139e",
+    "discovery.py": "31961c5053559d08d344928794a983a95ee2da9dfb970db453ae4226ef171914",
+    "xlsxpkg.py": "abdb83354bf05d6e382959c0b846b6d8433cf904d62f8991ffe6c37981c9dab5"
+  },
+  "cases": [
+    {
+      "case": "R01",
+      "mode": "known",
+      "exit": 0,
+      "status": "NO_MATCHES_IN_SCOPE",
+      "blocked": false,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": true,
+        "opaque": true,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": false,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R02",
+      "mode": "known",
+      "exit": 1,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": true,
+        "opaque": true,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": false,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "known",
+          "categories": [
+            "supplied_value_match"
+          ],
+          "count": 1,
+          "count_basis": "reported_match_locations",
+          "evidence_score": 100,
+          "evidence_strength": "STRONG",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "supplied_value_match"
+          ],
+          "count": 1,
+          "count_basis": "reported_match_locations",
+          "evidence_score": 100,
+          "evidence_strength": "STRONG",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R03",
+      "mode": "known",
+      "exit": 1,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": true,
+        "opaque": true,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": false,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "known",
+          "categories": [
+            "supplied_value_match"
+          ],
+          "count": 4,
+          "count_basis": "reported_match_locations",
+          "evidence_score": 100,
+          "evidence_strength": "STRONG",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "supplied_value_match"
+          ],
+          "count": 2,
+          "count_basis": "reported_match_locations",
+          "evidence_score": 100,
+          "evidence_strength": "STRONG",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R04",
+      "mode": "known",
+      "exit": 1,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": true,
+        "opaque": true,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": false,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "automatic",
+          "categories": [
+            "tw_personal_id"
+          ],
+          "count": 1,
+          "count_basis": "distinct_literal_values_in_group",
+          "evidence_score": 85,
+          "evidence_strength": "STRONG",
+          "potential_impact": "HIGH",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R05",
+      "mode": "known",
+      "exit": 0,
+      "status": "NO_MATCHES_IN_SCOPE",
+      "blocked": false,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": true,
+        "opaque": true,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": false,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R06",
+      "mode": "known",
+      "exit": 1,
+      "status": "REVIEW_REQUIRED",
+      "blocked": true,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": true,
+        "opaque": true,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": false,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "automatic",
+          "categories": [
+            "email"
+          ],
+          "count": 1,
+          "count_basis": "distinct_literal_values_in_group",
+          "evidence_score": 80,
+          "evidence_strength": "MODERATE",
+          "potential_impact": "MODERATE",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_THEN_REDACT_IF_CONFIRMED"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R07",
+      "mode": "known",
+      "exit": 1,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": true,
+        "opaque": true,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": false,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "automatic",
+          "categories": [
+            "credential"
+          ],
+          "count": 1,
+          "count_basis": "distinct_literal_values_in_group",
+          "evidence_score": 85,
+          "evidence_strength": "STRONG",
+          "potential_impact": "CRITICAL",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R08",
+      "mode": "known",
+      "exit": 1,
+      "status": "REVIEW_REQUIRED",
+      "blocked": true,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": true,
+        "opaque": true,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": false,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "automatic",
+          "categories": [
+            "account_column_candidate"
+          ],
+          "count": 1,
+          "count_basis": "distinct_literal_values_in_group",
+          "evidence_score": 49,
+          "evidence_strength": "WEAK",
+          "potential_impact": "HIGH",
+          "ambiguous_context": true,
+          "recommended_action": "REVIEW_BEFORE_LEAVING"
+        },
+        {
+          "source": "automatic",
+          "categories": [
+            "address_column_candidate"
+          ],
+          "count": 1,
+          "count_basis": "distinct_literal_values_in_group",
+          "evidence_score": 49,
+          "evidence_strength": "WEAK",
+          "potential_impact": "HIGH",
+          "ambiguous_context": true,
+          "recommended_action": "REVIEW_BEFORE_LEAVING"
+        },
+        {
+          "source": "automatic",
+          "categories": [
+            "person_name_column_candidate"
+          ],
+          "count": 1,
+          "count_basis": "distinct_literal_values_in_group",
+          "evidence_score": 49,
+          "evidence_strength": "WEAK",
+          "potential_impact": "MODERATE",
+          "ambiguous_context": true,
+          "recommended_action": "REVIEW_BEFORE_LEAVING"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R09",
+      "mode": "known",
+      "exit": 1,
+      "status": "REVIEW_REQUIRED",
+      "blocked": true,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": true,
+        "opaque": true,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": false,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "automatic",
+          "categories": [
+            "address_context"
+          ],
+          "count": 1,
+          "count_basis": "distinct_literal_values_in_group",
+          "evidence_score": 65,
+          "evidence_strength": "MODERATE",
+          "potential_impact": "HIGH",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_THEN_REDACT_IF_CONFIRMED"
+        },
+        {
+          "source": "automatic",
+          "categories": [
+            "person_name_context"
+          ],
+          "count": 1,
+          "count_basis": "distinct_literal_values_in_group",
+          "evidence_score": 65,
+          "evidence_strength": "MODERATE",
+          "potential_impact": "MODERATE",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_THEN_REDACT_IF_CONFIRMED"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R10",
+      "mode": "known",
+      "exit": 0,
+      "status": "NO_MATCHES_IN_SCOPE",
+      "blocked": false,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": true,
+        "opaque": true,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": false,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R11",
+      "mode": "known",
+      "exit": 2,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": false,
+        "structure": false,
+        "known": false,
+        "opaque": false,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": true,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "known",
+          "categories": [
+            "supplied_value_match"
+          ],
+          "count": 1,
+          "count_basis": "reported_match_locations",
+          "evidence_score": 100,
+          "evidence_strength": "STRONG",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "supplied_value_match"
+          ],
+          "count": 1,
+          "count_basis": "reported_match_locations",
+          "evidence_score": 100,
+          "evidence_strength": "STRONG",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "structural_risk"
+          ],
+          "count": 1,
+          "count_basis": "reported_risk_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "uninspected_content"
+          ],
+          "count": 1,
+          "count_basis": "reported_gap_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R11",
+      "mode": "auto",
+      "exit": 2,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": false,
+        "structure": false,
+        "known": null,
+        "opaque": false,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": true,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "opaque",
+          "categories": [
+            "structural_risk"
+          ],
+          "count": 1,
+          "count_basis": "reported_risk_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "uninspected_content"
+          ],
+          "count": 1,
+          "count_basis": "reported_gap_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R12",
+      "mode": "known",
+      "exit": 2,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": false,
+        "structure": false,
+        "known": false,
+        "opaque": false,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": true,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "automatic",
+          "categories": [
+            "credential"
+          ],
+          "count": 1,
+          "count_basis": "distinct_literal_values_in_group",
+          "evidence_score": 85,
+          "evidence_strength": "STRONG",
+          "potential_impact": "CRITICAL",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        },
+        {
+          "source": "known",
+          "categories": [
+            "supplied_value_match"
+          ],
+          "count": 2,
+          "count_basis": "reported_match_locations",
+          "evidence_score": 100,
+          "evidence_strength": "STRONG",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "supplied_value_match"
+          ],
+          "count": 2,
+          "count_basis": "reported_match_locations",
+          "evidence_score": 100,
+          "evidence_strength": "STRONG",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "structural_risk"
+          ],
+          "count": 1,
+          "count_basis": "reported_risk_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "uninspected_content"
+          ],
+          "count": 1,
+          "count_basis": "reported_gap_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R12",
+      "mode": "auto",
+      "exit": 2,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": false,
+        "structure": false,
+        "known": null,
+        "opaque": false,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": true,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "automatic",
+          "categories": [
+            "credential"
+          ],
+          "count": 1,
+          "count_basis": "distinct_literal_values_in_group",
+          "evidence_score": 85,
+          "evidence_strength": "STRONG",
+          "potential_impact": "CRITICAL",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "structural_risk"
+          ],
+          "count": 1,
+          "count_basis": "reported_risk_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "uninspected_content"
+          ],
+          "count": 1,
+          "count_basis": "reported_gap_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R13",
+      "mode": "known",
+      "exit": 2,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": false,
+        "structure": false,
+        "known": false,
+        "opaque": false,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": true,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "opaque",
+          "categories": [
+            "uninspected_content"
+          ],
+          "count": 1,
+          "count_basis": "reported_gap_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R14",
+      "mode": "known",
+      "exit": 2,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": false,
+        "structure": false,
+        "known": false,
+        "opaque": false,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": true,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "opaque",
+          "categories": [
+            "uninspected_content"
+          ],
+          "count": 1,
+          "count_basis": "reported_gap_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R15",
+      "mode": "known",
+      "exit": 1,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": true,
+        "opaque": true,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": false,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "known",
+          "categories": [
+            "supplied_value_match"
+          ],
+          "count": 1,
+          "count_basis": "reported_match_locations",
+          "evidence_score": 100,
+          "evidence_strength": "STRONG",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "supplied_value_match"
+          ],
+          "count": 1,
+          "count_basis": "reported_match_locations",
+          "evidence_score": 100,
+          "evidence_strength": "STRONG",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R15",
+      "mode": "auto",
+      "exit": 0,
+      "status": "NO_MATCHES_IN_SCOPE",
+      "blocked": false,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": null,
+        "opaque": true,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": false,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "M05",
+      "mode": "auto",
+      "exit": 2,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": false,
+        "structure": false,
+        "known": null,
+        "opaque": false,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": true,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "opaque",
+          "categories": [
+            "structural_risk"
+          ],
+          "count": 2,
+          "count_basis": "reported_risk_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "uninspected_content"
+          ],
+          "count": 1,
+          "count_basis": "reported_gap_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "M08",
+      "mode": "auto",
+      "exit": 2,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": false,
+        "structure": false,
+        "known": null,
+        "opaque": false,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": true,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "opaque",
+          "categories": [
+            "uninspected_content"
+          ],
+          "count": 1,
+          "count_basis": "reported_gap_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "M09",
+      "mode": "auto",
+      "exit": 2,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": false,
+        "structure": false,
+        "known": null,
+        "opaque": false,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": true,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "opaque",
+          "categories": [
+            "uninspected_content"
+          ],
+          "count": 1,
+          "count_basis": "reported_gap_events",
+          "evidence_score": null,
+          "evidence_strength": "UNKNOWN",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REVIEW_BLOCKER"
+        }
+      ],
+      "source_unchanged": true,
+      "baseline_no_weaker_block": true,
+      "baseline_no_weaker_coverage": true
+    },
+    {
+      "case": "R10",
+      "mode": "ner",
+      "exit": 2,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": null,
+        "opaque": true,
+        "ner": false,
+        "stable_input": true
+      },
+      "scope_incomplete": true,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [],
+      "source_unchanged": true
+    },
+    {
+      "case": "R15",
+      "mode": "hostile-label",
+      "exit": 1,
+      "status": "BLOCK",
+      "blocked": true,
+      "coverage": {
+        "automatic": true,
+        "structure": true,
+        "known": true,
+        "opaque": true,
+        "ner": null,
+        "stable_input": true
+      },
+      "scope_incomplete": false,
+      "automatic_release_authorized": false,
+      "scores_valid": true,
+      "unknown_score_safe": true,
+      "canary_echo": false,
+      "schema_version": 1,
+      "policy_version": "evidence-v1",
+      "groups": [
+        {
+          "source": "known",
+          "categories": [
+            "supplied_value_match"
+          ],
+          "count": 1,
+          "count_basis": "reported_match_locations",
+          "evidence_score": 100,
+          "evidence_strength": "STRONG",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        },
+        {
+          "source": "opaque",
+          "categories": [
+            "supplied_value_match"
+          ],
+          "count": 1,
+          "count_basis": "reported_match_locations",
+          "evidence_score": 100,
+          "evidence_strength": "STRONG",
+          "potential_impact": "UNSPECIFIED",
+          "ambiguous_context": false,
+          "recommended_action": "REDACT_OR_RESTRICT"
+        }
+      ],
+      "source_unchanged": true
+    }
+  ],
+  "checks": {
+    "all_scores_bounded": true,
+    "all_unknown_groups_block": true,
+    "no_automatic_release_authorized": true,
+    "no_raw_echo": true,
+    "no_source_mutation": true,
+    "no_weaker_block": true,
+    "no_weaker_coverage": true,
+    "exact_duplicate_ordinal_unchanged": true,
+    "strong_checksum_invalid_decoy": true,
+    "contextual_rank": true,
+    "impact_separate": true,
+    "opaque_no_known_stays_blocked": true,
+    "mixed_retains_known_and_unknown": true,
+    "unavailable_ner_explicit_block": true,
+    "all_clean_scoped": true,
+    "invalid_and_hostile_blocked": true
+  }
+}

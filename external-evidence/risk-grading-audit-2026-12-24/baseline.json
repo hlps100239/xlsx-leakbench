@@ -1,0 +1,224 @@
+[
+  {
+    "case": "R01",
+    "mode": "known",
+    "sha256": "8ff8662e477f33b0dfd6d3b512886a2e7f143beceefe7f2b3e88d59375f8839e",
+    "status": "NO_MATCHES_IN_SCOPE",
+    "blocked": false,
+    "scope_incomplete": false,
+    "candidate_values": 0,
+    "known_match_locations": 0,
+    "opaque_match_locations": 0
+  },
+  {
+    "case": "R02",
+    "mode": "known",
+    "sha256": "576d3dd8305304dd4d03f3422a52010269ff3adb07360238c367d79fdb753c63",
+    "status": "MATCHES_FOUND",
+    "blocked": true,
+    "scope_incomplete": false,
+    "candidate_values": 0,
+    "known_match_locations": 1,
+    "opaque_match_locations": 1
+  },
+  {
+    "case": "R03",
+    "mode": "known",
+    "sha256": "298d5e21b0b6baac83aacb69a93ebe8530d1ac4c81fafd1cb6f8091ac30bae30",
+    "status": "MATCHES_FOUND",
+    "blocked": true,
+    "scope_incomplete": false,
+    "candidate_values": 0,
+    "known_match_locations": 4,
+    "opaque_match_locations": 2
+  },
+  {
+    "case": "R04",
+    "mode": "known",
+    "sha256": "ebd2195145a39ce04689febc7f569087223529d3548ed11263fb0fb059f05977",
+    "status": "MATCHES_FOUND",
+    "blocked": true,
+    "scope_incomplete": false,
+    "candidate_values": 1,
+    "known_match_locations": 0,
+    "opaque_match_locations": 0
+  },
+  {
+    "case": "R05",
+    "mode": "known",
+    "sha256": "eec2dbeea8c4b05ff77bad5fc3e8683d83f0f400e37e1043f83ccc910a800dc0",
+    "status": "NO_MATCHES_IN_SCOPE",
+    "blocked": false,
+    "scope_incomplete": false,
+    "candidate_values": 0,
+    "known_match_locations": 0,
+    "opaque_match_locations": 0
+  },
+  {
+    "case": "R06",
+    "mode": "known",
+    "sha256": "afb1d4ab8c7bab6d0362b3fe1f948a10bcb903a4d71945ed65fdf88cf830f2ea",
+    "status": "MATCHES_FOUND",
+    "blocked": true,
+    "scope_incomplete": false,
+    "candidate_values": 1,
+    "known_match_locations": 0,
+    "opaque_match_locations": 0
+  },
+  {
+    "case": "R07",
+    "mode": "known",
+    "sha256": "3479f6963a0a338058f3f6c3498cd48695a0241c874d3580fc4de1be18d24d85",
+    "status": "MATCHES_FOUND",
+    "blocked": true,
+    "scope_incomplete": false,
+    "candidate_values": 1,
+    "known_match_locations": 0,
+    "opaque_match_locations": 0
+  },
+  {
+    "case": "R08",
+    "mode": "known",
+    "sha256": "e1f4170d376af0f1669cef0b32215bb1d0b3ea09f303db72b009544f63c69f8f",
+    "status": "MATCHES_FOUND",
+    "blocked": true,
+    "scope_incomplete": false,
+    "candidate_values": 3,
+    "known_match_locations": 0,
+    "opaque_match_locations": 0
+  },
+  {
+    "case": "R09",
+    "mode": "known",
+    "sha256": "d984e6a310286c5496a84b044f7dbd0ca2cd57358588286e46e4a79361b85c40",
+    "status": "MATCHES_FOUND",
+    "blocked": true,
+    "scope_incomplete": false,
+    "candidate_values": 2,
+    "known_match_locations": 0,
+    "opaque_match_locations": 0
+  },
+  {
+    "case": "R10",
+    "mode": "known",
+    "sha256": "0029d6e4a8c9714d7625fbc121ec4b388884ad87846f81c45e698973571562ae",
+    "status": "NO_MATCHES_IN_SCOPE",
+    "blocked": false,
+    "scope_incomplete": false,
+    "candidate_values": 0,
+    "known_match_locations": 0,
+    "opaque_match_locations": 0
+  },
+  {
+    "case": "R11",
+    "mode": "known",
+    "sha256": "ea9bef4d9c0a502f8c76563b475461e4e1a8af39b09dbeae38f53b2f032f9e24",
+    "status": "MATCHES_FOUND",
+    "blocked": true,
+    "scope_incomplete": true,
+    "candidate_values": 0,
+    "known_match_locations": 1,
+    "opaque_match_locations": 1
+  },
+  {
+    "case": "R11",
+    "mode": "auto",
+    "sha256": "ea9bef4d9c0a502f8c76563b475461e4e1a8af39b09dbeae38f53b2f032f9e24",
+    "status": "INCOMPLETE",
+    "blocked": true,
+    "scope_incomplete": true,
+    "candidate_values": 0,
+    "known_match_locations": 0,
+    "opaque_match_locations": 0
+  },
+  {
+    "case": "R12",
+    "mode": "known",
+    "sha256": "549fa28bdb54628c2a935ba6237641485f6cf8926efbbe52ba09d0fa7df76131",
+    "status": "MATCHES_FOUND",
+    "blocked": true,
+    "scope_incomplete": true,
+    "candidate_values": 1,
+    "known_match_locations": 2,
+    "opaque_match_locations": 2
+  },
+  {
+    "case": "R12",
+    "mode": "auto",
+    "sha256": "549fa28bdb54628c2a935ba6237641485f6cf8926efbbe52ba09d0fa7df76131",
+    "status": "MATCHES_FOUND",
+    "blocked": true,
+    "scope_incomplete": true,
+    "candidate_values": 1,
+    "known_match_locations": 0,
+    "opaque_match_locations": 0
+  },
+  {
+    "case": "R13",
+    "mode": "known",
+    "sha256": "2f89aeb42517a35416ed3476df3c52d1d53f67d921d7180d444e7b400cf1538d",
+    "status": "INCOMPLETE",
+    "blocked": true,
+    "scope_incomplete": true,
+    "candidate_values": 0,
+    "known_match_locations": 0,
+    "opaque_match_locations": 0
+  },
+  {
+    "case": "R14",
+    "mode": "known",
+    "sha256": "d3e647e23a50aab0aa88ced758234e620fa109a5f700dccc42f43b587ae10b32",
+    "status": "INCOMPLETE",
+    "blocked": true,
+    "scope_incomplete": true,
+    "candidate_values": 0,
+    "known_match_locations": 0,
+    "opaque_match_locations": 0
+  },
+  {
+    "case": "R15",
+    "mode": "known",
+    "sha256": "576d3dd8305304dd4d03f3422a52010269ff3adb07360238c367d79fdb753c63",
+    "status": "MATCHES_FOUND",
+    "blocked": true,
+    "scope_incomplete": false,
+    "candidate_values": 0,
+    "known_match_locations": 1,
+    "opaque_match_locations": 1
+  },
+  {
+    "case": "R15",
+    "mode": "auto",
+    "sha256": "576d3dd8305304dd4d03f3422a52010269ff3adb07360238c367d79fdb753c63",
+    "status": "NO_MATCHES_IN_SCOPE",
+    "blocked": false,
+    "scope_incomplete": false,
+    "candidate_values": 0,
+    "known_match_locations": 0,
+    "opaque_match_locations": 0
+  },
+  {
+    "case": "M05",
+    "mode": "auto",
+    "sha256": "9903562ea2f48e7f01bde9fd15941d2f654ad8ea9b42f5fe10ea6697c3681e45",
+    "status": "INCOMPLETE",
+    "blocked": true,
+    "scope_incomplete": true
+  },
+  {
+    "case": "M08",
+    "mode": "auto",
+    "sha256": "1026658395d14d182c5beb4d0d554c8e74b881a4914fa6201079f9265f41e61e",
+    "status": "INCOMPLETE",
+    "blocked": true,
+    "scope_incomplete": true
+  },
+  {
+    "case": "M09",
+    "mode": "auto",
+    "sha256": "d9cdea3b93fad0e90ce2bc3ebfdb3fe7428a648d18017ba83b46fed31ff492d9",
+    "status": "INCOMPLETE",
+    "blocked": true,
+    "scope_incomplete": true
+  }
+]

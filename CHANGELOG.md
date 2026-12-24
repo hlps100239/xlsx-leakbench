@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0 (alpha)
+
+- Add read-only combined privacy evidence grading (risk command and desktop mode), retaining independent coverage blockers and explicit adjudication guidance. Versioned ordinal rules, not probabilities; no automatic release, edits, encryption, feedback collection or network service. See [risk grading](docs/RISK_GRADING.md).
+- Correct structural validation to refuse worksheet row/column coordinates beyond Excel grid limits; an out-of-range reference is not eligible for a numeric risk locator.
+
 ## 0.4.1 (alpha)
 
 - Extend bounded opaque review to recover printable binary/UTF-16 and explicit Base64 text while retaining fail-closed coverage gaps.

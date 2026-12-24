@@ -1,0 +1,272 @@
+[
+  {
+    "probe": "R02",
+    "pass": true,
+    "status": "BLOCK",
+    "coverage": {
+      "automatic": true,
+      "structure": true,
+      "known": true,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "R03",
+    "pass": true,
+    "status": "BLOCK",
+    "coverage": {
+      "automatic": true,
+      "structure": true,
+      "known": true,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "R06",
+    "pass": true,
+    "status": "REVIEW_REQUIRED",
+    "coverage": {
+      "automatic": true,
+      "structure": true,
+      "known": true,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "R08",
+    "pass": true,
+    "status": "REVIEW_REQUIRED",
+    "coverage": {
+      "automatic": true,
+      "structure": true,
+      "known": true,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "R08",
+    "pass": true,
+    "status": "REVIEW_REQUIRED",
+    "coverage": {
+      "automatic": true,
+      "structure": true,
+      "known": true,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "R08",
+    "pass": true,
+    "status": "REVIEW_REQUIRED",
+    "coverage": {
+      "automatic": true,
+      "structure": true,
+      "known": true,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "R09",
+    "pass": true,
+    "status": "REVIEW_REQUIRED",
+    "coverage": {
+      "automatic": true,
+      "structure": true,
+      "known": true,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "R09",
+    "pass": true,
+    "status": "REVIEW_REQUIRED",
+    "coverage": {
+      "automatic": true,
+      "structure": true,
+      "known": true,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "R15",
+    "pass": true,
+    "status": "BLOCK",
+    "coverage": {
+      "automatic": true,
+      "structure": true,
+      "known": true,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "locations_not_requested",
+    "pass": true,
+    "status": "REVIEW_REQUIRED",
+    "coverage": {
+      "automatic": true,
+      "structure": true,
+      "known": true,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "repeat_cap",
+    "pass": true,
+    "status": "REVIEW_REQUIRED",
+    "coverage": {
+      "automatic": true,
+      "structure": true,
+      "known": null,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "invalid_column",
+    "pass": true,
+    "status": "BLOCK",
+    "coverage": {
+      "automatic": true,
+      "structure": false,
+      "known": null,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "invalid_row",
+    "pass": true,
+    "status": "BLOCK",
+    "coverage": {
+      "automatic": true,
+      "structure": false,
+      "known": null,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "row_mismatch",
+    "pass": true,
+    "status": "BLOCK",
+    "coverage": {
+      "automatic": true,
+      "structure": false,
+      "known": null,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "bad_ref",
+    "pass": true,
+    "status": "BLOCK",
+    "coverage": {
+      "automatic": true,
+      "structure": false,
+      "known": null,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": true
+  },
+  {
+    "probe": "changed_file",
+    "pass": true,
+    "status": "BLOCK",
+    "coverage": {
+      "automatic": true,
+      "structure": true,
+      "known": null,
+      "opaque": false,
+      "ner": null,
+      "stable_input": false
+    },
+    "canary_echo": false,
+    "source_unchanged": null
+  },
+  {
+    "probe": "GUI_default_numeric",
+    "pass": true,
+    "status": "REVIEW_REQUIRED",
+    "coverage": {
+      "automatic": true,
+      "structure": true,
+      "known": null,
+      "opaque": true,
+      "ner": null,
+      "stable_input": true
+    },
+    "canary_echo": false,
+    "source_unchanged": null
+  },
+  {
+    "probe": "invalid_nonpath",
+    "pass": true,
+    "status": "BLOCK",
+    "coverage": {
+      "automatic": false,
+      "structure": false,
+      "known": null,
+      "opaque": false,
+      "ner": null,
+      "stable_input": false
+    },
+    "canary_echo": false,
+    "source_unchanged": null
+  }
+]

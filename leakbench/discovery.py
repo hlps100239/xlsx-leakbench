@@ -253,7 +253,7 @@ def parse_columns(specs):
 
 
 class Discovery(Scan):
-    def __init__(self, limits=None, columns=None, inferred_columns=True):
+    def __init__(self, limits=None, columns=None, inferred_columns=True, capture_coordinates=False):
         super().__init__([], {**PRIVACY_LIMITS, **(limits or {})})
         self.strict = True
         self.candidates = {}  # exact internal value -> category set; never returned in public report
@@ -264,6 +264,8 @@ class Discovery(Scan):
         self.columns = columns or {}
         self.inferred_columns = inferred_columns
         self.ambiguous_values = set()
+        self.capture_coordinates = capture_coordinates
+        self.coordinate_samples = {} if capture_coordinates else None
 
     def _bounded(self, size):
         self.units += 1
@@ -287,6 +289,13 @@ class Discovery(Scan):
             self.limits_hit.append("discovery_value_budget")
             raise _Stop
         self.candidates.setdefault(val, set()).add(kind)
+        if self.capture_coordinates and loc.get("kind") in {"cell","inline-string","inline-string-phonetic","formula-text","formula-cache","formula-derived-literal","contextual-cell"}:
+            idx, ref = loc.get("sheet"), loc.get("where")
+            parsed = split_ref(ref) if isinstance(ref,str) else None
+            if type(idx) is int and 1 <= idx <= 10000 and parsed and 1 <= parsed[0] <= 16384 and 1 <= parsed[1] <= 1048576:
+                samples=self.coordinate_samples.setdefault(val,set())
+                if len(samples)<10:
+                    samples.add((idx,parsed[1],parsed[0]))
         # Source-controlled values/paths are never included in output, even if unrecognized.
         category = loc.get("kind", "other")
         dedup = (kind, val, category, loc.get("part"), loc.get("where"))
@@ -375,7 +384,7 @@ class Discovery(Scan):
                         if len(v) > 256 or len(v) < 3 and not (len(v) == 2 and category.startswith("person_name")):
                             self.limits_hit.append("unsupported_contextual_value")
                             continue
-                        self.add_candidate(category, v, {"kind":"contextual-cell","part":part,"where":ref})
+                        self.add_candidate(category, v, {"kind":"contextual-cell","part":part,"where":ref,"sheet":idx})
                         if ambiguous:
                             self.ambiguous_values.add(v)
         if set((idx,col) for idx,cols in self.columns.items() for col in cols)-selected_seen:
@@ -473,9 +482,9 @@ def inspect_zip_envelope(z, scan, size):
         scan.gaps.append({"reason": "archive envelope ambiguity"})
 
 
-def analyze(path, limits=None, columns=None, inferred_columns=True):
+def analyze(path, limits=None, columns=None, inferred_columns=True, *, capture_coordinates=False):
     """Internal result includes ephemeral sensitive candidate strings; use discover() for public output."""
-    scan = Discovery(limits, columns, inferred_columns)
+    scan = Discovery(limits, columns, inferred_columns, capture_coordinates)
     try:
         size = os.path.getsize(path)
         if size > scan.limits["max_file_bytes"]:

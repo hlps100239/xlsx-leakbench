@@ -64,6 +64,15 @@ def main(argv=None):
     d.add_argument("file")
     d.add_argument("--sensitive-column", action="append", help="explicit sheet-index:column, e.g. 1:B; all populated cells")
     d.add_argument("--no-inferred-columns", action="store_true", help="disable inferred first-row header context")
+    r = sub.add_parser("risk", help="grade local evidence and coverage; read-only, no release approval")
+    r.add_argument("file")
+    r.add_argument("--values")
+    r.add_argument("--ocr", action="store_true")
+    r.add_argument("--ner", action="store_true", help="optional local English NER advisory review")
+    r.add_argument("--sensitive-column", action="append")
+    r.add_argument("--no-inferred-columns", action="store_true")
+    r.add_argument("--json", action="store_true")
+    r.add_argument("--locations", action="store_true", help="partial numeric cell coordinate samples only")
     t = sub.add_parser("sanitize", help="create and independently verify a safe sanitized copy; refuse when coverage is incomplete")
     t.add_argument("file")
     t.add_argument("--out", required=True, help="new .xlsx file; never overwrites an existing file")
@@ -112,6 +121,16 @@ def main(argv=None):
             r = discover(a.file, columns=columns, inferred_columns=not a.no_inferred_columns)
             print(json.dumps(r, indent=2, ensure_ascii=False))
             return r["exit_code"]
+        if a.cmd == "risk":
+            from .risk import grade, format_text as format_risk
+            try:
+                columns = parse_columns(a.sensitive_column)
+                values = load_values(a.values) if a.values else None
+            except Exception:
+                raise UsageError("invalid risk configuration") from None
+            report = grade(a.file, values, ocr=a.ocr, columns=columns, inferred_columns=not a.no_inferred_columns, ner=a.ner, locations=a.locations)
+            print(json.dumps(report, indent=2) if a.json else format_risk(report))
+            return report["exit_code"]
         if a.cmd == "sanitize":
             try:
                 columns = parse_columns(a.sensitive_column)

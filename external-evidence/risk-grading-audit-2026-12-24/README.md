@@ -1,0 +1,26 @@
+# Independent ordinal risk grading acceptance evidence
+
+The plan and baseline were frozen before reviewing the candidate. Baseline git commit b6e9de78c9476ecf3b7e39480b249120c785c5b8. Frozen synthetic fixture manifest SHA256 c5ba4965d3a1ad5e736ccc99acf43ee21842ffc996b6ced394d30a600b6ec388. This package contains no raw input workbooks, only generator source and aggregate case reports. All test data synthetic; do not use as a claim about real identity.
+
+Candidate second passed all 23 CLI invocations (21 frozen modes including three hostile baseline ZIP fixtures plus unavailable NER and hostile supplied label), 16/16 ordinal score/fail-closed/non-regression invariant checks. 19/23 were blocked or review-required, four no-match-in-scope, 10 incomplete cases. No report canary/path echoes, source mutations, weaker guard blocks or weaker coverage. Every report denies automatic release, every tested score is integer 0–100 or absent/null for unknown. Known match and opaque incomplete coexist. Exact repeated match count rises without increasing evidence. Format and contextual heuristics are not calibrated probabilities. No location/person identity is proven.
+
+Initial risk.py SHA 22663a02e77dd3bad66738157981465a4f14f6070b26c14224abd9cb26a2939f. Second risk.py SHA 956dbfec00856c7027d6de27fba14a9de0547596328937e5b830e700c6f704e0 added the NER scope clarification, all tested fields identical. Other modified code SHA values in reports. No legacy changes in verify/discovery/guard/sanitize/opaque/ner_review versus baseline.
+
+Additional independent manual checks: synthetic private copy was deliberately appended during mocked scan callback after real analyzer finished; final stable_input=false, BLOCK, release_blocked=true. GUI risk controller returned BLOCK, false automatic_release_authorized and no canary/path echo. These are controller/filesystem tests, not actual graphical desktop or adversarial atomic filesystem proof. NER dependency unavailable on this cloud; test proves fail-closed, not real model accuracy. Earlier version-specific model evidence remains separate. Group-level feedback supplies type, count, evidence band, impact, handling; it cannot identify exact cells/people. A future local-only coordinate-aware UI would improve actionable review without publicly exposing raw values.
+
+## Reproduce semantic cases
+
+Use pinned baseline source for baseline fixture files, same candidate code and openpyxl to generate the synthetic workbooks. ZIP timestamps from openpyxl may differ on regeneration, therefore exact byte hashes may not match the frozen historic artifacts. Explicitly choose semantic reproduction when regenerating; do not call it a byte-for-byte rerun. Baseline and candidate fixture files corresponding to the old M05/M08/M09 cases must be available.
+
+    python generate.py fixtures
+    python run_candidate.py /path/to/risk-checkout result.json --allow-regenerated-fixtures
+
+Run without the flag only when the original exact frozen inputs are available. Compare status, coverage, category/ordinal scores and counters against candidate-second.json. Time measurements are not claimed. The scripts perform local-only synthetic processing; no publishing.
+
+## Final coordinate addendum
+
+The updated candidate adds explicit opt-in numeric coordinates, default enabled only by the local GUI controller. On independent additional 18 probes, the first coordinate implementation passed 17/18: a malicious cell reference XFE1 (column 16385) produced no locator but failed to block invalid structure. That failure is preserved in locator-initial-results.json. The engine corrected the underlying structural bound; the final candidate passes all 18/18: exact known visible/hidden coordinates; provisional automatic/contextual candidate locations; opt-in off has none; 30 repeats give one unique candidate and ten coordinate samples; invalid column/row, row mismatch, invalid names all block with no coordinates; ordinary mid-scan file changes suppress coordinates and block; GUI defaults numeric; path None safely blocked. No source-controlled canary/path echo. These are partial numeric samples, not exact identity confirmation, not coverage of shared-string/opaque/NER locations. When structure or input stability is not established, locations are omitted. A reviewer can now find sampled cells by sheet ordinal, row, column without exposing private sheet names.
+
+Final candidate independently passes 23/23 frozen CLI invocations and all 16 policy/safety invariants; candidate-final.json includes exact SHA256 for five modified runtime sources. A separate 45-call baseline comparison (discover, guard, strict verify on 15 synthetic workbooks) found entire output field equality and exit code equality except expected verify version bump; see legacy-compare.json. This was a targeted regression, not comprehensive proof of every prior behavior. The value 100 means strongest known-target match evidence, not 100% probability or percent risk.
+
+To reproduce coordinate cases after regenerating fixtures (semantic rather than byte identity), run with the final candidate on PYTHONPATH: python locator_probe.py . The observed deliberate mid-scan mutation occurs only on a temporary test copy. Original failure evidence is retained.
