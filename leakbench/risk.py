@@ -111,7 +111,13 @@ def _identity(path):
     fd = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0))
     with os.fdopen(fd,"rb") as f:
         first = os.fstat(f.fileno())
-        if not stat.S_ISREG(first.st_mode) or meta(first)!=meta(s):
+        # Windows 3.13 path stat and handle fstat can disagree on ctime even
+        # for an unchanged file. Compare like-with-like across time; retain
+        # cross-method device, inode, size and mtime checks on every platform.
+        path_meta, handle_meta = meta(s), meta(first)
+        cross_matches = (path_meta[:4] == handle_meta[:4] if os.name == "nt"
+                         else path_meta == handle_meta)
+        if not stat.S_ISREG(first.st_mode) or not cross_matches:
             raise OSError("unstable input")
         h=hashlib.sha256(); total=0
         while True:
@@ -120,9 +126,12 @@ def _identity(path):
             total+=len(chunk)
             if total>cap: raise OSError("input limit")
             h.update(chunk)
-        if total!=s.st_size or meta(os.fstat(f.fileno()))!=meta(s) or meta(os.stat(path))!=meta(s):
+        if (total != s.st_size or meta(os.fstat(f.fileno())) != handle_meta
+                or meta(os.stat(path)) != path_meta):
             raise OSError("unstable input")
-    return meta(s),h.digest()
+    # Preserve both full metadata snapshots (including both ctimes) for the
+    # subsequent pre/post-scan comparison, plus the bounded byte digest.
+    return (path_meta, handle_meta), h.digest()
 
 
 def grade(path, values=None, *, ocr=False, columns=None, inferred_columns=True, ner=False, locations=False):

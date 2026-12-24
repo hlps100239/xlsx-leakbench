@@ -94,6 +94,6 @@ python -m leakbench.data_only sample.xlsx data-view.xlsx --values private-values
 
 此模式重建新的最小 XLSX，只保留可確認的可見普通資料；隱藏工作表／列欄、公式和快取、圖表、附件、巨集、中繼資料與無法確認可見性的格子都不複製，工作表名稱重新泛化。這不是完整格式保留，亦不代表所有未知個資已不存在。GUI 提供獨立選項並要求確認有損輸出。詳見 [Data-only 技術說明](DATA_ONLY.md)。
 
-## 個資風險分級（v0.5.0）
+## 個資風險分級（v0.5.1）
 
 `python -m leakbench risk workbook.xlsx --json` 整合已知值、規則候選、隱藏／不透明內容，另可選用本機 OCR 或英文 NER。輸出群組計數、0–100 證據強度（不是機率）、可能影響及獨立覆蓋狀態，不會顯示原始敏感資料。未知或未檢查內容阻擋釋出；弱證據先人工確認，強證據需處理後再分享。加密僅限制存取，不能消除資料。此功能不會自動修改或批准任何檔案。詳見 [分級規則](docs/RISK_GRADING.md)。

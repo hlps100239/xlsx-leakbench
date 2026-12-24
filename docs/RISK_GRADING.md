@@ -1,4 +1,4 @@
-# Local privacy evidence triage (v0.5.0)
+# Local privacy evidence triage (v0.5.1)
 
 Run `python -m leakbench risk workbook.xlsx` for readable output or add `--json` for a fixed schema. Optional `--values private-values.json` uses the existing known-value verifier. `--sensitive-column 1:B` explicitly selects a column; `--no-inferred-columns` turns off inferred headers. `--ocr` requests bounded isolated OCR from the opaque reviewer; `--ner` requests the optional local English NER advisory review. The optional NER layer reports counts of reviewed and skipped/out-of-scope units when available; its coverage flag applies only to selected English lexical scope. The desktop risk mode supports existing column selection, known values and OCR; NER is CLI-only.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 (alpha)
+
+- Fix intermittent Windows/Python 3.13 conservative false blocks caused by path-stat and handle-fstat ctime disagreement. Preserve both independent full timestamp snapshots, cross-method file identity checks and bounded byte hashing; all existing fail-closed behavior and evidence grades remain. Add repeated and simulated cross-method metadata regression tests.
+
 ## 0.5.0 (alpha)
 
 - Add read-only combined privacy evidence grading (risk command and desktop mode), retaining independent coverage blockers and explicit adjudication guidance. Versioned ordinal rules, not probabilities; no automatic release, edits, encryption, feedback collection or network service. See [risk grading](docs/RISK_GRADING.md).

@@ -156,7 +156,37 @@ class RiskTests(unittest.TestCase):
                     mismatches.append(("identity-before-after", diff))
             except OSError:
                 mismatches.append(("identity-refused", diff))
-        self.assertFalse(mismatches, str(mismatches[:10]))
+        self.assertEqual(len(mismatches), 0, str(mismatches[:10]))
+
+    def test_windows_ctime_domains_and_mutations(self):
+        import os
+        from types import SimpleNamespace
+        from leakbench.risk import _identity
+        self.make([("A1", "ordinary data")])
+        actual = os.stat(self.path)
+        keys = ("st_mode", "st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
+        def fake(**changes):
+            attrs = {key: getattr(actual, key) for key in keys}
+            attrs.update(changes)
+            return SimpleNamespace(**attrs)
+        path_stat = fake()
+        handle_stat = fake(st_ctime_ns=actual.st_ctime_ns + 100)
+        with patch("leakbench.risk.os.name", "nt"), patch("leakbench.risk.os.stat", return_value=path_stat), patch("leakbench.risk.os.fstat", return_value=handle_stat):
+            before = _identity(self.path)
+            self.assertEqual(before, _identity(self.path))
+        # Either domain changing during the read still fails closed;
+        # never waive a cross-method file identity mismatch.
+        for path_stats, handle_stats in (
+            ([path_stat, fake(st_ctime_ns=actual.st_ctime_ns+1)], [handle_stat, handle_stat]),
+            ([path_stat, path_stat], [handle_stat, fake(st_ctime_ns=actual.st_ctime_ns+101)]),
+            ([path_stat, path_stat], [fake(st_ino=actual.st_ino+1), handle_stat]),
+        ):
+            with patch("leakbench.risk.os.name", "nt"), patch("leakbench.risk.os.stat", side_effect=path_stats), patch("leakbench.risk.os.fstat", side_effect=handle_stats):
+                with self.assertRaises(OSError): _identity(self.path)
+        with patch("leakbench.risk.os.name", "posix"), patch("leakbench.risk.os.stat", return_value=path_stat), patch("leakbench.risk.os.fstat", return_value=handle_stat):
+            with self.assertRaises(OSError): _identity(self.path)
+        with patch("leakbench.risk.os.name", "nt"), patch("leakbench.risk.os.stat", return_value=path_stat), patch("leakbench.risk.os.fstat", return_value=fake(st_ctime_ns=actual.st_ctime_ns+101)):
+            self.assertNotEqual(before, _identity(self.path))
 
     def test_invalid_object_blocked(self):
         self.assertEqual(grade(None)["status"],"BLOCK")
