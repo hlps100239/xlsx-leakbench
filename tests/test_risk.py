@@ -33,6 +33,7 @@ class RiskTests(unittest.TestCase):
         r=grade(self.path)
         self.assertEqual(r["status"],"BLOCK")
         self.assertFalse(r["automatic_release_authorized"])
+        self.assertTrue(r["groups"],str(r.get("coverage")))
         self.assertEqual(self.auto(r,"github_token")["evidence_score"],90)
         self.assertEqual(self.auto(r,"person_name_column_candidate")["evidence_score"],49)
         self.assertTrue(self.auto(r,"person_name_column_candidate")["ambiguous_context"])
@@ -85,7 +86,7 @@ class RiskTests(unittest.TestCase):
         self.make([("A1","ordinary data")])
         with patch("leakbench.ner_review.review_workbook",return_value={"verdict":"REVIEW_REQUIRED","package_or_scope_gaps":False,"limit_reached":False,"candidate_occurrences":{"person_name_candidate":2}}):
             r=grade(self.path,ner=True)
-        self.assertEqual(r["status"],"REVIEW_REQUIRED")
+        self.assertEqual(r["status"],"REVIEW_REQUIRED",str(r.get("coverage")))
         self.assertEqual(r["groups"][0]["evidence_score"],40)
         with patch("leakbench.ner_review.review_workbook",return_value={"verdict":"REVIEW_INCOMPLETE"}):
             r=grade(self.path,ner=True)
@@ -108,8 +109,8 @@ class RiskTests(unittest.TestCase):
         self.make([("A1",val)],sheet="syntheticprivate")
         cmd=[sys.executable,"-B","-m","leakbench","risk",str(self.path),"--json","--locations"]
         p=subprocess.run(cmd,cwd=ROOT,capture_output=True,text=True)
-        self.assertEqual(p.returncode,1)
         r=json.loads(p.stdout)
+        self.assertEqual(p.returncode,1,str(r.get("coverage")))
         for marker in (val,"syntheticprivate",str(self.path)):
             self.assertNotIn(marker,p.stdout+p.stderr)
         g=run_action("risk",self.path)
@@ -132,6 +133,30 @@ class RiskTests(unittest.TestCase):
         self.assertEqual(result["status"],"BLOCK")
         self.assertFalse(result["coverage"]["structure"])
         self.assertTrue(all(not g.get("coordinate_samples") for g in result["groups"]))
+
+    def test_repeat_stable_input_identity(self):
+        import os
+        from leakbench.risk import _identity
+        keys = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns")
+        mismatches = []
+        for _ in range(120):
+            self.make([("A1", "ordinary data")])
+            a = os.stat(self.path)
+            with self.path.open("rb") as stream:
+                b = os.fstat(stream.fileno())
+                stream.read()
+                c = os.fstat(stream.fileno())
+                d = os.stat(self.path)
+            diff = {label: [key for key in keys if getattr(x, key) != getattr(y, key)]
+                    for label, x, y in (("path-handle", a, b), ("handle-before-after", b, c), ("path-before-after", a, d))}
+            try:
+                first = _identity(self.path)
+                second = _identity(self.path)
+                if first != second:
+                    mismatches.append(("identity-before-after", diff))
+            except OSError:
+                mismatches.append(("identity-refused", diff))
+        self.assertFalse(mismatches, str(mismatches[:10]))
 
     def test_invalid_object_blocked(self):
         self.assertEqual(grade(None)["status"],"BLOCK")
