@@ -4,6 +4,7 @@ import argparse
 import json
 from .discovery import discover, parse_columns
 from .opaque import inspect_opaque, local_auto_detector
+from .risk import known_filename_match
 from .verify import load_values, verify
 
 
@@ -21,6 +22,8 @@ def guard(path, values=None, *, ocr=False, columns=None, inferred_columns=True):
         opaque=inspect_opaque(path,values or (),detector=local_auto_detector,ocr=ocr,detector_scope="nested-and-opaque")
         auto_count=int(automatic.get("candidate_values",0))
         known_count=len(known.get("findings",[])) if known else 0
+        filename_match=known_filename_match(path,values) if values else False
+        known_count+=int(filename_match)
         opaque_count=int(opaque.get("match_locations",0))
         incomplete=(not automatic.get("coverage_complete",False) or
                     bool(known and known.get("verdict") not in {"LEAK","CLEAN"}) or
@@ -32,7 +35,7 @@ def guard(path, values=None, *, ocr=False, columns=None, inferred_columns=True):
         return {"schema_version":1,"status":status,"exit_code":1 if detected else 2 if incomplete or risk else 0,
                 "release_blocked":bool(detected or incomplete or risk),"scope_incomplete":incomplete,
                 "candidate_values":auto_count,"known_match_locations":known_count,
-                "known_values_verification_requested":bool(values),"opaque_match_locations":opaque_count,
+                "known_values_verification_requested":bool(values),"known_filename_match":filename_match,"opaque_match_locations":opaque_count,
                 "risk_count":risk,"gap_count":int(opaque.get("gap_count",0)),
                 "layers":{"automatic":automatic.get("verdict"),"known":known.get("verdict") if known else "NOT_REQUESTED",
                            "opaque":opaque.get("status")},

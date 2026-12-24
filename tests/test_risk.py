@@ -188,5 +188,18 @@ class RiskTests(unittest.TestCase):
         with patch("leakbench.risk.os.name", "nt"), patch("leakbench.risk.os.stat", return_value=path_stat), patch("leakbench.risk.os.fstat", return_value=fake(st_ctime_ns=actual.st_ctime_ns+101)):
             self.assertNotEqual(before, _identity(self.path))
 
+    def test_known_filename_only_blocks_share_not_content_verify(self):
+        from leakbench.guard import guard
+        from leakbench.verify import verify
+        from leakbench.quick import scan, protect_all
+        val="Private-Project-Secret-Delta"
+        self.make([("A1","ordinary data")]);renamed=self.path.with_name(val+".xlsx");self.path.rename(renamed)
+        pairs=[("opaque-filename-marker",val)]
+        report=grade(renamed,pairs);self.assertEqual(report["status"],"BLOCK")
+        self.assertTrue(any(g["evidence_score"]==100 and "supplied_value_filename_match" in g["categories"] for g in report["groups"]))
+        self.assertNotIn(val,json.dumps(report));self.assertTrue(guard(renamed,pairs)["release_blocked"])
+        self.assertEqual(verify(renamed,pairs,strict=True)["verdict"],"CLEAN")
+        out=protect_all(scan(renamed,pairs));self.assertTrue(out["output_created"],out);self.assertNotIn(val,out["output_name"])
+
     def test_invalid_object_blocked(self):
         self.assertEqual(grade(None)["status"],"BLOCK")

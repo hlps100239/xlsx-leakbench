@@ -14,6 +14,7 @@ from .verify import (
 )
 from .xlsxpkg import local, split_ref
 from .zipguard import central_preflight
+from .fileio import open_regular, stat_identity
 
 MAX_DISCOVERY_UNITS = 1_000_000
 MAX_DISCOVERY_CHARS = 32 * 2**20
@@ -486,31 +487,33 @@ def analyze(path, limits=None, columns=None, inferred_columns=True, *, capture_c
     """Internal result includes ephemeral sensitive candidate strings; use discover() for public output."""
     scan = Discovery(limits, columns, inferred_columns, capture_coordinates)
     try:
-        size = os.path.getsize(path)
-        if size > scan.limits["max_file_bytes"]:
-            scan.fatal = ("INCOMPLETE", "file over limit")
-            return scan
-        with open(path, "rb") as f:
+        with open_regular(path) as (f, initial):
+            size = initial.st_size
+            if size > scan.limits["max_file_bytes"]:
+                scan.fatal = ("INCOMPLETE", "file over limit")
+                return scan
             if f.read(8) == OLE_MAGIC:
                 scan.fatal = ("UNSUPPORTED", "OLE")
                 return scan
-        scan.unit(os.path.basename(path), {"kind": "file-name"})
-        scan.fatal = central_preflight(path, size, scan.limits["max_members"])
-        if scan.fatal:
-            return scan
-        with zipfile.ZipFile(path) as z:
-            inspect_zip_envelope(z, scan, size)
+            scan.unit(os.path.basename(path), {"kind": "file-name"})
+            scan.fatal = central_preflight(f, size, scan.limits["max_members"])
             if scan.fatal:
                 return scan
-            # ZIP metadata is not part of the OOXML tree and must not be mistaken for fully-inspected content.
-            if z.comment:
-                scan.bytes_unit(z.comment, {"kind": "zip-comment"})
-                scan.gaps.append({"reason": "archive comment"})
-            for info in z.infolist():
-                if info.comment or info.extra:
-                    scan.bytes_unit(info.comment + info.extra, {"kind": "zip-member-metadata"})
-                    scan.gaps.append({"reason": "member metadata"})
-            _scan_zip(z, scan)
+            with zipfile.ZipFile(f) as z:
+                inspect_zip_envelope(z, scan, size)
+                if scan.fatal:
+                    return scan
+                # ZIP metadata is not part of the OOXML tree and must not be mistaken for fully-inspected content.
+                if z.comment:
+                    scan.bytes_unit(z.comment, {"kind": "zip-comment"})
+                    scan.gaps.append({"reason": "archive comment"})
+                for info in z.infolist():
+                    if info.comment or info.extra:
+                        scan.bytes_unit(info.comment + info.extra, {"kind": "zip-member-metadata"})
+                        scan.gaps.append({"reason": "member metadata"})
+                _scan_zip(z, scan)
+            if stat_identity(os.fstat(f.fileno())) != stat_identity(initial):
+                scan.problems.append("input changed during scan")
     except _Stop:
         pass
     except (OSError, zipfile.BadZipFile, ValueError, OverflowError, UnicodeError):

@@ -1,10 +1,22 @@
 # XLSX-LeakBench
 
-[![CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml/badge.svg)](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) | [v0.6.0 alpha download](https://github.com/hlps100239/xlsx-leakbench/releases/tag/v0.6.0) | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [繁體中文](README.zh-TW.md)
+[![CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml/badge.svg)](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) | [v0.7.0 alpha download](https://github.com/hlps100239/xlsx-leakbench/releases/tag/v0.7.0) | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [繁體中文](README.zh-TW.md)
 
-**Status:** v0.6.0 alpha (three-step privacy review); see Releases for available packages. [Hosted CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) runs the reproducible synthetic test suite; the [release workflow](.github/workflows/release.yml) builds and publishes tagged prereleases with checksums. See [Releases](https://github.com/hlps100239/xlsx-leakbench/releases) for installation packages.
+**Status:** v0.7.0 alpha (three-step privacy review); see Releases for available packages. [Hosted CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) runs the reproducible synthetic test suite; the [release workflow](.github/workflows/release.yml) builds and publishes tagged prereleases with checksums. See [Releases](https://github.com/hlps100239/xlsx-leakbench/releases) for installation packages.
 
-A local-first Excel privacy tool and synthetic benchmark for **residual data in .xlsx files**. v0.4 adds automatic candidate discovery and conservative, independently verified copy sanitization while preserving the original known-value verifier and evaluation workflow. See [privacy commands and coverage](docs/PRIVACY_V04.md).
+**Before sending Excel to an AI tool or another person, inspect what the visible cells do not show.** XLSX-LeakBench is an offline, Excel-specific privacy review and verified-copy tool with reproducible evidence for residual data.
+
+**[Windows x64 portable ZIP](https://github.com/hlps100239/xlsx-leakbench/releases/download/v0.7.0/XLSX-LeakBench-0.7.0-windows-x64.zip) · [All downloads](https://github.com/hlps100239/xlsx-leakbench/releases) · [Install guide](docs/INSTALL.md) · [Three-step workflow](#three-step-privacy-workflow) · [Benchmarks and limits](COMPARISON.md) · [Independent product audit](docs/AUDIT_2026-12-24.md) · [Report a vulnerability privately](https://github.com/hlps100239/xlsx-leakbench/security/advisories/new)**
+
+### Start here — desktop, three steps
+
+| 1. Select workbook | 2. Review | 3. Protect |
+|---|---|---|
+| Pick an `.xlsx`; local scanning begins. | See explained evidence scores, separate impact and unchecked coverage. Add an exact private target if a value is not automatically recognized. | Click **Mask ALL detected** to make a separately checked copy. No overwrite or automatic sharing. |
+
+Launch the desktop app after following [installation](docs/INSTALL.md): `python -m leakbench.gui` (or double-click the experimental Windows x64 portable app after extracting the ZIP). English and Traditional Chinese are available. The CLI is still standard-library only, no model/API calls. This is a candidate review tool, not a guarantee that all PII is found or removed. Choose a local, non-synced output folder when appropriate; operating-system/cloud-drive sync is outside the application's control.
+
+Why this matters: Microsoft documents that [PivotTable and other BI caches can contain non-visible data](https://support.microsoft.com/en-us/excel/items-that-may-have-cached-data-found). The benchmark and post-checks specifically test Excel structures rather than treating visible cells as the whole document.
 
 Spreadsheets keep copies of data in places a sanitizer can miss:
 - the shared string table, and hidden sheets, rows and columns;
@@ -43,7 +55,7 @@ Excel-authored pivot cache: LEAK -> SANITIZED -> CLEAN (strict known-value scope
 PASS | original fixture bytes unchanged; temporary copies removed.
 ```
 
-For a packaged installation, download the wheel from [Releases](https://github.com/hlps100239/xlsx-leakbench/releases), compare its SHA-256 with the published checksum file, then run `python -m pip install --no-index --no-deps xlsx_leakbench-0.6.0-py3-none-any.whl` (Python 3.11+).
+For a packaged installation, download the wheel from [Releases](https://github.com/hlps100239/xlsx-leakbench/releases), compare its SHA-256 with the published checksum file, then run `python -m pip install --no-index --no-deps xlsx_leakbench-0.7.0-py3-none-any.whl` (Python 3.11+).
 
 On macOS/Linux, use `python3` if needed. See [what a clean verdict actually means](#verifier-exit-codes-and-verdicts) before treating any result as safe to share.
 
@@ -59,7 +71,7 @@ On macOS/Linux, use `python3` if needed. See [what a clean verdict actually mean
 
 ## Quick start
 
-New local privacy commands (v0.4):
+Local privacy commands (historical verification remains supported):
 
     python -m leakbench.guard workbook.xlsx
     python -m leakbench discover workbook.xlsx
@@ -245,7 +257,7 @@ See [THREAT_MODEL.md](THREAT_MODEL.md) for what the tool defends against and wha
 
 ## Privacy
 
-Values stay in memory and are never written anywhere. Before output, every untrusted string in a report goes through a final guard: if it contains any form of a listed value that the verifier would match, the XML-escaped form or the integer inside longer text, the **whole field** becomes `[REDACTED:<id>]`. That covers, for example, a file name in full-width letters or decomposed Unicode. Fixed schema tokens (`verdict`, `kind`, `match`, `notes` and similar) are never rewritten. So a value that happens to equal a token such as `CLEAN` stays visible there, which reveals nothing the schema does not already contain. The tests assert that no report, bench result, evaluation or committed document contains a planted value.
+Candidate strings are retained in memory for local matching and are not written into the application's public reports or a persistent candidate database. Sanitization uses private temporary copies, which can contain residual data before verification; their cleanup is best-effort and the tool is not a secure-erase utility. Before output, every untrusted string in a report goes through a final guard: if it contains any form of a listed value that the verifier would match, the XML-escaped form or the integer inside longer text, the **whole field** becomes `[REDACTED:<id>]`. That covers, for example, a file name in full-width letters or decomposed Unicode. Fixed schema tokens (`verdict`, `kind`, `match`, `notes` and similar) are never rewritten. So a value that happens to equal a token such as `CLEAN` stays visible there, which reveals nothing the schema does not already contain. The tests assert that no report, bench result, evaluation or committed document contains a planted value.
 
 ## Layout
 
@@ -293,4 +305,4 @@ Independent synthetic risk-grading evidence: [audit and reproducible probes](ext
 2. Review 0–100 ordinal evidence scores, categories, potential impact and partial numeric cell samples. An unknown/opaque condition is never rated as low risk.
 3. Click **Mask ALL detected (including weak)** once. The click explicitly authorizes masking all detected candidates, including ambiguous suggestions and legitimate values that match a rule. Independent post-checks must pass before a new neutral-named `protected-….xlsx` is installed beside the original. No original edit, overwrite, transmission or automatic release. Unknown PII may remain.
 
-If full-format protection is refused, **Export visible data only (lossy)** is a separate explicit action; it discards formulas, layout, hidden content and objects. No silent fallback. For fine-grained known values/column policy use the existing advanced tools; quick mode intentionally masks all candidates instead of claiming that unchecked or retained matches are safe. `quick FILE --mask-all` performs the same explicit flow in one CLI command; `quick FILE` alone is read-only. Optional `--values` accepts private known values JSON. To exercise the actual GUI buttons using synthetic data, run `python tools/quick_gui_smoke.py` on a machine with Tk.
+If full-format protection is refused, **Export visible data only (lossy)** is a separate explicit action; it discards formulas, layout, hidden content and objects. No silent fallback. For fine-grained known values/column policy use the existing advanced tools; quick mode intentionally masks all candidates instead of claiming that unchecked or retained matches are safe. `quick FILE --mask-all` performs the same explicit flow in one CLI command; `quick FILE` alone is read-only. Optional `--values` accepts private known values JSON. `--output-dir` chooses an existing output folder. The desktop permits locally entering exact known targets without writing a values list, shows layers, supports optional output-folder selection and explicit lossy consent. To exercise the actual GUI buttons using synthetic data, run `python tools/quick_gui_smoke.py` on a machine with Tk.

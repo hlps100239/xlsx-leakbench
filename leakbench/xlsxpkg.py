@@ -10,6 +10,9 @@ import posixpath
 import re
 import warnings
 import zipfile
+from contextlib import nullcontext
+from .fileio import open_regular, stat_identity
+from .zipguard import central_preflight
 from xml.sax.saxutils import escape, quoteattr
 
 NS_MAIN = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
@@ -349,39 +352,42 @@ def validate_package(src, limits=None):
     """
     from .verify import DEFAULT_LIMITS, UnsafeXML, _read_member, safe_parse  # verify imports this module
     lim = {**DEFAULT_LIMITS, **(limits or {})}
-    try:
-        size = len(src) if isinstance(src, (bytes, bytearray)) else os.path.getsize(src)
-    except OSError as e:
-        return [f"cannot read file: {type(e).__name__}"]
-    if size > lim["max_file_bytes"]:
-        return ["file larger than max_file_bytes: not validated"]
+    source = nullcontext((io.BytesIO(src), None)) if isinstance(src, (bytes, bytearray)) else open_regular(src)
     problems, parts = [], {}
     try:
-        z = zipfile.ZipFile(io.BytesIO(src) if isinstance(src, (bytes, bytearray)) else src)
+        with source as (stream, initial):
+            size = len(src) if initial is None else initial.st_size
+            if size > lim["max_file_bytes"]:
+                return ["file larger than max_file_bytes: not validated"]
+            preflight = central_preflight(stream, size, lim["max_members"])
+            if preflight:
+                return [preflight[1]]
+            with zipfile.ZipFile(stream) as z:
+                infos = [i for i in z.infolist() if not i.is_dir()]
+                if len(infos) > lim["max_members"]:
+                    return ["member count over max_members: not validated"]
+                names = [i.filename for i in infos]
+                present = set(names)
+                if len(names) != len(present):
+                    problems.append("duplicate part names")
+                elif len(present) != len({n.encode("utf-8", "surrogatepass").lower() for n in present}):
+                    problems.append("part names that differ only in ASCII case (equivalent in OPC)")
+                for n in names:
+                    if n.startswith("/") or "\\" in n or ":" in n or ".." in n.split("/"):
+                        problems.append(f"invalid part name {n!r}")
+                budget = [0]
+                for info in infos:
+                    if info.filename in parts:
+                        continue
+                    data, why = _read_member(z, info, lim, budget)
+                    if why:
+                        problems.append(f"{info.filename}: not validated ({why})")
+                    else:
+                        parts[info.filename] = data
+            if initial is not None and stat_identity(os.fstat(stream.fileno())) != stat_identity(initial):
+                return ["input changed during validation"]
     except (zipfile.BadZipFile, OSError) as e:
-        return [f"not a ZIP archive: {e}"]
-    with z:
-        infos = [i for i in z.infolist() if not i.is_dir()]
-        if len(infos) > lim["max_members"]:
-            return ["member count over max_members: not validated"]
-        names = [i.filename for i in infos]
-        present = set(names)
-        if len(names) != len(present):
-            problems.append("duplicate part names")
-        elif len(present) != len({n.encode("utf-8", "surrogatepass").lower() for n in present}):
-            problems.append("part names that differ only in ASCII case (equivalent in OPC)")
-        for n in names:
-            if n.startswith("/") or "\\" in n or ":" in n or ".." in n.split("/"):
-                problems.append(f"invalid part name {n!r}")
-        budget = [0]
-        for info in infos:
-            if info.filename in parts:
-                continue
-            data, why = _read_member(z, info, lim, budget)
-            if why:
-                problems.append(f"{info.filename}: not validated ({why})")
-            else:
-                parts[info.filename] = data
+        return [f"not a ZIP archive: {type(e).__name__}"]
     roots = {}
     for n, b in parts.items():
         if n.endswith((".xml", ".rels", ".vml")):

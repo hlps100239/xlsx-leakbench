@@ -1,5 +1,9 @@
 # Release checklist
 
+**Current:** hosted Linux/Windows CI and tagged prerelease publication are active; private vulnerability reporting is enabled. The v0.3/v0.4 entries below are historical snapshots, not current blockers. Current releases require source/installed smoke, published hashes, independent review of refusal versus success, and no real data in evidence. Keep explicit optional skips, rather than claiming zero skips on every platform.
+
+
+
 Technical preflight evidence is in [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md). The owner authorized the first public source import under MIT on 2026-12-23; hosted CI and release tagging are separate verification steps.
 
 ## Decisions only the owner can make

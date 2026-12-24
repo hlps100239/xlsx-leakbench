@@ -76,6 +76,7 @@ def main(argv=None):
     q = sub.add_parser("quick", help="review or explicitly mask all detections into a verified local copy")
     q.add_argument("file")
     q.add_argument("--values", help="optional private values JSON")
+    q.add_argument("--output-dir", help="existing local folder for the verified copy; default beside source")
     action = q.add_mutually_exclusive_group()
     action.add_argument("--mask-all", action="store_true", help="explicitly mask ALL detected candidates, including weak and ambiguous")
     action.add_argument("--visible-data-only", action="store_true", help="explicit lossy export: discard layout, formulas, hidden data and objects")
@@ -140,7 +141,7 @@ def main(argv=None):
         if a.cmd == "quick":
             from .quick import scan, protect_all
             preview = scan(a.file, load_values(a.values) if a.values else None)
-            report = (protect_all(preview, lossy=a.visible_data_only)
+            report = (protect_all(preview, lossy=a.visible_data_only, output_dir=a.output_dir)
                       if a.mask_all or a.visible_data_only else preview.report)
             print(json.dumps(report, indent=2, ensure_ascii=False))
             return report["exit_code"]

@@ -9,10 +9,12 @@ description = "Local XLSX privacy discovery, verified safe-copy sanitization and
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
+authors = [{name = "XLSX-LeakBench contributors"}]
 keywords = ["xlsx", "spreadsheet", "sanitization", "redaction", "privacy", "benchmark", "ooxml"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
+    "Environment :: Win32 (MS Windows)",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
@@ -23,6 +25,13 @@ classifiers = [
 ]
 license = "MIT"
 license-files = ["LICENSE"]
+
+[project.urls]
+Homepage = "https://github.com/hlps100239/xlsx-leakbench"
+Repository = "https://github.com/hlps100239/xlsx-leakbench"
+Issues = "https://github.com/hlps100239/xlsx-leakbench/issues"
+Changelog = "https://github.com/hlps100239/xlsx-leakbench/blob/main/CHANGELOG.md"
+Documentation = "https://github.com/hlps100239/xlsx-leakbench#readme"
 
 [project.optional-dependencies]
 # Only tools/make_heldout.py and tools/baselines.py use it; the package itself is stdlib-only.

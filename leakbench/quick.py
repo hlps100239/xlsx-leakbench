@@ -55,7 +55,7 @@ def _filename():
 class _Refused(Exception):
     pass
 
-def protect_all(review, *, lossy=False):
+def protect_all(review, *, lossy=False, output_dir=None):
     """One explicit action, all recognized candidates; never exports unchecked bytes.
 
     An optional lossy route is a separate deliberate action, not a fallback taken
@@ -67,7 +67,9 @@ def protect_all(review, *, lossy=False):
     try:
         if review.identity is None or _identity(review.source) != review.identity:
             raise _Refused("SOURCE_CHANGED_RESCAN")
-        output = review.source.parent / _filename()
+        destination = Path(output_dir).absolute() if output_dir else review.source.parent
+        if not destination.is_dir(): raise _Refused("OUTPUT_DIRECTORY_UNAVAILABLE")
+        output = destination / _filename()
         with tempfile.TemporaryDirectory(prefix="leakbench-quick-private-") as d:
             # Check the actual final basename in every sanitizer and risk pass.
             candidate = Path(d) / output.name
@@ -86,10 +88,10 @@ def protect_all(review, *, lossy=False):
                 raise _Refused("POSTCHECK_REFUSED")
             if _identity(review.source) != review.identity:
                 raise _Refused("SOURCE_CHANGED_RESCAN")
-            # Install verified bytes only, in the source directory; no overwrite.
+            # Install verified bytes only, in the chosen existing directory; no overwrite.
             ident = _identity(candidate)
             fd, name = tempfile.mkstemp(prefix=".leakbench-verified-", suffix=".xlsx",
-                                        dir=review.source.parent)
+                                        dir=destination)
             stage = Path(name)
             with os.fdopen(fd, "wb") as out, candidate.open("rb") as inp:
                 shutil.copyfileobj(inp, out, length=1 << 20)

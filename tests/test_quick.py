@@ -39,6 +39,11 @@ class QuickTests(unittest.TestCase):
         with patch("leakbench.quick._filename",return_value="protected-danger.xlsx"):
             result=protect_all(r)
         self.assertFalse(result["output_created"]);self.assertEqual(list(self.root.iterdir()),[self.src])
+    def test_custom_existing_output_folder(self):
+        self.make();r=scan(self.src);dest=self.root/"local-output";dest.mkdir()
+        result=protect_all(r,output_dir=dest);self.assertTrue(result["output_created"],result)
+        self.assertTrue((dest/result["output_name"]).is_file());self.assertEqual(set(self.root.iterdir()),{self.src,dest})
+        denied=protect_all(r,output_dir=self.root/"missing");self.assertEqual(denied["reason"],"OUTPUT_DIRECTORY_UNAVAILABLE")
     def test_postcheck_failure_never_installs(self):
         self.make();r=scan(self.src)
         with patch("leakbench.quick.grade",return_value={"status":"BLOCK","scope_incomplete":True}):result=protect_all(r)

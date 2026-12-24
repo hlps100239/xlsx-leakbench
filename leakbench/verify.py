@@ -5,7 +5,6 @@ resource bounds, and reports *where* known values survive. Reports carry
 value IDs and locations only, never the values themselves.
 """
 import datetime
-import hashlib
 import json
 import os
 import re
@@ -19,6 +18,7 @@ from decimal import Decimal, InvalidOperation
 from . import __version__
 from .xlsxpkg import local, rel_type, resolve_target, source_for_rels, split_ref
 from .zipguard import central_preflight, local_layout
+from .fileio import open_regular, bounded_digest, stat_identity
 
 EXIT_CODES = {"CLEAN": 0, "LEAK": 1, "INCOMPLETE": 2, "UNSUPPORTED": 2, "MALFORMED": 2}
 EXIT_USAGE = 3
@@ -53,6 +53,81 @@ STRUCTURAL_ATTRS = frozenset({
     "count", "uniqueCount", "cacheId", "fld", "sqlType", "hierarchy", "level", "mappingCount", "uid",
     "documentId", "rupBuild", "lastEdited", "lowestEdited", "authorId",
 })
+_STRUCTURAL_NAMESPACES = frozenset({
+    "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+    "http://schemas.openxmlformats.org/officeDocument/2006/custom-properties",
+    "http://schemas.openxmlformats.org/officeDocument/2006/extended-properties",
+    "http://schemas.microsoft.com/office/spreadsheetml/2014/revision",
+    "http://schemas.microsoft.com/office/spreadsheetml/2015/revision2",
+    "http://schemas.microsoft.com/office/spreadsheetml/2016/revision3",
+})
+_STRUCTURAL_GUID = re.compile(r"\{?[0-9A-Fa-f]{8}(?:-[0-9A-Fa-f]{4}){3}-[0-9A-Fa-f]{12}\}?")
+# The standard schema itself contains ordinary words such as "name". Do not
+# mistake these *fixed* QName tokens for user data. Unrecognized QNames in
+# these namespaces and every foreign QName are still inspected.
+_FIXED_SCHEMA_NAMESPACES = _STRUCTURAL_NAMESPACES | frozenset({
+    "http://schemas.openxmlformats.org/package/2006/relationships",
+    "http://schemas.openxmlformats.org/package/2006/content-types",
+    "http://schemas.openxmlformats.org/package/2006/metadata/core-properties",
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+    "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes",
+    "http://schemas.openxmlformats.org/drawingml/2006/main",
+    "http://schemas.openxmlformats.org/drawingml/2006/chart",
+    "http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing",
+    "http://www.w3.org/XML/1998/namespace",
+    "http://purl.org/dc/elements/1.1/",
+    "http://purl.org/dc/terms/",
+    "http://www.w3.org/2001/XMLSchema-instance",
+})
+_FIXED_PREFIXES = frozenset({"", "r", "x", "a", "c", "xdr", "cp", "dc", "dcterms", "xsi",
+                             "vt", "xml", "xr", "xr2", "xr3"})
+# Exact tokens in the ordinary package vocabulary, not substring exceptions.
+_FIXED_XML_TOKENS = frozenset({
+    "name", "Name", "workbook", "worksheet", "sheetData", "sheet", "sheets",
+    "sheetId", "bookViews", "workbookView", "workbookPr", "calcPr", "r", "c", "t", "s", "v",
+    "row", "is", "inlineStr", "f", "rPr", "rFont", "space", "id", "Id", "Type",
+    "Target", "TargetMode", "Relationships", "Relationship", "Types", "Default",
+    "Override", "Extension", "ContentType", "PartName", "dimension", "ref",
+    "cols", "col", "min", "max", "hidden", "view", "sheetViews", "sheetView",
+    "uniqueCount", "count", "sst", "si", "styles", "styleSheet", "numFmtId",
+    "numFmt", "xf", "xfId", "font", "fontId", "fill", "fillId", "border", "borderId",
+    "cellXfs", "cellStyleXfs", "cellStyle", "cellStyles", "val", "value", "type",
+    "number", "text", "property", "fmtid", "pid", "coreProperties", "Properties",
+    "creator", "title", "subject", "description", "comments", "comment", "author",
+    "authors", "authorId", "commentList", "extLst", "ext", "uri", "uid",
+    "documentId", "definedNames", "definedName", "localSheetId", "pivotCacheDefinition",
+    "pivotCacheRecords", "pivotTableDefinition", "cacheId", "cacheFields", "cacheField",
+    "sharedItems", "x", "n", "b", "d", "e", "m", "formatCode",
+})
+
+
+def _QName_parts(qname, fallback_namespace=""):
+    fields = qname.split("}")
+    if len(fields) == 3:
+        return tuple(fields)
+    if len(fields) == 2:
+        return fields[0], fields[1], ""
+    return fallback_namespace, fields[0], ""
+
+
+
+def _namespace(qname):
+    return qname[1:].split("}", 1)[0] if qname.startswith("{") else ""
+
+
+def _structural_attr(el, key, value):
+    """Skip only typed structural fields, not arbitrary extension strings."""
+    a = local(key)
+    if a not in STRUCTURAL_ATTRS or _namespace(el.tag) not in _STRUCTURAL_NAMESPACES:
+        return False
+    namespace = _namespace(key)
+    if namespace and namespace not in _STRUCTURAL_NAMESPACES:
+        return False
+    if a in {"fmtid", "uid", "documentId"} and _STRUCTURAL_GUID.fullmatch(value):
+        return value.startswith("{") == value.endswith("}")
+    return bool(re.fullmatch(r"[+-]?[0-9]{1,20}", value)) and a != "fmtid"
+
+
 # definedName attributes that hold free text
 DEFINED_NAME_TEXT = ("name", "comment", "description", "help", "statusBar", "customMenu", "shortcutKey")
 # Report fields that only ever hold fixed tokens (enums, tool metadata, fixed notes). redact() never touches
@@ -82,10 +157,14 @@ ID_RULE = "id must be 1-64 characters from A-Z a-z 0-9 . _ - and start with a le
 def load_values(path):
     """Load {"values": [{"id": ..., "value": ...}, ...]}. Errors never echo a value or an id."""
     try:
-        if os.path.getsize(path) > VALUES_LIMITS["max_file_bytes"]:
-            raise UsageError(f"values file larger than {VALUES_LIMITS['max_file_bytes']} bytes")
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
+        cap = VALUES_LIMITS["max_file_bytes"]
+        with open_regular(path) as (f, info):
+            if info.st_size > cap:
+                raise UsageError(f"values file larger than {cap} bytes")
+            raw = f.read(cap + 1)
+            if len(raw) > cap or len(raw) != info.st_size or stat_identity(os.fstat(f.fileno())) != stat_identity(info):
+                raise UsageError("values file changed or exceeded size limit")
+            data = json.loads(raw.decode("utf-8"))
     except (OSError, ValueError, RecursionError) as e:
         raise UsageError(f"cannot read values file: {type(e).__name__}") from None
     items = data.get("values") if isinstance(data, dict) else data
@@ -329,7 +408,7 @@ def _read_member(z, info, lim, budget):
     return bytes(out), None
 
 
-def safe_parse(data, max_elements, extras=None):
+def safe_parse(data, max_elements, extras=None, xml_names=None):
     """Parse XML with no DTD, no entities, no external resolution, bounded element count.
 
     The checks run inside expat on a first pass, so they see the document in whatever
@@ -338,16 +417,35 @@ def safe_parse(data, max_elements, extras=None):
     comments and processing instructions, so a caller that passes a list as extras gets
     them from that same pass as ("comment", text) and ("pi", "target data") pairs.
     """
-    p = expat.ParserCreate()
+    p = expat.ParserCreate(namespace_separator="}" if xml_names is not None else None)
+    if xml_names is not None:
+        p.namespace_prefixes = True
+        def declare(prefix, uri):
+            if prefix and prefix not in _FIXED_PREFIXES:
+                xml_names.add(("qname", prefix))
+            if uri and uri not in _FIXED_SCHEMA_NAMESPACES:
+                xml_names.add(("namespace", uri))
+        p.StartNamespaceDeclHandler = declare
     count = [0]
 
     def refuse(*_):
         raise UnsafeXML("DTD/entity declaration rejected (not parsed, not expanded)")
 
-    def start(*_):
+    def start(name=None, attrs=None):
         count[0] += 1
         if count[0] > max_elements:
             raise UnsafeXML("element count over max_xml_elements")
+        if xml_names is not None and name is not None:
+            def inspect(qname, fallback=""):
+                namespace, localname, prefix = _QName_parts(qname, fallback)
+                if (namespace in _FIXED_SCHEMA_NAMESPACES and
+                        localname in _FIXED_XML_TOKENS and prefix in _FIXED_PREFIXES):
+                    return
+                xml_names.add(("qname", prefix + ":" + localname if prefix else localname))
+            namespace, _, _ = _QName_parts(name)
+            inspect(name)
+            for key in attrs:
+                inspect(key, namespace)
 
     p.StartDoctypeDeclHandler = p.EntityDeclHandler = refuse
     p.StartElementHandler = start
@@ -376,26 +474,30 @@ def verify(path, values, limits=None, strict=False):
     scan.strict = bool(strict)
     report = {"tool": "xlsx-leakbench-verify", "version": __version__, "file": os.path.basename(path)}
     try:
-        size = os.path.getsize(path)
-        with open(path, "rb") as fh:
-            head = fh.read(8)
-            report["sha256"] = _sha256(fh) if size <= lim["max_file_bytes"] else None
+        with open_regular(path) as (fh, info):
+            size = info.st_size
+            report["sha256"] = None
+            if size > lim["max_file_bytes"]:
+                scan.fatal = ("INCOMPLETE", "file larger than max_file_bytes")
+            else:
+                head = fh.read(8)
+                report["sha256"] = bounded_digest(fh, lim["max_file_bytes"], info).hex()
+                if head == OLE_MAGIC:
+                    scan.fatal = ("UNSUPPORTED", "OLE compound file (encrypted XLSX or legacy XLS); not inspected")
+                else:
+                    try:
+                        scan.fatal = central_preflight(fh, size, lim["max_members"])
+                        if not scan.fatal:
+                            with zipfile.ZipFile(fh) as z:
+                                _scan_zip(z, scan)
+                    except zipfile.BadZipFile:
+                        scan.fatal = ("MALFORMED", "not a readable ZIP/OPC package")
+                    except _Stop:
+                        pass  # the limit is recorded in scan.limits_hit
+                if stat_identity(os.fstat(fh.fileno())) != stat_identity(info):
+                    scan.problems.append("input changed during scan")
     except OSError as e:
         raise UsageError(f"cannot read input file: {type(e).__name__}") from None
-    if size > lim["max_file_bytes"]:
-        scan.fatal = ("INCOMPLETE", "file larger than max_file_bytes")
-    elif head == OLE_MAGIC:
-        scan.fatal = ("UNSUPPORTED", "OLE compound file (encrypted XLSX or legacy XLS); not inspected")
-    else:
-        try:
-            scan.fatal = central_preflight(path, size, lim["max_members"])
-            if not scan.fatal:
-                with zipfile.ZipFile(path) as z:
-                    _scan_zip(z, scan)
-        except zipfile.BadZipFile:
-            scan.fatal = ("MALFORMED", "not a readable ZIP/OPC package")
-        except _Stop:
-            pass  # the limit is recorded in scan.limits_hit
     return _finish(report, scan)
 
 
@@ -405,11 +507,7 @@ def _opc_key(name):
 
 
 def _sha256(fh):
-    fh.seek(0)
-    h = hashlib.sha256()
-    for chunk in iter(lambda: fh.read(1 << 20), b""):
-        h.update(chunk)
-    return h.hexdigest()
+    return bounded_digest(fh, DEFAULT_LIMITS["max_file_bytes"], os.fstat(fh.fileno())).hex()
 
 
 def _scan_zip(z, scan):
@@ -447,6 +545,7 @@ def _scan_zip(z, scan):
         scan.fatal = ("MALFORMED", f"{len(bad)} member name(s) are not valid OPC part names")
         return
     budget, raw_names, roots = [0], set(), {}
+    xml_name_parts = {}
     for info in infos:
         name = info.filename
         scan.unit(name, {"kind": "part-name", "part": name, "where": ""})
@@ -459,7 +558,10 @@ def _scan_zip(z, scan):
         if ext in ("xml", "rels", "vml", "svg"):
             extras = []
             try:
-                roots[name] = safe_parse(data, lim["max_xml_elements"], extras)
+                names_in_part = set() if getattr(scan, "inspect_xml_names", True) else None
+                roots[name] = safe_parse(data, lim["max_xml_elements"], extras, names_in_part)
+                if names_in_part:
+                    xml_name_parts[name] = names_in_part
                 scan.parsed.append(name)
                 for i, (what, text) in enumerate(extras):
                     kind = "xml-comment" if what == "comment" else "xml-processing-instruction"
@@ -555,6 +657,11 @@ def _scan_zip(z, scan):
     _generic_all(scan, roots, done)
     if hasattr(scan, "contextual"):
         scan.contextual(roots, model)
+    # Add lexical structural-name coverage after ordinary data scanning, without
+    # exposing raw XML names in reports or rescanning repeated identical tags.
+    for part, items in xml_name_parts.items():
+        for index, (kind, text) in enumerate(sorted(items), 1):
+            scan.unit(text, {"kind": "xml", "part": part, "where": f"{kind}-{index}"})
 
 
 def _is_image(ext, data):
@@ -692,7 +799,7 @@ def _residual_node(scan, part, el, skip_fields, check_text=True):
         scan.unit(el.tail, {"kind": "worksheet-other", "part": part, "where": name + "+tail"})
     for k, v in el.attrib.items():
         a = local(k)
-        if a not in skip_fields and a not in STRUCTURAL_ATTRS:
+        if (k != a or a not in skip_fields) and not _structural_attr(el, k, v):
             scan.unit(v, {"kind": "worksheet-other", "part": part, "where": name + "@" + a})
 
 
@@ -847,7 +954,9 @@ def _generic(scan, part, root, skip, kind, claimed=None):
         scan.unit(el.tail, {"kind": kind, "part": part, "where": name + "+tail"})
         for k, v in el.attrib.items():
             a = local(k)
-            if a not in done and a not in STRUCTURAL_ATTRS and not (name == "x" and a == "v"):
+            pivot_index = (el.tag == "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}x"
+                           and k == "v" and bool(re.fullmatch(r"[0-9]+", v)))
+            if (k != a or a not in done) and not _structural_attr(el, k, v) and not pivot_index:
                 scan.unit(v, {"kind": kind, "part": part, "where": f"{name}@{a}"})
         stack.extend(el)
 

@@ -242,7 +242,7 @@ class Inspector:
             self.event("match","KNOWN_VALUE_"+surface,loc)
         eligible = (self.detector_scope == "all" or loc.count(".") >= 2 or
                     surface in {"IMAGE_METADATA", "OCR_TEXT", "ZIP_COMMENT", "PART_NAME", "TEXT",
-                                "BINARY_STRINGS", "DECODED_PAYLOAD_STRINGS"})
+                                "BINARY_STRINGS", "DECODED_PAYLOAD_STRINGS", "XML_QNAME", "XML_NAMESPACE"})
         if self.detector is not None and eligible:
             try:
                 match=bool(self.detector(text))
@@ -316,8 +316,9 @@ class Inspector:
 
     def xml(self,data,loc,as_nested,n):
         extras=[]
+        xml_names=set()
         try:
-            root=safe_parse(data,int(self.lim["xml_elements"])-self.counts["xml_elements"],extras)
+            root=safe_parse(data,int(self.lim["xml_elements"])-self.counts["xml_elements"],extras,xml_names)
         except (UnsafeXML,ValueError,RecursionError,LookupError):
             self.raw(data,loc,"XML_RAW")
             self.forensic_strings(data,loc)
@@ -325,6 +326,8 @@ class Inspector:
             return
         if n.endswith(".svg"):
             self.event("gap","SVG_ACTIVE_OR_EMBEDDED_CONTENT_UNCHECKED",loc)
+        for kind, text in sorted(xml_names):
+            self.unit(text, loc, "XML_QNAME" if kind == "qname" else "XML_NAMESPACE", True)
         for what,text in extras:
             self.counts["xml_elements"]+=1
             if self.counts["xml_elements"]>self.lim["xml_elements"]:raise _Stop("XML_ELEMENT_LIMIT")

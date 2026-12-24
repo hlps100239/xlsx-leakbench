@@ -5,8 +5,8 @@ import os
 import stat
 import hashlib
 
-from .discovery import analyze
-from .verify import verify, DEFAULT_LIMITS
+from .discovery import analyze, text_variants
+from .verify import verify, DEFAULT_LIMITS, check_values, Value
 from .opaque import inspect_opaque, local_auto_detector
 from .xlsxpkg import validate_package, split_ref
 
@@ -53,6 +53,14 @@ def _row(source, categories, count, basis, score, impact, ambiguous=False):
     return {"source": source, "categories": list(categories), "count": count, "count_basis": basis,
             "evidence_score": score, "evidence_strength": strength, "potential_impact": impact,
             "ambiguous_context": ambiguous, "recommended_action": action}
+
+def known_filename_match(path, values):
+    """Known-value pre-share filename test; legacy content verifier stays unchanged."""
+    if not values:return False
+    basename=os.path.basename(os.fspath(path))
+    targets=[Value(i,v) for i,v in check_values(values)]
+    return any(target.match(variant) for variant in text_variants(basename) for target in targets)
+
 
 def _coordinate_samples(points):
     return [{"sheet_ordinal":idx,"row":row,"column":col} for idx,row,col in sorted(set(points))[:10]]
@@ -170,6 +178,9 @@ def grade(path, values=None, *, ocr=False, columns=None, inferred_columns=True, 
             k=verify(path,values,strict=True)
             layers["known"]=_state(k.get("verdict"),_AUTO_STATES)
             coverage["known"]=layers["known"] in {"LEAK","CLEAN"} and bool(k.get("coverage",{}).get("complete"))
+            if known_filename_match(path,values):
+                groups.append(_row("known",("supplied_value_filename_match",),1,"reported_match_locations",100,"UNSPECIFIED"))
+                if layers["known"]=="CLEAN":layers["known"]="LEAK"
             c=len(k.get("findings",[]))
             if c:
                 row=_row("known",("supplied_value_match",),c,"reported_match_locations",100,"UNSPECIFIED")

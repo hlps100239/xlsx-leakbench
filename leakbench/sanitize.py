@@ -6,7 +6,6 @@ never publishes a candidate copy without a separate residual scan and OPC valida
 from __future__ import annotations
 
 from dataclasses import dataclass
-import hashlib
 import os
 from pathlib import Path
 import re
@@ -25,6 +24,7 @@ from .verify import (
 )
 from .xlsxpkg import local, validate_package
 from .zipguard import central_preflight
+from .fileio import open_regular, bounded_digest, stat_identity
 
 _XML_EXTENSIONS = {"xml", "rels", "vml"}
 _ATTR = re.compile(rb"\s+([^\s=<>/]+)\s*=\s*([\"'])(.*?)\2", re.S)
@@ -308,16 +308,22 @@ def _known(path, values):
     s = Known(values, dict(PRIVACY_LIMITS))
     s.strict = True
     try:
-        s.fatal = central_preflight(path, os.path.getsize(path), s.limits["max_members"])
-        if s.fatal:
-            return s
-        with zipfile.ZipFile(path) as z:
-            if z.comment:
-                s.bytes_unit(z.comment, {"kind": "zip-metadata"})
-            for info in z.infolist():
-                if info.comment or info.extra:
-                    s.bytes_unit(info.comment + info.extra, {"kind": "zip-metadata"})
-            _scan_zip(z, s)
+        with open_regular(path) as (f, initial):
+            if initial.st_size > s.limits["max_file_bytes"]:
+                s.fatal = ("INCOMPLETE", "file over limit")
+                return s
+            s.fatal = central_preflight(f, initial.st_size, s.limits["max_members"])
+            if s.fatal:
+                return s
+            with zipfile.ZipFile(f) as z:
+                if z.comment:
+                    s.bytes_unit(z.comment, {"kind": "zip-metadata"})
+                for info in z.infolist():
+                    if info.comment or info.extra:
+                        s.bytes_unit(info.comment + info.extra, {"kind": "zip-metadata"})
+                _scan_zip(z, s)
+            if stat_identity(os.fstat(f.fileno())) != stat_identity(initial):
+                s.problems.append("input changed during scan")
     except _Stop:
         pass
     except (zipfile.BadZipFile, OSError, ValueError):
@@ -615,11 +621,8 @@ def _patch_xml(name, data, values, date_positions, token_for, counters, clear_st
 
 
 def _sha(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for c in iter(lambda: f.read(1 << 20), b""):
-            h.update(c)
-    return h.digest()
+    with open_regular(path) as (f, info):
+        return bounded_digest(f, DEFAULT_LIMITS["max_file_bytes"], info)
 
 
 def sanitize_copy(source, output, explicit=None, *, auto=True, columns=None, inferred_columns=True,
@@ -687,30 +690,33 @@ def sanitize_copy(source, output, explicit=None, *, auto=True, columns=None, inf
         # Nothing is installed in the caller's folder until verification succeeds.
         private_dir = tempfile.TemporaryDirectory(prefix="leakbench-private-")
         tmp = Path(private_dir.name) / "candidate.xlsx"
-        with zipfile.ZipFile(source) as zin, zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zout:
-            budget = [0]
-            for i in zin.infolist():
-                if i.is_dir():
-                    continue
-                if _match(values, i.filename):
-                    raise Blocked("sensitive_part_name_requires_review")
-                data, why = _read_member(zin, i, PRIVACY_LIMITS, budget)
-                if why:
-                    raise Blocked("input_read_limit")
-                ext = i.filename.rsplit(".", 1)[-1].lower()
-                if ext not in _XML_EXTENSIONS:
-                    raise Blocked("unsupported_non_xml_part")
-                # Do not skip any mutator pass merely because the independent
-                # pre-reader found nothing: a shared blind spot must not turn
-                # into a skipped repair. Streaming keeps this inexpensive.
-                new = _patch_xml(i.filename, data, values, date_positions, token_for, counts, clear_stale_constant_cache)
-                # Fresh metadata: no archive comment, per-member extra, comment, filename
-                # beyond the validated OPC part name, or machine timestamps.
-                info = zipfile.ZipInfo(i.filename, (1980, 1, 1, 0, 0, 0))
-                info.compress_type = zipfile.ZIP_DEFLATED
-                zout.writestr(info, new)
-                if new != data:
-                    counts["parts_changed"] += 1
+        with open_regular(source) as (raw, input_info), zipfile.ZipFile(tmp, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zout:
+            if input_info.st_size > DEFAULT_LIMITS["max_file_bytes"] or central_preflight(raw, input_info.st_size, PRIVACY_LIMITS["max_members"]):
+                raise Blocked("input_read_limit")
+            with zipfile.ZipFile(raw) as zin:
+                budget = [0]
+                for i in zin.infolist():
+                    if i.is_dir():
+                        continue
+                    if _match(values, i.filename):
+                        raise Blocked("sensitive_part_name_requires_review")
+                    data, why = _read_member(zin, i, PRIVACY_LIMITS, budget)
+                    if why:
+                        raise Blocked("input_read_limit")
+                    ext = i.filename.rsplit(".", 1)[-1].lower()
+                    if ext not in _XML_EXTENSIONS:
+                        raise Blocked("unsupported_non_xml_part")
+                    # Do not skip any mutator pass merely because the independent
+                    # pre-reader found nothing: a shared blind spot must not turn
+                    # into a skipped repair. Streaming keeps this inexpensive.
+                    new = _patch_xml(i.filename, data, values, date_positions, token_for, counts, clear_stale_constant_cache)
+                    # Fresh metadata: no archive comment, per-member extra, comment, filename
+                    # beyond the validated OPC part name, or machine timestamps.
+                    info = zipfile.ZipInfo(i.filename, (1980, 1, 1, 0, 0, 0))
+                    info.compress_type = zipfile.ZIP_DEFLATED
+                    zout.writestr(info, new)
+                    if new != data:
+                        counts["parts_changed"] += 1
         # OPC structural validation and separate reading passes, not a check of edits alone.
         if validate_package(tmp):
             raise Blocked("output_structure_validation_failed")

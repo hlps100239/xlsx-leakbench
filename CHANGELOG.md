@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 (alpha)
+
+- Independent security audit: detect sensitive values in foreign XML structural attributes, element/attribute QNames, namespace declarations and unused prefixes; refuse unsupported structural redaction. Reject nonregular input and bound file hashing. Exact known filename-only matches now independently block risk/guard without changing legacy content-verifier semantics.
+- Improve three-step GUI with English/Traditional Chinese, optional exact local targets and existing output folder selection, explicit risk/coverage/layer descriptions, folder opening, explicit lossy confirmation and real GUI command help. No unchecked content or automatic sharing is authorized.
+- Add reproducible Windows x64 portable bundle recipe (experimental unsigned, checked frozen GUI, hash-pinned build-time dependencies), complete synthetic sdist materials and installed-source test, package links, private reporting and reorganized onboarding.
+
 ## 0.6.0 (alpha)
 
 - Default desktop mode is a three-step workflow: select a workbook (automatic risk scan), review categorized scores and partial numeric locations, then explicitly mask all candidates including uncertain/weak and create a newly named verified copy. No raw values shown or automatically released. The original stays unchanged. Separate explicit lossy visible-data export remains available; unsupported or residual risk fails closed.

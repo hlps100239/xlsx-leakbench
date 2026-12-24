@@ -1,0 +1,14 @@
+include LICENSE *.md CITATION.cff pyproject.toml
+recursive-include fixtures *.xlsx *.json
+include fixtures/M06_ole_container.bin fixtures/M07_xlsb.xlsb
+recursive-include heldout *.xlsx *.json
+recursive-include excel *.xlsx *.json
+recursive-include results *.json *.md *.csv *.txt
+recursive-include docs *.md *.txt *.json *.yml *.png *.terms
+recursive-include external-evidence *.md *.json *.py *.txt *.xlsx *.sh *.ts
+recursive-include tests *.py
+recursive-include tools *.py *.txt
+prune .work
+prune .snapshots
+prune out
+global-exclude __pycache__ *.py[cod]

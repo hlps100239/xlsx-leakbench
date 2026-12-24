@@ -165,10 +165,13 @@ def advanced_main():
     root.mainloop(); return 0
 
 def main():
-    import sys
-    if "--advanced" in sys.argv[1:]:
-        return advanced_main()
+    import argparse
+    parser = argparse.ArgumentParser(description="Local Excel privacy desktop review; a graphical Tk session is required.")
+    parser.add_argument("--advanced", action="store_true", help="open advanced review and copy tools")
+    parser.add_argument("--lang", choices=("en","zh-TW"), help="quick interface language (default: system locale)")
+    args=parser.parse_args()
+    if args.advanced: return advanced_main()
     from .quickgui import main as quick_main
-    return quick_main()
+    return quick_main(args.lang)
 
 if __name__ == "__main__": raise SystemExit(main())

@@ -2,6 +2,8 @@
 from __future__ import annotations
 import os
 import struct
+from contextlib import nullcontext
+from .fileio import open_regular
 
 
 def central_preflight(path, size, max_members):
@@ -12,10 +14,15 @@ def central_preflight(path, size, max_members):
     """
     if size < 22:
         return "MALFORMED", "no complete ZIP end record"
-    with open(path, "rb") as f:
+    source = nullcontext((path, None)) if hasattr(path, "read") else open_regular(path)
+    with source as (f, info):
+        if info is not None and info.st_size != size:
+            return "INCOMPLETE", "input changed before ZIP preflight"
         base = max(0, size - 65557)
         f.seek(base)
-        tail = f.read()
+        tail = f.read(size - base + 1)
+        if len(tail) != size - base:
+            return "INCOMPLETE", "input changed during ZIP preflight"
         i = tail.rfind(b"PK\x05\x06")
         if i < 0 or i + 22 > len(tail):
             return "MALFORMED", "no complete ZIP end record"

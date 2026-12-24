@@ -12,6 +12,7 @@ import zipfile
 from .discovery import PRIVACY_LIMITS, inspect_zip_envelope, schema_structural_value
 from .verify import Scan, _Stop, _scan_zip, OLE_MAGIC
 from .zipguard import central_preflight
+from .fileio import open_regular, stat_identity
 
 MODEL = "en_core_web_sm"
 MODEL_VERSION = "3.8.0"
@@ -39,6 +40,9 @@ def _load_model():
     return nlp
 
 class _Review(Scan):
+    # QName and namespace tokens are not selected natural-language fields.
+    inspect_xml_names = False
+
     def __init__(self, model):
         super().__init__([], PRIVACY_LIMITS.copy())
         self.strict = True
@@ -118,26 +122,28 @@ def review_workbook(path):
     """Apply the same advisory model to existing bounded OOXML lexical extraction."""
     try:
         scan = _Review(_load_model())
-        size = os.path.getsize(path)
-        if size > scan.limits["max_file_bytes"]:
-            scan.fatal = ("INCOMPLETE", "file limit")
-            return scan.report()
-        with open(path, "rb") as f:
+        with open_regular(path) as (f, initial):
+            size = initial.st_size
+            if size > scan.limits["max_file_bytes"]:
+                scan.fatal = ("INCOMPLETE", "file limit")
+                return scan.report()
             if f.read(8) == OLE_MAGIC:
                 scan.fatal = ("UNSUPPORTED", "OLE")
                 return scan.report()
-        scan.fatal = central_preflight(path, size, scan.limits["max_members"])
-        if scan.fatal:
-            return scan.report()
-        try:
-            with zipfile.ZipFile(path) as z:
-                inspect_zip_envelope(z, scan, size)
-                if not scan.fatal:
-                    if z.comment or any(i.comment or i.extra for i in z.infolist()):
-                        scan.gaps.append({"reason": "archive metadata"})
-                    _scan_zip(z, scan)
-        except _Stop:
-            pass
+            scan.fatal = central_preflight(f, size, scan.limits["max_members"])
+            if scan.fatal:
+                return scan.report()
+            try:
+                with zipfile.ZipFile(f) as z:
+                    inspect_zip_envelope(z, scan, size)
+                    if not scan.fatal:
+                        if z.comment or any(i.comment or i.extra for i in z.infolist()):
+                            scan.gaps.append({"reason": "archive metadata"})
+                        _scan_zip(z, scan)
+            except _Stop:
+                pass
+            if stat_identity(os.fstat(f.fileno())) != stat_identity(initial):
+                scan.problems.append("input changed during scan")
         scan._flush()
         return scan.report()
     except Exception:

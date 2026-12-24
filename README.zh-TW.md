@@ -4,6 +4,16 @@
 
 [English README](README.md) · [安全政策](SECURITY.md) · [技術規格](SPEC.md) · [測試與競品證據](external-evidence/competitor-audit-2026-12-23/README.md)
 
+## 立即開始：三步完成隱私審查
+
+**[Windows x64 可攜版](https://github.com/hlps100239/xlsx-leakbench/releases/download/v0.7.0/XLSX-LeakBench-0.7.0-windows-x64.zip) ｜ [全部版本](https://github.com/hlps100239/xlsx-leakbench/releases) ｜ [圖形介面安裝指南](docs/INSTALL.md) ｜ [技術證據及限制](COMPARISON.md) ｜ [獨立產品審核](docs/AUDIT_2026-12-24.md) ｜ [私密漏洞回報](https://github.com/hlps100239/xlsx-leakbench/security/advisories/new)**
+
+1. 選擇 Excel 工作簿，自動在本機分析。
+2. 檢查證據分級、潛在影響與未檢查內容。如果有自動工具不認識的已知值，可直接在介面補充。
+3. 按「一鍵遮蔽全部」，獨立重查成功後產生副本。可以選擇已存在的本機輸出資料夾，原檔不動、不自動分享。
+
+可切換繁體中文／英文。若下載頁提供 Windows x64 可攜版本，解壓縮完整資料夾後開啟即可；傳統 wheel 則需 Python 3.11+ 與 Tk。詳細步驟請看 [安裝指南](docs/INSTALL.md)。此工具不會主動上傳檔案，但作業系統的雲端同步資料夾仍可能自行同步；無法識別的個資也可能殘留。
+
 ## 30 秒體驗（不用提供真實 Excel）
 
 只需 Python 3.11 以上，無須安裝其他套件或提供 API Key。
