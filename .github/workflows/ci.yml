@@ -99,5 +99,6 @@ jobs:
         with:
           python-version: "3.12"
           architecture: x64
-      - run: python -m pip install --only-binary=:all: --require-hashes -r tools/ci-portable-windows-requirements.txt -r tools/ci-privacy-requirements.txt
+      - run: |
+          python -m pip install --only-binary=:all: --require-hashes -r tools/ci-portable-windows-requirements.txt -r tools/ci-privacy-requirements.txt
       - run: python tools/build_windows_portable.py --out portable
