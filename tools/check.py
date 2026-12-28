@@ -39,6 +39,8 @@ def check_tests(require_openpyxl, require_privacy=False):
     skipped = [line for line in lines if " ... skipped " in line]
     allowed_platform_skips = ("test_ocr_and_png_metadata (test_opaque.", "test_ocr_sandbox_socket_denial (test_opaque.")
     if require_openpyxl or require_privacy:
+        if not hasattr(os, "mkfifo"):
+            allowed_platform_skips += ("test_no_public_reader_hangs_on_fifo (test_audit_regressions.",)
         allowed_platform_skips += (
             "test_unsafe_vault_paths (test_token_vault.",
             "test_real_writer_export_pdf_checked_or_refused (test_multiformat_adversarial.",
