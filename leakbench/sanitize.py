@@ -43,9 +43,11 @@ class Blocked(Exception):
 
 class MatchBudget(list):
     """Bound sanitizer matching work separately from verification work."""
-    def __init__(self, values):
+    def __init__(self, values, replacements=None):
         super().__init__(values)
         self.work = 0
+        self.replacements = replacements
+        self.used = set()
 
     def spend(self, size):
         self.work += len(self) * (1 + size // 4096)
@@ -367,11 +369,57 @@ def _safe_mask(values):
     return _MASK if not _match(values, _MASK) else ""
 
 
+def _replacement_segments(values, texts):
+    """Exact-only reversible substitution. Ambiguous spans must never guess."""
+    joined = "".join(texts)
+    if not _match(values, joined):
+        return None
+    spans = []
+    for value in values:
+        if not _match([value], joined):
+            continue
+        hits = ([m.span() for m in value.digit_exact_re.finditer(joined) if m.group()==value.raw]
+                if value.digit_exact_re is not None else [m.span() for m in re.finditer(re.escape(value.raw), joined)])
+        if not hits or len(spans) + len(hits) > 10_000:
+            raise Blocked("non_exact_token_replacement")
+        token = values.replacements[value.raw]
+        spans.extend((start, end, token, value.raw) for start, end in hits)
+    spans.sort()
+    if not spans or any(a[1] > b[0] for a, b in zip(spans, spans[1:])):
+        raise Blocked("overlapping_or_ambiguous_token_values")
+    pos, index, out = 0, 0, []
+    for text in texts:
+        end = pos + len(text)
+        cursor, pieces = pos, []
+        while index < len(spans) and spans[index][1] <= pos:
+            index += 1
+        while index < len(spans) and spans[index][0] < end:
+            a, b, token, raw = spans[index]
+            left, right = max(a, pos), min(b, end)
+            pieces.append(joined[cursor:left])
+            if a >= pos:
+                pieces.append(token)
+                values.used.add(raw)
+            cursor = right
+            if b <= end:
+                index += 1
+            else:
+                break
+        pieces.append(joined[cursor:end])
+        out.append("".join(pieces))
+        pos = end
+    if _match(values, "".join(out)):
+        raise Blocked("token_replacement_residue")
+    return out
+
+
 def _masked_segments(values, texts):
     """Preserve benign surroundings when exact spans are safe, including across rich runs.
     For normalization, encoded text, numeric serialization or ambiguous matches,
     mask the entire logical unit instead of guessing offsets; verify either result.
     """
+    if getattr(values, "replacements", None) is not None:
+        return _replacement_segments(values, texts)
     joined = "".join(texts)
     if not _match(values, joined):
         return None
@@ -461,6 +509,8 @@ def _patch_xml_utf8(name, data, values, date_positions, token_for, counters, cle
     consume(patch, patch.nodes)
     for start, stop, comment in patch.comments:
         if _match(values, comment):
+            if values.replacements is not None:
+                raise Blocked("xml_comment_requires_manual_token_review")
             patch.replace(start, stop, b"")
             counters["xml_comments"] += 1
     return patch.done()
@@ -502,6 +552,8 @@ def _patch_nodes(name, patch, nodes, values, date_positions, token_for, counters
             date = (name, n.attrs.get("r", "")) in date_positions
             if date or _match(values, val):
                 if f is not None:
+                    if values.replacements is not None:
+                        raise Blocked("formula_cache_requires_manual_token_review")
                     const = _constant_formula_result(_text_of(f))
                     if not clear_stale_constant_cache or const is None or _match(values, const):
                         raise Blocked("formula_cache_or_formula_requires_review")
@@ -511,6 +563,8 @@ def _patch_nodes(name, patch, nodes, values, date_positions, token_for, counters
                 if n.attrs.get("t", "n") in ("str", "inlineStr"):
                     patch.leaf(v, _masked_text(values, val))
                 else:
+                    if values.replacements is not None:
+                        raise Blocked("typed_cell_requires_manual_token_review")
                     # Preserve cell, style and all non-value markup; blank the numeric/date/error value.
                     patch.replace(v.start, v.end, b"")
                 counters["cell_values"] += 1
@@ -575,6 +629,8 @@ def _patch_nodes(name, patch, nodes, values, date_positions, token_for, counters
             typ = n.attrs.get("Type", "")
             target = n.attrs.get("Target", "")
             if typ.endswith("/hyperlink") and n.attrs.get("TargetMode") == "External" and _match(values, target):
+                if values.replacements is not None:
+                    raise Blocked("hyperlink_requires_manual_token_review")
                 patch.attr(n, "Target", "https://redacted.invalid/")
                 counters["external_hyperlinks"] += 1
             continue
@@ -626,7 +682,8 @@ def _sha(path):
 
 
 def sanitize_copy(source, output, explicit=None, *, auto=True, columns=None, inferred_columns=True,
-                  allow_ambiguous=False, clear_stale_constant_cache=False):
+                  allow_ambiguous=False, clear_stale_constant_cache=False,
+                  replacements=None):
     """Return counts only. A blocked or invalid output is never installed at output."""
     source, output = Path(source), Path(output)
     report = {"verdict": "INCOMPLETE", "exit_code": 2, "output_created": False, "counts": {}}
@@ -641,8 +698,22 @@ def sanitize_copy(source, output, explicit=None, *, auto=True, columns=None, inf
         if source.stat().st_size > DEFAULT_LIMITS["max_file_bytes"]:
             raise Blocked("input_size_limit")
         original = _sha(source)
+        # Custom replacements are deliberately separate from ordinary masking.
+        # They are generated locally by the vault, never obtained from a network.
+        if replacements is not None:
+            from .token_vault import TOKEN_RE
+            if (not isinstance(replacements, dict) or not replacements
+                    or any(not isinstance(old, str) or not isinstance(new, str)
+                           or not TOKEN_RE.fullmatch(new) or old == new
+                           for old, new in replacements.items())
+                    or len(set(replacements.values())) != len(replacements)):
+                raise Blocked("invalid_token_replacements")
+            if auto or clear_stale_constant_cache:
+                raise Blocked("token_replacements_require_explicit_exact_mode")
         # Validate explicit values without ever putting them in a process argument or report.
         supplied = [v for _, v in check_values(explicit)] if explicit else []
+        if replacements is not None and set(supplied) != set(replacements):
+            raise Blocked("token_targets_do_not_match_mapping")
         if not auto and not supplied:
             raise UsageError("known-only mode requires a values file")
         if not auto and columns:
@@ -652,6 +723,8 @@ def sanitize_copy(source, output, explicit=None, *, auto=True, columns=None, inf
             g.get("reason") not in {"archive comment", "member metadata"} for g in scan.gaps
         ):
             raise Blocked("input_has_uninspected_or_unsupported_parts")
+        if replacements is not None and scan.gaps:
+            raise Blocked("zip_metadata_requires_manual_token_review")
         if validate_package(source):
             raise Blocked("input_structure_validation_failed")
         if auto and any("private_key_marker" in kinds for kinds in scan.candidates.values()):
@@ -663,7 +736,7 @@ def sanitize_copy(source, output, explicit=None, *, auto=True, columns=None, inf
                     raise Blocked("ambiguous_header_candidate_requires_opt_in")
         raws = list(dict.fromkeys(supplied + (list(scan.candidates) if auto else [])))
         pairs = _val_pairs(raws)
-        values = MatchBudget(Value(i, raw) for i, raw in pairs)
+        values = MatchBudget((Value(i, raw) for i, raw in pairs), replacements)
         if _match(values, output.name) or (auto and any(recognize(output.name))):
             raise UsageError("output filename may disclose sensitive data")
         report["selected_values"] = len(values)
@@ -675,6 +748,8 @@ def sanitize_copy(source, output, explicit=None, *, auto=True, columns=None, inf
         # chosen per original category with no reversible map persisted.
         token_map = {}
         def token_for(v):
+            if replacements is not None:
+                return _masked_text(values, v)
             if v not in token_map:
                 for _ in range(100):
                     token = "REDACTED-" + secrets.token_hex(5)
@@ -731,6 +806,15 @@ def sanitize_copy(source, output, explicit=None, *, auto=True, columns=None, inf
             if legacy["verdict"] != "CLEAN":
                 raise Blocked("legacy_residual_verification_failed")
         post_auto = analyze(tmp, columns=columns, inferred_columns=inferred_columns)
+        if replacements is not None:
+            # Restrict exemption to exact, issued tokens. Unrecognized or composite
+            # candidates still prevent an automatic verified copy.
+            if set(post_auto.candidates) - set(replacements.values()):
+                raise Blocked("output_has_unresolved_automatic_candidates")
+            found_ids = {f["value_id"] for f in known.findings}
+            present_values = {raw for vid, raw in pairs if vid in found_ids}
+            if present_values - values.used:
+                raise Blocked("not_all_observed_targets_tokenized")
         if not post_auto.finish()["coverage_complete"] or (auto and post_auto.finish()["verdict"] != "CLEAN"):
             raise Blocked("output_automatic_verification_failed")
         if _sha(source) != original:
@@ -747,7 +831,7 @@ def sanitize_copy(source, output, explicit=None, *, auto=True, columns=None, inf
             raise Blocked("verified_output_copy_mismatch")
         os.link(verified_stage, output)
         report.update(verdict="SANITIZED", exit_code=0, output_created=True, counts=dict(sorted(counts.items())),
-                      known_verification="CLEAN", automatic_verification=post_auto.finish()["verdict"] if auto else "not_requested")
+                      known_verification="CLEAN", automatic_verification=post_auto.finish()["verdict"] if auto else ("TOKENS_ONLY" if replacements is not None else "not_requested"))
     except UsageError:
         raise
     except Blocked as e:

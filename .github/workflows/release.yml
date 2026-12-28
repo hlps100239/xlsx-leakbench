@@ -23,12 +23,12 @@ jobs:
           python-version: "3.12"
       - name: Install pinned build and test dependencies
         run: |
-          python -m pip install --only-binary=:all: --require-hashes -r tools/ci-build-requirements.txt -r tools/ci-dev-requirements.txt
+          python -m pip install --only-binary=:all: --require-hashes -r tools/ci-build-requirements.txt -r tools/ci-dev-requirements.txt -r tools/ci-privacy-requirements.txt -r tools/ci-multiformat-test-requirements.txt
       - name: Verify synthetic tests and release version
         env:
           TAG: ${{ github.ref_name }}
         run: |
-          python tools/check.py --require-openpyxl
+          python tools/check.py --require-openpyxl --require-privacy
           python tools/demo.py
           test "$TAG" = "v$(python -c 'from leakbench import __version__; print(__version__)')"
       - name: Build distribution
@@ -36,6 +36,8 @@ jobs:
           python -m build --no-isolation
           python -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/python" -m pip install --no-index --no-deps dist/*.whl
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --only-binary=:all: --require-hashes -r tools/ci-privacy-requirements.txt
+          "$RUNNER_TEMP/venv/bin/python" tools/portable_multiformat_smoke.py --api-only
           cd "$RUNNER_TEMP"
           venv/bin/xlsx-leakbench --version
           venv/bin/xlsx-leakbench generate --out gen
@@ -43,7 +45,8 @@ jobs:
       - name: Hash release assets
         run: |
           cd dist
-          sha256sum *.whl *.tar.gz > SHA256SUMS.txt
+          cp ../tools/ci-privacy-requirements.txt .
+          sha256sum *.whl *.tar.gz ci-privacy-requirements.txt > SHA256SUMS.txt
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f  # v6.0.0
         with:
           name: release-packages
@@ -51,6 +54,7 @@ jobs:
             dist/*.whl
             dist/*.tar.gz
             dist/SHA256SUMS.txt
+            dist/ci-privacy-requirements.txt
           if-no-files-found: error
           retention-days: 7
 
@@ -67,7 +71,7 @@ jobs:
           architecture: x64
       - name: Install hash-pinned portable build dependencies
         run: |
-          python -m pip install --only-binary=:all: --require-hashes -r tools/ci-portable-windows-requirements.txt
+          python -m pip install --only-binary=:all: --require-hashes -r tools/ci-portable-windows-requirements.txt -r tools/ci-privacy-requirements.txt
       - name: Build and exercise frozen Windows GUI
         run: python tools/build_windows_portable.py --out portable
       - name: Hash portable ZIP
@@ -113,6 +117,6 @@ jobs:
             echo "Refusing to overwrite an existing release."
             exit 1
           fi
-          gh release create "$TAG" ./*.whl ./*.tar.gz ./*.zip SHA256SUMS.txt \
+          gh release create "$TAG" ./*.whl ./*.tar.gz ./*.zip SHA256SUMS.txt ci-privacy-requirements.txt \
             --repo "$GH_REPO" --verify-tag --prerelease --title "$TAG (alpha)" \
-            --notes "Local-first XLSX privacy toolkit and reproducible synthetic benchmarks. See CHANGELOG.md, README.md, and SECURITY.md for coverage, limitations, and attribution. This is an alpha release, not a guarantee that all PII has been removed. Core uses no runtime dependencies, network APIs or LLM tokens. Windows x64 portable ZIP is experimental and unsigned; see docs/INSTALL.md. Verify attached package checksums before installation."
+            --notes "Local-first Excel, Word, PowerPoint and supported text PDF privacy toolkit, local reversible prompt tokens and reproducible synthetic benchmarks. See CHANGELOG.md, README.md, and SECURITY.md for coverage, limitations, and attribution. This is an alpha release, not a guarantee that all PII has been removed. Core uses no network APIs or LLM tokens; encrypted vault and PDF use optional pinned dependencies. PDF reconstruction is deliberately lossy. Windows x64 portable ZIP is experimental and unsigned; see docs/INSTALL.md. Verify attached package checksums before installation."

@@ -26,7 +26,7 @@ SCAN_SKIP_DIRS = {".git", ".snapshots", ".work", "out", "__pycache__", "external
 SCAN_EXT = (".md", ".json", ".yml", ".toml", ".txt")
 
 
-def check_tests(require_openpyxl):
+def check_tests(require_openpyxl, require_privacy=False):
     # Verbose mode identifies optional platform-specific cases rather than
     # treating an absent local OCR sandbox as a missing spreadsheet dependency.
     p = subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-s", "tests", "-v"],
@@ -37,8 +37,23 @@ def check_tests(require_openpyxl):
         return False, "\n".join(lines[-40:])
     skipped = [line for line in lines if " ... skipped " in line]
     allowed_platform_skips = ("test_ocr_and_png_metadata (test_opaque.", "test_ocr_sandbox_socket_denial (test_opaque.")
-    if require_openpyxl:
-        unexpected = [line for line in skipped if not any(line.startswith(prefix) for prefix in allowed_platform_skips)]
+    if require_openpyxl or require_privacy:
+        allowed_platform_skips += (
+            "test_unsafe_vault_paths (test_token_vault.",
+            "test_real_writer_export_pdf_checked_or_refused (test_multiformat_adversarial.",
+            "test_user_cli_prompt_and_restore_with_hidden_password (test_multiformat_adversarial.",
+        )
+        def allowed(line):
+            if any(line.startswith(prefix) for prefix in allowed_platform_skips):
+                return True
+            if "symlink creation not permitted on this platform" in line:
+                return True
+            if not require_privacy and any(phrase in line for phrase in (
+                "optional cryptography", "optional encrypted-vault", "optional independent Office",
+                "optional independent PDF", "optional integrated workflow", "optional PDF")):
+                return True
+            return False
+        unexpected = [line for line in skipped if not allowed(line)]
         if unexpected:
             return False, "required tests were skipped: " + "; ".join(unexpected)
     detail = " / ".join(t for t in tail if t)
@@ -95,7 +110,13 @@ def check_packaging():
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--require-openpyxl", action="store_true", help="fail if openpyxl-based tests would skip")
+    ap.add_argument("--require-privacy", action="store_true", help="require PDF and encrypted-vault dependencies and integration tests")
     a = ap.parse_args(argv)
+    if a.require_privacy:
+        missing = [name for name in ("cryptography","pypdf","pdfminer","docx","pptx","reportlab","PIL","openpyxl") if importlib.util.find_spec(name) is None]
+        if missing:
+            print("FAIL  required optional multi-format test dependencies missing:", ", ".join(missing))
+            return 1
     if a.require_openpyxl and importlib.util.find_spec("openpyxl") is None:
         print("FAIL  openpyxl: not installed but --require-openpyxl was given")
         return 1
@@ -106,7 +127,7 @@ def main(argv=None):
             return 1
     failed = 0
     with tempfile.TemporaryDirectory(dir=ROOT, prefix="_tmp_check_") as tmp:
-        checks = [("unit tests", lambda: check_tests(a.require_openpyxl)),
+        checks = [("unit tests", lambda: check_tests(a.require_openpyxl, a.require_privacy)),
                   ("bench main", lambda: check_bench("main", tmp)),
                   ("bench heldout", lambda: check_bench("heldout", tmp)),
                   ("bench excel", lambda: check_bench("excel", tmp)),

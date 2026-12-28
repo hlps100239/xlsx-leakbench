@@ -1,18 +1,22 @@
 # XLSX-LeakBench
 
-**本機 Excel 隱私檢查、已知值殘留驗證與安全清理副本。** 不需要 API Key、不會上傳檔案，也不呼叫任何 LLM；核心僅使用 Python 標準函式庫。
+**本機 Excel、Word、PowerPoint 與支援範圍內 PDF 的隱私檢查，以及經驗證的清理副本。** 不需要 API Key、不上傳檔案、不呼叫 LLM；Excel/Office 核心使用標準函式庫，PDF 與加密對照表另需選用套件。
 
-[English README](README.md) · [安全政策](SECURITY.md) · [技術規格](SPEC.md) · [測試與競品證據](external-evidence/competitor-audit-2026-12-23/README.md)
+[English README](README.md) · [安全政策](SECURITY.md) · [技術證據及限制](docs/multiformat_competitors.md)
 
 ## 立即開始：三步完成隱私審查
 
-**[Windows x64 可攜版](https://github.com/hlps100239/xlsx-leakbench/releases/download/v0.7.0/XLSX-LeakBench-0.7.0-windows-x64.zip) ｜ [全部版本](https://github.com/hlps100239/xlsx-leakbench/releases) ｜ [圖形介面安裝指南](docs/INSTALL.md) ｜ [技術證據及限制](COMPARISON.md) ｜ [獨立產品審核](docs/AUDIT_2026-12-24.md) ｜ [私密漏洞回報](https://github.com/hlps100239/xlsx-leakbench/security/advisories/new)**
+**[下載已發布版本](https://github.com/hlps100239/xlsx-leakbench/releases) ｜ [安裝指南](docs/INSTALL.md) ｜ [本機代碼與 AI 提示詞](docs/token_vault.md) ｜ [私密漏洞回報](https://github.com/hlps100239/xlsx-leakbench/security/advisories/new)**
 
-1. 選擇 Excel 工作簿，自動在本機分析。
-2. 檢查證據分級、潛在影響與未檢查內容。如果有自動工具不認識的已知值，可直接在介面補充。
-3. 按「一鍵遮蔽全部」，獨立重查成功後產生副本。可以選擇已存在的本機輸出資料夾，原檔不動、不自動分享。
+1. 選擇 `.xlsx`、`.docx`、`.pptx` 或 `.pdf`，開始本機分析。
+2. 檢查候選類別、證據等級、未檢查內容；可補充已知敏感值。
+3. 明確選擇「一鍵遮蔽全部」或「可還原代碼」，重查成功才產生新副本，原檔不動、不自動分享。後者需另存加密對照表。
 
-可切換繁體中文／英文。若下載頁提供 Windows x64 可攜版本，解壓縮完整資料夾後開啟即可；傳統 wheel 則需 Python 3.11+ 與 Tk。詳細步驟請看 [安裝指南](docs/INSTALL.md)。此工具不會主動上傳檔案，但作業系統的雲端同步資料夾仍可能自行同步；無法識別的個資也可能殘留。
+PDF 只會重建支援的文字內容，會失去版面、表格、圖片、原始中繼資料等；無法確定安全的檔案會拒絕處理。Word/PowerPoint 也可能因未支援的嵌入物件、未知命名或複雜結構而拒絕。請看 [Office 支援範圍](docs/office_formats.md)、[PDF 支援範圍](docs/pdf_format.md)。
+
+**AI 提示詞工具**：貼上原文，在本機遮蔽成隨機代碼，人工確認後才自行複製至 AI。加密對照表只留本機；回覆貼回工具後，僅還原確切、允許位置的代碼至本機純文字。未知、變形或危險位置的代碼不會自動還原；可辨識的憑證／密碼不得進入可還原模式。不是全域 AI 攔截器，也不是匿名化保證。
+
+支援繁體中文／英文。Windows x64 可攜版須解壓縮整個資料夾；Python 安裝需要 3.11+ 與 Tk。請選擇非同步本機資料夾；工具無法控制作業系統雲端同步、剪貼簿歷史或其他程式讀取。即使檢查通過，仍可能存在未知個資。
 
 ## 30 秒體驗（不用提供真實 Excel）
 

@@ -1,20 +1,24 @@
 # XLSX-LeakBench
 
-[![CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml/badge.svg)](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) | [v0.7.0 alpha download](https://github.com/hlps100239/xlsx-leakbench/releases/tag/v0.7.0) | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [繁體中文](README.zh-TW.md)
+[![CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml/badge.svg)](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) | [Alpha downloads](https://github.com/hlps100239/xlsx-leakbench/releases) | [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [繁體中文](README.zh-TW.md)
 
-**Status:** v0.7.0 alpha (three-step privacy review); see Releases for available packages. [Hosted CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) runs the reproducible synthetic test suite; the [release workflow](.github/workflows/release.yml) builds and publishes tagged prereleases with checksums. See [Releases](https://github.com/hlps100239/xlsx-leakbench/releases) for installation packages.
+**Status:** v0.8.0 alpha source; see [Releases](https://github.com/hlps100239/xlsx-leakbench/releases) for published packages. The [hosted CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) exercises synthetic fixtures; alpha releases remain experimental.
 
-**Before sending Excel to an AI tool or another person, inspect what the visible cells do not show.** XLSX-LeakBench is an offline, Excel-specific privacy review and verified-copy tool with reproducible evidence for residual data.
+**Before sharing a document with AI or another person, inspect what the visible content does not show.** XLSX-LeakBench is a local privacy review and verified-copy toolkit for Excel, Word, PowerPoint and supported text PDFs; the original Excel benchmark remains intact.
 
-**[Windows x64 portable ZIP](https://github.com/hlps100239/xlsx-leakbench/releases/download/v0.7.0/XLSX-LeakBench-0.7.0-windows-x64.zip) · [All downloads](https://github.com/hlps100239/xlsx-leakbench/releases) · [Install guide](docs/INSTALL.md) · [Three-step workflow](#three-step-privacy-workflow) · [Benchmarks and limits](COMPARISON.md) · [Independent product audit](docs/AUDIT_2026-12-24.md) · [Report a vulnerability privately](https://github.com/hlps100239/xlsx-leakbench/security/advisories/new)**
+**[Downloads](https://github.com/hlps100239/xlsx-leakbench/releases) · [Install guide](docs/INSTALL.md) · [Token and prompt guide](docs/token_vault.md) · [Multiformat evidence and comparison](docs/multiformat_competitors.md) · [Private vulnerability report](https://github.com/hlps100239/xlsx-leakbench/security/advisories/new)**
 
-### Start here — desktop, three steps
+### Desktop: three steps
 
-| 1. Select workbook | 2. Review | 3. Protect |
+| 1. Select document | 2. Review | 3. Protect |
 |---|---|---|
-| Pick an `.xlsx`; local scanning begins. | See explained evidence scores, separate impact and unchecked coverage. Add an exact private target if a value is not automatically recognized. | Click **Mask ALL detected** to make a separately checked copy. No overwrite or automatic sharing. |
+| Select an `.xlsx`, `.docx`, `.pptx`, or `.pdf`; local scanning begins. | Review candidate categories/evidence and coverage; optionally add exact private values. | Explicitly choose **Mask ALL detected** (irreversible) or reversible tokens with an encrypted local vault; make a verified copy, never overwrite the original. |
 
-Launch the desktop app after following [installation](docs/INSTALL.md): `python -m leakbench.gui` (or double-click the experimental Windows x64 portable app after extracting the ZIP). English and Traditional Chinese are available. The CLI is still standard-library only, no model/API calls. This is a candidate review tool, not a guarantee that all PII is found or removed. Choose a local, non-synced output folder when appropriate; operating-system/cloud-drive sync is outside the application's control.
+PDF export deliberately rebuilds supported extracted text: visual layout, images, forms, tables and metadata are not preserved; unsupported active/opaque content is refused. Some typical PDF inputs have source coverage gaps even if a text-only copy can be verified. Word/PowerPoint XML is scope-limited: opaque objects and ambiguous structural matches can block protection; optionally remove validated printer presets after consent. See [Office scope](docs/office_formats.md) and [PDF scope](docs/pdf_format.md).
+
+**Local AI prompt mode:** paste text, replace detected values with random opaque tokens, review and manually copy the tokenized text. Save its encrypted vault separately; paste the reply and restore exact known tokens in local plain text only. Recognized credentials are refused by reversible mode. No automatic remote interception, upload, execution or restoration into an Office file. Tokens hide literals, not context/frequency; this is pseudonymization, not anonymity. Unknown, altered or risky-context tokens remain unresolved.
+
+Launch with `python -m leakbench.gui` after [installation](docs/INSTALL.md), or extract a published experimental Windows portable bundle. English and Traditional Chinese. The standard-library Excel/Office core remains dependency-free; PDF parsing and encrypted vaults use optional hash-pinned dependencies. No LLM API calls, telemetry, or automatic sharing. Unidentified PII can survive. Choose a local non-synced output folder and keep vault/known-value files separate from shareable outputs; OS sync and clipboard history are outside app control.
 
 Why this matters: Microsoft documents that [PivotTable and other BI caches can contain non-visible data](https://support.microsoft.com/en-us/excel/items-that-may-have-cached-data-found). The benchmark and post-checks specifically test Excel structures rather than treating visible cells as the whole document.
 
@@ -33,7 +37,7 @@ This repository publishes shared, reproducible test sets to make coverage and li
 - **Evaluator** (`python -m leakbench evaluate`): scores a sanitizer's output folder on residual leakage, missing outputs, clean controls, structural integrity and preservation, each reported separately.
 - **Bench** (`python -m leakbench bench`): scores the verifier and a naive "unzip and grep" baseline against a set's ground truth.
 
-The package is Python 3.11+ standard library only. It has no runtime dependencies, makes no network access and uses no real data. openpyxl is used only by two optional developer tools in `tools/`.
+The Excel/Office core uses Python 3.11+ standard library only. Full privacy mode adds optional local PDF and encryption dependencies; the tool makes no network requests. Benchmarks use no real data. openpyxl is used only by two optional developer tools in `tools/`.
 
 ![XLSX-LeakBench: visible Excel cells may hide residual comments, sheets and caches](docs/assets/social-preview.png)
 
@@ -55,7 +59,7 @@ Excel-authored pivot cache: LEAK -> SANITIZED -> CLEAN (strict known-value scope
 PASS | original fixture bytes unchanged; temporary copies removed.
 ```
 
-For a packaged installation, download the wheel from [Releases](https://github.com/hlps100239/xlsx-leakbench/releases), compare its SHA-256 with the published checksum file, then run `python -m pip install --no-index --no-deps xlsx_leakbench-0.7.0-py3-none-any.whl` (Python 3.11+).
+For a packaged installation, download the wheel from [Releases](https://github.com/hlps100239/xlsx-leakbench/releases), compare its SHA-256 with the published checksum file, then run `python -m pip install --no-index --no-deps xlsx_leakbench-0.8.0-py3-none-any.whl` (Python 3.11+).
 
 On macOS/Linux, use `python3` if needed. See [what a clean verdict actually means](#verifier-exit-codes-and-verdicts) before treating any result as safe to share.
 

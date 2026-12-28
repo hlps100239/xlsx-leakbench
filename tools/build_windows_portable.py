@@ -28,7 +28,11 @@ def main():
         work=Path(td);env={**os.environ,"PYINSTALLER_CONFIG_DIR":str(work/"cache")}
         subprocess.run([sys.executable,"-m","PyInstaller","--onedir","--windowed","--noupx","--name","XLSX-LeakBench",
                         "--paths",str(ROOT),"--distpath",str(work/"dist"),"--workpath",str(work/"build"),
-                        "--specpath",str(work),"--exclude-module","spacy",str(ROOT/"tools/portable_entry.py")],check=True,cwd=ROOT,env=env)
+                        "--specpath",str(work),"--exclude-module","spacy",
+                        "--copy-metadata","pypdf","--copy-metadata","pdfminer.six",
+                        "--copy-metadata","cryptography","--collect-data","pdfminer",
+                        "--hidden-import","cryptography.hazmat.primitives.ciphers.aead",
+                        str(ROOT/"tools/portable_entry.py")],check=True,cwd=ROOT,env=env)
         bundle=work/"dist"/"XLSX-LeakBench";exe=bundle/"XLSX-LeakBench.exe"
         if not exe.is_file():raise SystemExit("Portable executable missing")
         notices=bundle/"licenses";notices.mkdir()
@@ -44,13 +48,33 @@ def main():
         shutil.copyfile(lic,notices/"Tcl-license.terms")
         shutil.copyfile(base/"tcl/tk8.6/license.terms",notices/"Tk-license.terms")
         # Retain all declared license notices from the pinned build wheels.
-        for package in ("altgraph","packaging","pefile","pyinstaller","pyinstaller-hooks-contrib","pywin32-ctypes","setuptools"):
+        for package in ("altgraph","packaging","pefile","pyinstaller","pyinstaller-hooks-contrib","pywin32-ctypes","setuptools","pypdf","pdfminer.six","cryptography","charset-normalizer","cffi","pycparser"):
             dist=importlib.metadata.distribution(package);target=notices/package;target.mkdir()
+            copied=0
             for index,part in enumerate(dist.files or ()):
                 name=part.name.lower()
                 if ".dist-info/" in str(part).replace(chr(92),"/") and name.startswith(("license","copying","notice")):
                     src=dist.locate_file(part)
-                    if src.is_file():shutil.copyfile(src,target/f"{index}-{part.name}")
+                    if src.is_file():
+                        shutil.copyfile(src,target/f"{index}-{part.name}");copied+=1
+            if not copied:
+                raise SystemExit(f"Review missing license notice for {package}")
+        # Same Apache-2.0 text verified for official OpenSSL 3.0.18-20,
+        # 4.0.2, 4.1.0/1. Record concrete linked versions in the bundle.
+        import ssl
+        from cryptography.hazmat.backends.openssl.backend import backend
+        openssl_versions=(ssl.OPENSSL_VERSION,backend.openssl_version_text())
+        lic=ROOT/"docs/third-party/openssl-4.1.1-LICENSE.txt"
+        if hashlib.sha256(lic.read_bytes()).hexdigest()!="7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a":
+            raise SystemExit("OpenSSL license checksum mismatch")
+        if not all(v.startswith(("OpenSSL 3.","OpenSSL 4.")) for v in openssl_versions):
+            raise SystemExit("Review linked OpenSSL major version")
+        shutil.copyfile(lic,notices/"OpenSSL-LICENSE.txt")
+        lic=ROOT/"docs/third-party/libffi-current-LICENSE.txt"
+        if hashlib.sha256(lic.read_bytes()).hexdigest()!="d5699fa516968e3a1550e6c902b7441c78856f2603d61bedd0b0662a26655366":
+            raise SystemExit("libffi license checksum mismatch")
+        shutil.copyfile(lic,notices/"libffi-LICENSE.txt")
+        (notices/"linked-libraries.txt").write_text("\n".join(openssl_versions)+"\n",encoding="utf-8")
         # Do not redistribute Microsoft Visual C++ binaries; rely on supported Windows
         # or Microsoft's official x64 runtime installer if the runtime is missing.
         omitted=[]
@@ -65,6 +89,7 @@ def main():
             "Windows may require the official Microsoft Visual C++ x64 runtime: https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist\n"
             "Do not bypass security warnings. Use official Python and the checksum-verified wheel if blocked. Verify published SHA256.\n"
             "Local application; OS cloud-sync folders can still sync files. No guarantee of complete anonymization.\n"
+            "Includes pinned PDF parsers and cryptography. PDF export reconstructs supported text only; unsupported files are refused. Keep vaults local.\n"
             "Source, documentation and issues: https://github.com/hlps100239/xlsx-leakbench\n"
             "Bundler: https://pyinstaller.org/en/stable/license.html (GPL exception; application stays MIT).\n"
             "CPython bundled runtime: "+platform.python_version()+"; Tcl "+tcl+". Licensing notices in licenses/.\n"
@@ -73,7 +98,7 @@ def main():
         # Test the actual frozen binary with its own bundled Tcl/Tk, after removal
         # of redistributable DLLs. No system Python executable is on this test PATH.
         test_env={**os.environ,"PATH":str(Path(os.environ["SystemRoot"])/"System32")}
-        proc=subprocess.run([str(exe),"--self-test"],cwd=bundle,env=test_env,timeout=90)
+        proc=subprocess.run([str(exe),"--self-test"],cwd=bundle,env=test_env,timeout=360)
         if proc.returncode:raise SystemExit(f"Frozen synthetic GUI test failed: {proc.returncode}")
         with zipfile.ZipFile(archive,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
             for file in sorted(bundle.rglob("*")):

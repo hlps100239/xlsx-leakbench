@@ -64,16 +64,40 @@ jobs:
           venv/bin/xlsx-leakbench verify gen/C04_clean_image_gap.xlsx --values gen/values.json --strict; test $? -eq 2 || exit 1
           venv/bin/xlsx-leakbench verify gen/C01_clean_basic.xlsx --values missing.json; test $? -eq 3 || exit 1
 
-  with-openpyxl:
-    # Optional dev tooling: rebuilds the held-out set and reruns the reference baselines.
-    runs-on: ubuntu-latest
+  privacy-full:
+    # Independent native-format fixture writers + pinned PDF and vault dependencies.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
-          python-version: "3.11"
+          python-version: "3.12"
       - run: |
-          python -m pip install --only-binary=:all: --require-hashes -r tools/ci-dev-requirements.txt
-      - run: python tools/check.py --require-openpyxl
+          python -m pip install --only-binary=:all: --require-hashes -r tools/ci-dev-requirements.txt -r tools/ci-privacy-requirements.txt -r tools/ci-multiformat-test-requirements.txt
+      - run: python tools/check.py --require-openpyxl --require-privacy
+
+      - name: Build and exercise installed full-privacy wheel
+        run: |
+          python -m pip install --only-binary=:all: --require-hashes -r tools/ci-build-requirements.txt
+          python -m build --no-isolation
+          python -m pip install --no-index --no-deps --force-reinstall dist/xlsx_leakbench-0.8.0-py3-none-any.whl
+          python tools/portable_multiformat_smoke.py --api-only
+
+  windows-frozen:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: "3.12"
+          architecture: x64
+      - run: python -m pip install --only-binary=:all: --require-hashes -r tools/ci-portable-windows-requirements.txt -r tools/ci-privacy-requirements.txt
+      - run: python tools/build_windows_portable.py --out portable

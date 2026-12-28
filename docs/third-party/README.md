@@ -1,0 +1,8 @@
+# Third-party acknowledgements and redistribution
+Our original project is MIT licensed. Thank you to the upstream developers of Python, Tcl/Tk, PyInstaller, pypdf, pdfminer.six, cryptography, CFFI, charset-normalizer and pycparser. No competitor implementation was copied.
+
+Optional privacy runtime: pypdf 6.21.4 (BSD-3-Clause), pdfminer.six 20251230 (MIT), cryptography 51.0.1 (Apache-2.0 OR BSD-3-Clause), charset-normalizer 3.5.3 (MIT), cffi 2.1.1 (MIT-0), pycparser 3.0 (BSD-3-Clause). Exact public wheel digests are in tools/ci-privacy-requirements.txt. The Python wheel does not bundle those dependencies. The frozen build collects the installed distribution license files and CPython/Tcl/Tk notices, and records the actual linked OpenSSL versions. PyInstaller's application distribution exception is documented in the portable readme.
+
+- OpenSSL license: [official 4.1.1 LICENSE](https://github.com/openssl/openssl/blob/openssl-4.1.1/LICENSE.txt), SHA256 7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a. Identical official license bytes independently retrieved for 3.0.18, 3.0.19, 3.0.20, 4.0.2 and 4.1.0. Local cryptography 51.0.1 Linux wheel reports OpenSSL 4.1.1; Windows build records observed versions.
+- libffi license: [official v3.5.2 notice](https://github.com/libffi/libffi/blob/v3.5.2/LICENSE), SHA256 d5699fa516968e3a1550e6c902b7441c78856f2603d61bedd0b0662a26655366. Included conservatively for native FFI redistribution; the precise bundled libffi version is not inferred from Python package version.
+- Native fixture writers (python-docx, python-pptx, ReportLab, Pillow, openpyxl) and test utilities are development-only and not runtime dependencies.

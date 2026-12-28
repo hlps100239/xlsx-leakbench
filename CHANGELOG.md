@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 (alpha)
+
+- Unified three-step privacy review for XLSX, supported DOCX/PPTX and text PDF; preserve existing Excel API and benchmark. Explicit mask/token consent and scope blockers; neutral output, original hash verification.
+- New local exact-token pseudonymization and encrypted vault with random session tokens, secure password prompt, unknown/risky-token refusal, bilingual prompt GUI. No automatic AI interception or upload.
+- Office exact XML rewrite and independent target residue checks; optional validated printer metadata removal. PDF explicit lossy reconstruction only, independently re-extracted, source gaps reported separately.
+- Add synthetic adversarial and native-writer tests, hash-locked optional runtime dependencies, installed-wheel and frozen GUI verification, third-party notices and comparison evidence.
+
 ## 0.7.0 (alpha)
 
 - Independent security audit: detect sensitive values in foreign XML structural attributes, element/attribute QNames, namespace declarations and unused prefixes; refuse unsupported structural redaction. Reject nonregular input and bound file hashing. Exact known filename-only matches now independently block risk/guard without changing legacy content-verifier semantics.

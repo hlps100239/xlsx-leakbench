@@ -5,12 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "xlsx-leakbench"
 dynamic = ["version"]
-description = "Local XLSX privacy discovery, verified safe-copy sanitization and reproducible residual-data benchmarks"
+description = "Local Excel, Word, PowerPoint and PDF privacy review, verified copies and reversible prompt tokens"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
 authors = [{name = "XLSX-LeakBench contributors"}]
-keywords = ["xlsx", "spreadsheet", "sanitization", "redaction", "privacy", "benchmark", "ooxml"]
+keywords = ["xlsx", "docx", "pptx", "pdf", "privacy", "sanitization", "redaction", "pseudonymization", "benchmark", "ooxml"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
@@ -34,8 +34,9 @@ Changelog = "https://github.com/hlps100239/xlsx-leakbench/blob/main/CHANGELOG.md
 Documentation = "https://github.com/hlps100239/xlsx-leakbench#readme"
 
 [project.optional-dependencies]
-# Only tools/make_heldout.py and tools/baselines.py use it; the package itself is stdlib-only.
-dev = ["openpyxl==3.1.5", "lxml==6.1.1"]
+# Original core and Office formats remain dependency-free; PDF and encrypted vault use optional libraries.
+privacy = ["pypdf==6.21.4", "pdfminer.six==20251230", "cryptography==51.0.1", "charset-normalizer==3.5.3", "cffi==2.1.1", "pycparser==3.0"]
+dev = ["openpyxl==3.1.5", "lxml==6.1.1", "python-docx==1.2.0", "python-pptx==1.0.2", "reportlab==4.4.10", "Pillow==13.0.0", "XlsxWriter==3.3.5", "typing_extensions==4.16.0"]
 
 [project.scripts]
 xlsx-leakbench = "leakbench.__main__:main"
@@ -44,6 +45,7 @@ xlsx-leakbench-guard = "leakbench.guard:main"
 xlsx-leakbench-opaque = "leakbench.opaque:main"
 xlsx-leakbench-data-only = "leakbench.data_only:main"
 xlsx-leakbench-ner-review = "leakbench.ner_review:main"
+xlsx-leakbench-prompt = "leakbench.prompt_tokens:main"
 
 [tool.setuptools]
 packages = ["leakbench"]

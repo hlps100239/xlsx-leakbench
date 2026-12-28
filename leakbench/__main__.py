@@ -80,6 +80,16 @@ def main(argv=None):
     action = q.add_mutually_exclusive_group()
     action.add_argument("--mask-all", action="store_true", help="explicitly mask ALL detected candidates, including weak and ambiguous")
     action.add_argument("--visible-data-only", action="store_true", help="explicit lossy export: discard layout, formulas, hidden data and objects")
+    docs = sub.add_parser("documents", help="review .xlsx/.docx/.pptx/.pdf and explicitly create a checked local copy")
+    docs.add_argument("file")
+    docs.add_argument("--values", help="private known-values JSON (never include actual values in CLI arguments)")
+    docs.add_argument("--output-dir", help="existing local non-synced output folder")
+    action = docs.add_mutually_exclusive_group()
+    action.add_argument("--mask-all", action="store_true")
+    action.add_argument("--tokenize", action="store_true")
+    docs.add_argument("--allow-lossy", action="store_true", help="explicit consent to Excel visible-data-only or PDF text-only reconstruction")
+    docs.add_argument("--vault", help="new private .lbvault file for tokenization; passphrase requested securely")
+    docs.add_argument("--allow-printer-removal", action="store_true", help="explicitly discard optional opaque PowerPoint printer presets")
     t = sub.add_parser("sanitize", help="create and independently verify a safe sanitized copy; refuse when coverage is incomplete")
     t.add_argument("file")
     t.add_argument("--out", required=True, help="new .xlsx file; never overwrites an existing file")
@@ -144,6 +154,36 @@ def main(argv=None):
             report = (protect_all(preview, lossy=a.visible_data_only, output_dir=a.output_dir)
                       if a.mask_all or a.visible_data_only else preview.report)
             print(json.dumps(report, indent=2, ensure_ascii=False))
+            return report["exit_code"]
+        if a.cmd == "documents":
+            from .document_workflow import scan, protect
+            from .prompt_tokens import _password
+            preview = scan(a.file, load_values(a.values) if a.values else None)
+            if a.vault and not a.tokenize:
+                raise UsageError("vault flag requires tokenization")
+            if a.allow_printer_removal and preview.format != "pptx":
+                raise UsageError("printer removal only applies to PowerPoint")
+            if a.allow_lossy and preview.format not in {"xlsx","pdf"}:
+                raise UsageError("lossy mode not available for this format")
+            if a.tokenize:
+                if not a.vault:
+                    raise UsageError("a new private encrypted vault path is required")
+                # Never pass a passphrase through process arguments, environment, or logs.
+                try:
+                    password = _password(confirm=True)
+                except Exception:
+                    raise UsageError("interactive matching vault passphrase required") from None
+                report = protect(preview, action="tokenize", lossy=a.allow_lossy,
+                                 output_dir=a.output_dir,vault_path=a.vault,password=password,
+                                 remove_printer_settings=a.allow_printer_removal)
+            elif a.mask_all:
+                report = protect(preview, action="mask", lossy=a.allow_lossy, output_dir=a.output_dir,
+                                 remove_printer_settings=a.allow_printer_removal)
+            else:
+                if a.vault or a.allow_lossy or a.allow_printer_removal:
+                    raise UsageError("action flags require an explicit mask or tokenize action")
+                report = preview.report
+            print(json.dumps(report,indent=2,ensure_ascii=False))
             return report["exit_code"]
         if a.cmd == "sanitize":
             try:
