@@ -98,8 +98,17 @@ def main():
         # Test the actual frozen binary with its own bundled Tcl/Tk, after removal
         # of redistributable DLLs. No system Python executable is on this test PATH.
         test_env={**os.environ,"PATH":str(Path(os.environ["SystemRoot"])/"System32")}
-        proc=subprocess.run([str(exe),"--self-test"],cwd=bundle,env=test_env,timeout=360)
-        if proc.returncode:raise SystemExit(f"Frozen synthetic GUI test failed: {proc.returncode}")
+        for stage in ("xlsx-en", "xlsx-zh", "docx", "pptx", "pdf", "prompt"):
+            marker=work/("synthetic-"+stage+".log")
+            try:
+                proc=subprocess.run([str(exe),"--self-test",stage,str(marker)],cwd=bundle,env=test_env,timeout=150)
+            except subprocess.TimeoutExpired:
+                print(marker.read_text(encoding="ascii") if marker.exists() else "NO_STAGE_MARKER")
+                raise SystemExit("Frozen synthetic stage timeout: "+stage)
+            detail=marker.read_text(encoding="ascii") if marker.exists() else "NO_STAGE_MARKER"
+            print(detail,flush=True)
+            if proc.returncode or ("PASS "+stage+"\n") not in detail:
+                raise SystemExit(f"Frozen synthetic stage failed: {stage} (exit {proc.returncode})")
         with zipfile.ZipFile(archive,"x",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
             for file in sorted(bundle.rglob("*")):
                 if file.is_file():z.write(file,(Path("XLSX-LeakBench")/file.relative_to(bundle)).as_posix())

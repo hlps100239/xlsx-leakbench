@@ -57,7 +57,7 @@ def _widgets(widget):
     for child in widget.winfo_children():yield from _widgets(child)
 
 
-def run_gui_file(path, fmt):
+def run_gui_file(path, fmt, progress=lambda _: None):
     import tkinter as tk
     from tkinter import ttk,filedialog,messagebox
     from leakbench.quickgui import main
@@ -73,26 +73,29 @@ def run_gui_file(path, fmt):
             if not {"choose","protect"}<=buttons.keys():
                 root.after(50,tick);return
             if state["phase"]==0:
-                buttons["choose"].invoke();state["phase"]=1
+                progress("GUI_SELECT");buttons["choose"].invoke();state["phase"]=1
             elif state["phase"]==1 and not buttons["protect"].instate(["disabled"]):
-                buttons["protect"].invoke();state["phase"]=2
+                progress("GUI_MASK");buttons["protect"].invoke();state["phase"]=2
             elif state["phase"]==2 and not buttons["protect"].instate(["disabled"]):
                 outs=set(path.parent.glob("protected-*."+fmt))-before
                 assert len(outs)==1
                 out=outs.pop()
                 assert original==path.read_bytes()
                 assert scan(out,[("synthetic-test",TARGET)]).report["status"]=="NO_MATCHES_IN_SCOPE"
-                state["ok"]=True;root.destroy();return
+                progress("GUI_VERIFIED");state["ok"]=True;root.destroy();return
             root.after(60,tick)
         except Exception as exc:
-            state["error"]=type(exc).__name__;root.destroy()
+            state["error"]=type(exc).__name__;progress("GUI_FAIL_"+type(exc).__name__);root.destroy()
+    def callback_failed(exc_type, *_):
+        progress("TK_CALLBACK_FAIL_"+exc_type.__name__);root.destroy()
+    root.report_callback_exception=callback_failed
     root.after(100,tick)
-    with patch("tkinter.Tk",return_value=root),patch.object(filedialog,"askopenfilename",return_value=str(path)),patch.object(messagebox,"askyesno",return_value=True):
+    with patch("tkinter.Tk",return_value=root),patch.object(filedialog,"askopenfilename",return_value=str(path)),patch.object(messagebox,"askyesno",return_value=True),patch.object(messagebox,"showwarning",side_effect=AssertionError("unexpected synthetic warning")):
         main("zh-TW")
     assert state["ok"],state
 
 
-def run(*, gui=True):
+def run(*, gui=True, formats=("docx","pptx","pdf"), prompt=True, progress=lambda _: None):
     from leakbench.token_vault import TokenVault,TOKEN_RE
     from leakbench.document_workflow import scan,protect
     from leakbench.prompt_tokens import mask_text
@@ -100,15 +103,15 @@ def run(*, gui=True):
     import gc
     with tempfile.TemporaryDirectory(prefix="leakbench-portable-privacy-") as d:
         directory=Path(d)
-        for fmt in ("docx","pptx","pdf"):
+        for fmt in formats:
             path=directory/("input."+fmt)
             (pdf_fixture if fmt=="pdf" else office_fixture)(path)
             original=path.read_bytes()
-            preview=scan(path)
-            tokenized=protect(preview,action="tokenize",lossy=fmt=="pdf",output_dir=directory,
+            progress("API_SCAN_"+fmt);preview=scan(path)
+            progress("API_TOKENIZE_"+fmt);tokenized=protect(preview,action="tokenize",lossy=fmt=="pdf",output_dir=directory,
                               vault_path=directory/(fmt+".lbvault"),password="synthetic portable smoke passphrase")
             assert tokenized["status"]=="VERIFIED_COPY_CREATED",tokenized
-            vault=TokenVault.load(directory/(fmt+".lbvault"),"synthetic portable smoke passphrase")
+            progress("API_VAULT_LOAD_"+fmt);vault=TokenVault.load(directory/(fmt+".lbvault"),"synthetic portable smoke passphrase")
             assert len(vault)>0
             copy=directory/tokenized["output_name"]
             if fmt=="pdf":
@@ -120,8 +123,10 @@ def run(*, gui=True):
             assert TARGET not in text and CONTROL in text
             assert any(vault.restore(token.group()).text==TARGET for token in TOKEN_RE.finditer(text))
             assert original==path.read_bytes()
-            if gui: run_gui_file(path,fmt)
+            progress("API_VERIFIED_"+fmt)
+            if gui: run_gui_file(path,fmt,progress)
             gc.collect()
+        if not prompt: return 0
         if not gui:
             vault=TokenVault();masked=mask_text("Contact "+TARGET,vault)
             assert TARGET not in masked.text and vault.restore(masked.text).text=="Contact "+TARGET
@@ -129,6 +134,7 @@ def run(*, gui=True):
         import tkinter as tk
         from tkinter import ttk
         root=tk.Tk();root.withdraw()
+        progress("PROMPT_GUI_OPEN")
         window=open_prompt(root,language="zh-TW")
         root.update()
         widgets=list(_widgets(window))
@@ -137,13 +143,13 @@ def run(*, gui=True):
         assert len(texts)==2
         source,result=texts
         original="Contact "+TARGET
-        source.insert("1.0",original);buttons["promptmask"].invoke()
+        progress("PROMPT_MASK");source.insert("1.0",original);buttons["promptmask"].invoke()
         masked=result.get("1.0","end-1c")
         assert TOKEN_RE.search(masked) and TARGET not in masked
-        source.delete("1.0","end");source.insert("1.0",masked);buttons["promptrestore"].invoke()
+        progress("PROMPT_RESTORE");source.delete("1.0","end");source.insert("1.0",masked);buttons["promptrestore"].invoke()
         assert result.get("1.0","end-1c")==original
         assert buttons["promptcopy"].instate(["disabled"])
-        window.destroy();root.destroy()
+        progress("PROMPT_VERIFIED");window.destroy();root.destroy()
     return 0
 
 if __name__=="__main__":
