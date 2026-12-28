@@ -34,7 +34,8 @@ def check_tests(require_openpyxl, require_privacy=False):
     lines = p.stderr.strip().splitlines()
     tail = lines[-3:]
     if p.returncode:
-        return False, "\n".join(lines[-40:])
+        first_trace = next((i for i, line in enumerate(lines) if line.startswith("===")), 0)
+        return False, "\n".join(lines[first_trace:] or ["unittest exited without diagnostics"])
     skipped = [line for line in lines if " ... skipped " in line]
     allowed_platform_skips = ("test_ocr_and_png_metadata (test_opaque.", "test_ocr_sandbox_socket_denial (test_opaque.")
     if require_openpyxl or require_privacy:

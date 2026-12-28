@@ -16,6 +16,7 @@ import tempfile
 from typing import Iterable
 
 from .discovery import recognize
+from .fileio import bounded_snapshot
 
 # Syntax is intentionally case-sensitive, with no type or source identifiers.
 # The two lookarounds reject extra surrounding brackets rather than treating a
@@ -118,19 +119,8 @@ def read_local_bytes(path, limit: int) -> bytes:
     """Bounded regular-file read; reject link/reparse points and special files."""
     target = _checked_path(path)
     try:
-        before = target.lstat()
-        if not stat.S_ISREG(before.st_mode) or before.st_size > limit:
-            raise VaultError("Input is not a bounded regular file.")
-        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
-        fd = os.open(target, flags)
-        with os.fdopen(fd, "rb") as stream:
-            initial = os.fstat(stream.fileno())
-            identity = lambda x: (x.st_dev, x.st_ino, x.st_size, x.st_mtime_ns, x.st_ctime_ns)
-            if not stat.S_ISREG(initial.st_mode) or identity(initial) != identity(before):
-                raise VaultError("Input changed or is not a regular file.")
-            raw = stream.read(limit + 1)
-            if len(raw) > limit or len(raw) != initial.st_size or identity(os.fstat(stream.fileno())) != identity(initial):
-                raise VaultError("Input changed or exceeds size limit.")
+        raw, _ = bounded_snapshot(target, limit, nofollow=True)
+        _checked_path(target)
         return raw
     except (OSError, ValueError):
         raise VaultError("Unable to read bounded regular input.") from None

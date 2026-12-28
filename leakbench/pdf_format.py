@@ -22,7 +22,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 
 from .discovery import recognize
-from .fileio import open_regular, stat_identity
+from .fileio import bounded_snapshot
 
 MAX_FILE = 8 << 20
 MAX_TEXT = 1 << 20
@@ -81,15 +81,17 @@ def _scan_filename(path, targets):
 
 
 def _snapshot(path):
-    with open_regular(path) as (stream, before):
-        if before.st_size > MAX_FILE:
-            raise _Refused("FILE_SIZE_LIMIT")
-        data = stream.read(MAX_FILE + 1)
-        if len(data) > MAX_FILE or len(data) != before.st_size or stat_identity(os.fstat(stream.fileno())) != stat_identity(before):
-            raise _Refused("SOURCE_CHANGED_OR_LIMIT")
-    if stat_identity(os.stat(path)) != stat_identity(before):
-        raise _Refused("SOURCE_CHANGED_OR_LIMIT")
-    return data, stat_identity(before)
+    try:
+        return bounded_snapshot(path, MAX_FILE, nofollow=True)
+    except OSError:
+        raise _Refused("SOURCE_CHANGED_OR_LIMIT") from None
+
+
+def _unchanged(path, identity):
+    try:
+        return _snapshot(path)[1] == identity
+    except _Refused:
+        return False
 
 
 def _run(operation, data, *, known=(), replacements=None):
@@ -138,7 +140,7 @@ def inspect_document(path, *, known_values=()):
         targets = _known(known_values)
         data, identity = _snapshot(path)
         obj = _run("inspect", data, known=targets)
-        if stat_identity(os.stat(path)) != identity:
+        if not _unchanged(path, identity):
             return _report(blockers=["SOURCE_CHANGED_OR_LIMIT"])
         report = obj["report"]
         if _scan_filename(path, targets):
@@ -160,7 +162,7 @@ def extract_candidate_values(path, *, known_values=(), allow_lossy=False):
         data, identity = _snapshot(path)
         obj = _run("candidates", data, known=targets)
         r = obj["report"]
-        if not (r.get("coverage_complete") or (allow_lossy is True and r.get("text_only_eligible"))) or stat_identity(os.stat(path)) != identity:
+        if not (r.get("coverage_complete") or (allow_lossy is True and r.get("text_only_eligible"))) or not _unchanged(path, identity):
             raise ValueError
         return tuple(obj.get("values", ()))
     except Exception:
@@ -195,7 +197,7 @@ def transform_document(path, out, *, replacements: dict[str, str], allow_lossy=F
         output = base64.b64decode(obj["output"], validate=True)
         if not output.startswith(b"%PDF-") or len(output) > MAX_OUTPUT:
             raise _Refused("PDF_HELPER_INVALID_OUTPUT")
-        if stat_identity(os.stat(path)) != ident:
+        if not _unchanged(path, ident):
             raise _Refused("SOURCE_CHANGED_OR_LIMIT")
         fd, name = tempfile.mkstemp(prefix=".leakbench-pdf-", suffix=".pdf", dir=dest.parent)
         stage = Path(name)
@@ -203,7 +205,7 @@ def transform_document(path, out, *, replacements: dict[str, str], allow_lossy=F
             stream.write(output)
             stream.flush()
             os.fsync(stream.fileno())
-        if stat_identity(os.stat(path)) != ident or stage.read_bytes() != output:
+        if not _unchanged(path, ident) or stage.read_bytes() != output:
             raise _Refused("COPY_OR_SOURCE_CHANGED")
         # Atomic no-replace publish on the same filesystem; fail if unavailable.
         os.link(stage, dest)
