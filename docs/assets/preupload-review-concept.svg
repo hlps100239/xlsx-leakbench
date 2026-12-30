@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="780" viewBox="0 0 1120 780" role="img" aria-labelledby="title desc">
+<title id="title">上傳前個資審查視窗概念設計</title>
+<desc id="desc">此為靜態原型，示範四筆虛構候選資料的可信度、敏感程度、風險及遮蔽或保留選擇。沒有實際讀取、處理或上傳檔案。</desc>
+<defs><style>
+text{font-family:system-ui,"Microsoft JhengHei","Noto Sans TC",sans-serif;fill:#172b3f}
+.small{font-size:13px;fill:#5a6c7d}.label{font-size:14px;font-weight:600}.body{font-size:16px}.semibold{font-weight:650}.title{font-size:28px;font-weight:750}.mono{font-family:Consolas,monospace;font-size:13px;fill:#637789}.inverse{fill:#fff;font-weight:700;font-size:15px}
+</style></defs>
+<rect width="1120" height="780" rx="26" fill="#e9eff5"/>
+<rect x="30" y="20" width="1060" height="740" rx="20" fill="#fff" stroke="#c9d5e1"/>
+<path d="M31 42 Q31 21 51 21 H1069 Q1089 21 1089 42 V61 H31 Z" fill="#10263a"/>
+<circle cx="51" cy="41" r="5" fill="#65d9b1"/><text x="66" y="46" fill="#fff" font-size="13" font-weight="650" style="fill:#fff">LEAKBENCH  /  PRIVACY REVIEW</text>
+<rect x="848" y="29" width="217" height="23" rx="11" fill="#31495d"/><text x="956" y="45" text-anchor="middle" font-size="12" style="fill:#e2ebf2">設計原型 · 僅示意，未實作</text>
+<text x="58" y="101" class="title">分享之前，先檢查個資</text>
+<text x="58" y="128" class="small">選擇哪些資訊保留、遮蔽或需人工檢查。原始檔不會被覆蓋。</text>
+<rect x="58" y="150" width="1004" height="54" rx="11" fill="#edf7f4" stroke="#d1e9df"/>
+<rect x="74" y="166" width="27" height="23" rx="4" fill="#23785b"/><text x="87" y="183" text-anchor="middle" font-size="13" style="fill:white" font-weight="700">XL</text>
+<text x="114" y="174" class="label">synthetic-example.xlsx</text><text x="114" y="190" class="small">虛構範例 · 本機檢查 · 尚未分享</text>
+<text x="1037" y="178" text-anchor="end" class="label" style="fill:#23785b">4 個候選項目</text>
+<text x="58" y="240" class="label">待審查資料</text>
+<rect x="701" y="219" width="170" height="33" rx="7" fill="#f5f8fa" stroke="#cdd9e3"/><text x="786" y="240" text-anchor="middle" class="label">一鍵選取建議遮蔽</text>
+<rect x="881" y="219" width="181" height="33" rx="7" fill="#f5f8fa" stroke="#cdd9e3"/><text x="971" y="240" text-anchor="middle" class="label">取消所有規劃選取</text>
+<rect x="58" y="263" width="1004" height="304" rx="11" fill="#fff" stroke="#d6e0e8"/>
+<rect x="59" y="264" width="1002" height="41" rx="10" fill="#f4f7fa"/>
+<text x="76" y="290" class="label">項目與來源</text><text x="410" y="290" class="label">證據可信度</text><text x="550" y="290" class="label">敏感程度</text><text x="700" y="290" class="label">風險指數</text><text x="853" y="290" class="label">目前選擇</text>
+<path d="M59 370 H1061 M59 436 H1061 M59 502 H1061" stroke="#e2e9ef"/>
+<g>
+<text x="76" y="331" class="body semibold">姓名</text><text x="76" y="351" class="mono">工作表 1 · A2 · 預覽：•••</text>
+<text x="410" y="339" class="body">中</text><text x="550" y="339" class="body">一般</text>
+<rect x="696" y="320" width="68" height="30" rx="15" fill="#f0f2f4"/><text x="730" y="340" text-anchor="middle" class="label">55</text>
+<rect x="851" y="320" width="182" height="31" rx="8" fill="#eaf5ef" stroke="#b9ddcc"/><text x="942" y="340" text-anchor="middle" class="label" style="fill:#216b4f">保留 · 使用者選擇</text>
+</g>
+<g>
+<text x="76" y="397" class="body semibold">學籍識別碼</text><text x="76" y="417" class="mono">工作表 1 · B2 · 預覽：••••</text>
+<text x="410" y="405" class="body">高</text><text x="550" y="405" class="body">較高</text>
+<rect x="696" y="386" width="68" height="30" rx="15" fill="#ffefda"/><text x="730" y="406" text-anchor="middle" class="label" style="fill:#934e11">82</text>
+<rect x="851" y="386" width="182" height="31" rx="8" fill="#e1effb" stroke="#a3c9ed"/><text x="942" y="406" text-anchor="middle" class="label" style="fill:#155590">✓ 已選擇遮蔽</text>
+</g>
+<g>
+<text x="76" y="463" class="body semibold">付款卡資訊</text><text x="76" y="483" class="mono">工作表 1 · C2 · 預覽：••••</text>
+<text x="410" y="471" class="body">高</text><text x="550" y="471" class="body">極高</text>
+<rect x="696" y="452" width="68" height="30" rx="15" fill="#ffe4e5"/><text x="730" y="472" text-anchor="middle" class="label" style="fill:#a32d3c">98</text>
+<rect x="851" y="452" width="182" height="31" rx="8" fill="#e1effb" stroke="#a3c9ed"/><text x="942" y="472" text-anchor="middle" class="label" style="fill:#155590">✓ 已選擇遮蔽</text>
+</g>
+<g>
+<text x="76" y="529" class="body semibold">疑似識別碼</text><text x="76" y="549" class="mono">工作表 2 · D5 · 預覽：••••</text>
+<text x="410" y="537" class="body">低</text><text x="550" y="537" class="body">未知</text>
+<rect x="696" y="518" width="68" height="30" rx="15" fill="#f0f2f4"/><text x="730" y="538" text-anchor="middle" class="label">42</text>
+<rect x="851" y="518" width="182" height="31" rx="8" fill="#fff5df" stroke="#f2d9a4"/><text x="942" y="538" text-anchor="middle" class="label" style="fill:#8b5916">待人工確認</text>
+</g>
+<text x="58" y="593" class="small">分數是示意風險排序，不是判斷機率。點選只設定遮蔽規劃；完成驗證後才會顯示已遮蔽。</text>
+<rect x="58" y="611" width="1004" height="59" rx="10" fill="#f1f6fa" stroke="#d8e3ec"/>
+<text x="74" y="636" class="label">2 項已選遮蔽　 ·　1 項保留　 ·　1 項待確認</text>
+<text x="74" y="655" class="small">完成後產生新副本、獨立驗證，並顯示保留內容與未涵蓋範圍。</text>
+<rect x="694" y="689" width="111" height="44" rx="9" fill="#fff" stroke="#cbd6df"/><text x="749" y="716" text-anchor="middle" class="label">取消</text>
+<rect x="818" y="689" width="244" height="44" rx="9" fill="#175c9b"/><text x="940" y="716" text-anchor="middle" class="inverse">完成並產生審查副本</text>
+<text x="58" y="714" class="small">僅在具有合法授權整合時才能交付附件。</text>
+</svg>
