@@ -4,6 +4,8 @@
 
 [English README](README.md) · [安全政策](SECURITY.md) · [技術證據及限制](docs/multiformat_competitors.md)
 
+> **Alpha 安全使用提醒：** 已發布版本仍為實驗性工具。請保留原始檔，並在分享敏感文件前獨立檢查每一份輸出。驗證通過不代表已完全匿名化；若無法獨立確認輸出可安全分享，請勿分享。開發中版本的測試紀錄不等同已發布套件的驗收證據。
+
 ## 立即開始：三步完成隱私審查
 
 **[下載已發布版本](https://github.com/hlps100239/xlsx-leakbench/releases) ｜ [安裝指南](docs/INSTALL.md) ｜ [本機代碼與 AI 提示詞](docs/token_vault.md) ｜ [私密漏洞回報](https://github.com/hlps100239/xlsx-leakbench/security/advisories/new)**
