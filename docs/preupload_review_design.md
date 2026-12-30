@@ -10,6 +10,10 @@
 
 ## Review dialog / 視窗
 
+![Static GUI concept with fictional categories and example risk scores; no actual document processing](assets/preupload-review-concept.svg)
+
+This static concept depicts the planned local review state, not a running UI. The selected-for-masking statuses do not imply a completed or verified transformation.
+
 Illustrative synthetic categories and **example** scores only. They are not measured recognition results or calibrated probabilities.
 
 | Item | Confidence (evidence) | Sensitivity (impact) | Risk | Selected action |
