@@ -4,6 +4,8 @@
 
 **Status:** v0.8.0 alpha source; see [Releases](https://github.com/hlps100239/xlsx-leakbench/releases) for published packages. The [hosted CI](https://github.com/hlps100239/xlsx-leakbench/actions/workflows/ci.yml) exercises synthetic fixtures; alpha releases remain experimental.
 
+> **Alpha safety notice:** The published versions are experimental. Keep the original and independently inspect each output before sharing sensitive documents. A successful verification result is not a guarantee of anonymization; if you cannot independently establish that the output is safe to share, do not share it. Later development checks are not evidence for the published package.
+
 **Before sharing a document with AI or another person, inspect what the visible content does not show.** XLSX-LeakBench is a local privacy review and verified-copy toolkit for Excel, Word, PowerPoint and supported text PDFs; the original Excel benchmark remains intact.
 
 **[Downloads](https://github.com/hlps100239/xlsx-leakbench/releases) · [Install guide](docs/INSTALL.md) · [Token and prompt guide](docs/token_vault.md) · [Multiformat evidence and comparison](docs/multiformat_competitors.md) · [Private vulnerability report](https://github.com/hlps100239/xlsx-leakbench/security/advisories/new)**
