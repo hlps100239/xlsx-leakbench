@@ -2,6 +2,8 @@
 
 This is an alpha privacy helper, not an anonymity certificate. Download only from the project's [GitHub Releases](https://github.com/hlps100239/xlsx-leakbench/releases). There is no PyPI package publication; do not install by a lookalike package name.
 
+> **Before sharing / 分享前：** Keep the original and independently inspect every output that may contain sensitive information. A successful verification result alone is not a guarantee of anonymization. If you cannot independently verify the output is safe to share, do not share it. 保留原始檔，並獨立檢查可能含敏感資訊的每份輸出；驗證通過不代表完全匿名化，若無法獨立確認可安全分享，請勿分享。 Development QA does not establish the status of a published package.
+
 ## Windows x64 portable ZIP (experimental)
 
 [Find the published portable ZIP, wheel and SHA-256 checksums in Releases](https://github.com/hlps100239/xlsx-leakbench/releases). Select the exact version published; the following examples describe v0.8.0.
