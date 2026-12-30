@@ -1,25 +1,52 @@
 name: Bug report
-description: Report a reproducible correctness, compatibility, or performance issue using fictional data
+description: Report a non-security compatibility, usability, or performance issue with synthetic data
 title: "[Bug]: "
 body:
   - type: markdown
     attributes:
-      value: "Use synthetic fixtures only. For security vulnerabilities, follow SECURITY.md. Do not attach private workbooks, secrets or raw logs."
+      value: |
+        This issue is public. Report suspected privacy failures or vulnerabilities through [private vulnerability reporting](https://github.com/hlps100239/xlsx-leakbench/security/advisories/new), not this form.
+        Use fictional fixtures only. Never attach real documents, vaults, credentials, complete logs, or private file paths. If you cannot describe the issue without revealing sensitive material, do not post it here.
   - type: input
     id: version
     attributes:
-      label: LeakBench version, OS, and Python version
+      label: LeakBench version, OS, and Python version (if applicable)
+      description: Include the release or commit and whether you use the portable bundle, wheel, or source.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Excel (.xlsx)
+        - Word (.docx)
+        - PowerPoint (.pptx)
+        - PDF
+        - Local prompt and token workflow
+        - Installation or desktop interface
+        - Documentation
+        - Other
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
-      label: Minimal synthetic reproduction and command
+      label: Steps with fictional data
+      description: For ordinary usability, installation or compatibility issues, describe the actions you took without personal information. Do not include security findings here.
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
-      label: Expected and actual result (redacted)
+      label: Expected and actual behavior (redacted)
+      description: Describe the symptom without copying private input, raw logs or sensitive findings.
     validations:
       required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public reporting checklist
+      options:
+        - label: I have removed real documents, personal information, secrets and raw logs, and this report does not disclose a suspected vulnerability.
+          required: true
