@@ -1,7 +1,28 @@
 name: Feature request
-description: Propose a useful improvement or uncovered spreadsheet surface
+description: Propose an improvement to document privacy review, local prompt handling, accessibility, or usability
 title: "[Feature]: "
 body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public form. Use fictional examples only; never post real documents, personal information, secrets, private file paths, or vault contents.
+        Suspected vulnerabilities and privacy failures belong in [private vulnerability reporting](https://github.com/hlps100239/xlsx-leakbench/security/advisories/new).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area of improvement
+      options:
+        - Excel (.xlsx)
+        - Word (.docx)
+        - PowerPoint (.pptx)
+        - PDF
+        - Local prompt and token workflow
+        - Desktop interface and accessibility
+        - Installation and documentation
+        - Performance and benchmark methodology
+        - Other
+    validations:
+      required: true
   - type: textarea
     id: problem
     attributes:
@@ -17,4 +38,12 @@ body:
   - type: textarea
     id: fixture
     attributes:
-      label: Synthetic reproduction or evidence (optional; no private data)
+      label: Fictional example or non-sensitive evidence (optional)
+      description: Do not attach your actual document or upload private data.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Public reporting checklist
+      options:
+        - label: This proposal contains no personal information, secrets, private files, or suspected vulnerability details.
+          required: true
